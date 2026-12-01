@@ -32,6 +32,7 @@ import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.solver.Solver
 import dev.kevin.kevbercail.domain.usecase.TodayUseCase
 import dev.kevin.kevbercail.presentation.AppConfig
+import dev.kevin.kevbercail.presentation.home.HomeViewModel
 import dev.kevin.kevbercail.scene.BoardGeometry
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
@@ -209,7 +210,8 @@ class AppJourneyTest {
         tap("accueil")
         waitTag("ecran-accueil")
         assertEquals(1, progress.run?.moves?.size)
-        assertTrue(exists("jour"))
+        // Le défi du jour n'ouvre qu'après le niveau DAILY_FROM.
+        assertEquals(progress.level > HomeViewModel.DAILY_FROM, exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         assertTrue(exists("annuler"))
