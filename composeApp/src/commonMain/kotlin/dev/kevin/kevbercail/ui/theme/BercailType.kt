@@ -33,6 +33,8 @@ data class BercailTypography(
     val caption: TextStyle,
 )
 
+/** Une simple table de styles : sa longueur ne cache aucune logique. */
+@Suppress("LongMethod")
 @Composable
 fun bercailTypography(): BercailTypography {
     val round =
@@ -73,7 +75,14 @@ fun bercailTypography(): BercailTypography {
             ),
         button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = BercailColors.White),
         number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = BercailColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = BercailColors.Ink),
+        body =
+            TextStyle(
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = BercailColors.Ink,
+            ),
         bodyStrong =
             TextStyle(
                 fontFamily = sans,

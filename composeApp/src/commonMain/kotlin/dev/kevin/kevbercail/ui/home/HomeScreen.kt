@@ -49,8 +49,8 @@ import dev.kevin.kevbercail.resources.settings_title
 import dev.kevin.kevbercail.resources.stars
 import dev.kevin.kevbercail.resources.streak
 import dev.kevin.kevbercail.ui.components.AppButton
-import dev.kevin.kevbercail.ui.components.ButtonStyle
 import dev.kevin.kevbercail.ui.components.BercailIcons
+import dev.kevin.kevbercail.ui.components.ButtonStyle
 import dev.kevin.kevbercail.ui.components.Mascot
 import dev.kevin.kevbercail.ui.components.Mood
 import dev.kevin.kevbercail.ui.components.OutlinedText

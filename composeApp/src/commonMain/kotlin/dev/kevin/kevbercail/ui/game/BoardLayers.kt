@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.text.TextLayoutResult
 import dev.kevin.kevbercail.domain.model.Animal
 import dev.kevin.kevbercail.domain.model.Fault
+import dev.kevin.kevbercail.domain.model.GameState
 import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.model.Status
 import dev.kevin.kevbercail.domain.rules.Loops
@@ -71,33 +72,69 @@ fun DrawScope.drawBoard(
     digits: List<TextLayoutResult>,
 ) {
     val game = state.game
-    val grid = game.grid
     val glow = 0.35f + 0.65f * marks.beat
-    val focus = marks.focus
     val faults = FaultMarks(state.faults)
     if (game.status == Status.WON) {
         val inside = Loops.inside(game)
-        for (c in 0 until grid.cells) if (inside[c]) drawPen(g, c)
+        for (c in 0 until game.grid.cells) if (inside[c]) drawPen(g, c)
     }
+    drawFenceLayer(g, game, scene, t, marks, faults, glow)
+    drawPostLayer(g, game, marks.focus, faults, glow)
+    drawCellLayer(g, game, { scene.pop(it, t) }, marks.focus, faults, glow, digits)
+}
+
+/** Halos d'arête, clôture posée et aperçu du tracé en cours. */
+private fun DrawScope.drawFenceLayer(
+    g: BoardGeometry,
+    game: GameState,
+    scene: BoardScene,
+    t: Long,
+    marks: BoardMarks,
+    faults: FaultMarks,
+    glow: Float,
+) {
+    val focus = marks.focus
     val focusEdge = focus?.edge
     if (focus != null && focusEdge != null) {
         drawEdgeGlow(g, focusEdge, if (focus.remove) BercailColors.ClueOver else BercailColors.Sun, glow)
     }
     for (e in faults.edges) drawEdgeGlow(g, e, BercailColors.ClueOver, 0.6f)
-    for (e in 0 until grid.edges) drawEdge(g, e, scene.edge(e, t))
-    if (marks.traced.isNotEmpty()) {
-        val erase = game.marks[marks.traced.first()] == Mark.FENCE
-        for (e in marks.traced) {
-            if (erase) drawEdgeGlow(g, e, BercailColors.ClueOver, PREVIEW_ALPHA) else drawRails(g, e, alpha = PREVIEW_ALPHA)
-        }
+    for (e in 0 until game.grid.edges) drawEdge(g, e, scene.edge(e, t))
+    if (marks.traced.isEmpty()) return
+    val erase = game.marks[marks.traced.first()] == Mark.FENCE
+    for (e in marks.traced) {
+        if (erase) drawEdgeGlow(g, e, BercailColors.ClueOver, PREVIEW_ALPHA) else drawRails(g, e, alpha = PREVIEW_ALPHA)
     }
-    for (v in 0 until grid.vertices) {
+}
+
+/** Piquets, avec l'anneau de faute ou d'indice. */
+private fun DrawScope.drawPostLayer(
+    g: BoardGeometry,
+    game: GameState,
+    focus: Focus?,
+    faults: FaultMarks,
+    glow: Float,
+) {
+    for (v in 0 until game.grid.vertices) {
         drawPost(g, v, game.degree(v) > 0)
         if (v in faults.vertices) drawVertexRing(g, v, BercailColors.ClueOver, 1f, dashed = true)
         if (focus?.vertex == v) drawVertexRing(g, v, BercailColors.Sun, glow)
     }
-    for (c in 0 until grid.cells) {
-        val pop = scene.pop(c, t)
+}
+
+/** Chiffres, moutons et loups, avec les anneaux d'indice et de faute. */
+private fun DrawScope.drawCellLayer(
+    g: BoardGeometry,
+    game: GameState,
+    /** Rebond de chaque case à cet instant. */
+    popOf: (Int) -> Float,
+    focus: Focus?,
+    faults: FaultMarks,
+    glow: Float,
+    digits: List<TextLayoutResult>,
+) {
+    for (c in 0 until game.grid.cells) {
+        val pop = popOf(c)
         if (focus?.cell == c) drawCellRing(g, c, BercailColors.Sun, glow)
         if (c in faults.cells) drawCellRing(g, c, BercailColors.ClueOver, 1f, dashed = true)
         when {

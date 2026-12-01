@@ -75,37 +75,7 @@ fun BoardView(
             Modifier
                 .fillMaxSize()
                 .testTag("plateau")
-                .pointerInput(g) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown()
-                        val start = g.vertexAt(down.position.x, down.position.y) ?: return@awaitEachGesture
-                        down.consume()
-                        val tracer = StrokeTracer(g, start)
-                        var moved = false
-                        try {
-                            while (true) {
-                                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                                change.consume()
-                                val p = change.position
-                                if (hypot(p.x - down.position.x, p.y - down.position.y) > viewConfiguration.touchSlop) moved = true
-                                if (moved) {
-                                    tracer.moveTo(p.x, p.y)
-                                    traced = tracer.traced
-                                }
-                                if (!change.pressed) {
-                                    val edges = tracer.traced
-                                    when {
-                                        edges.isNotEmpty() -> send(GameEvent.Stroke(edges))
-                                        !moved -> g.edgeAt(down.position.x, down.position.y)?.let { send(GameEvent.EdgeTapped(it)) }
-                                    }
-                                    break
-                                }
-                            }
-                        } finally {
-                            traced = emptyList()
-                        }
-                    }
-                },
+                .strokeInput(g, onTrace = { traced = it }, send = { send(it) }),
         ) {
             val beat = if (animated) (sin(frame % GLOW_MS / GLOW_MS.toFloat() * 2 * PI.toFloat()) + 1f) / 2f else 1f
             drawField(g)
@@ -115,6 +85,47 @@ fun BoardView(
         state.pointAt?.let { TutorialHand(g, it, frame, animated) }
     }
 }
+
+/**
+ * Le geste du plateau : glisser de piquet en piquet trace une clôture (montrée par [onTrace] avant de
+ * lâcher), toucher un côté sans bouger fait tourner son marquage.
+ */
+private fun Modifier.strokeInput(
+    g: BoardGeometry,
+    onTrace: (List<Int>) -> Unit,
+    send: (GameEvent) -> Unit,
+): Modifier =
+    pointerInput(g) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            val start = g.vertexAt(down.position.x, down.position.y) ?: return@awaitEachGesture
+            down.consume()
+            val tracer = StrokeTracer(g, start)
+            var moved = false
+            try {
+                while (true) {
+                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                    change.consume()
+                    val p = change.position
+                    if (hypot(p.x - down.position.x, p.y - down.position.y) > viewConfiguration.touchSlop) moved = true
+                    if (moved) {
+                        tracer.moveTo(p.x, p.y)
+                        onTrace(tracer.traced)
+                    }
+                    if (!change.pressed) {
+                        val edges = tracer.traced
+                        when {
+                            edges.isNotEmpty() -> send(GameEvent.Stroke(edges))
+                            !moved -> g.edgeAt(down.position.x, down.position.y)?.let { send(GameEvent.EdgeTapped(it)) }
+                        }
+                        break
+                    }
+                }
+            } finally {
+                onTrace(emptyList())
+            }
+        }
+    }
 
 private const val GLOW_MS = 1100L
 private const val DIGIT_SIZE = 0.36f

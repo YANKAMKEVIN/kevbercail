@@ -50,8 +50,8 @@ import dev.kevin.kevbercail.resources.win_perfect
 import dev.kevin.kevbercail.resources.win_unlock
 import dev.kevin.kevbercail.resources.win_with_hints
 import dev.kevin.kevbercail.ui.components.AppButton
-import dev.kevin.kevbercail.ui.components.ButtonStyle
 import dev.kevin.kevbercail.ui.components.BercailIcons
+import dev.kevin.kevbercail.ui.components.ButtonStyle
 import dev.kevin.kevbercail.ui.components.LocalAnimated
 import dev.kevin.kevbercail.ui.components.MAX_STARS
 import dev.kevin.kevbercail.ui.components.Mascot

@@ -69,7 +69,13 @@ fun DrawScope.drawClue(
         }
         ClueLook.OVER -> {
             drawBadge(badge, s)
-            drawLine(BercailColors.ClueOver, Offset(badge.x, badge.y - s * 0.55f), Offset(badge.x, badge.y + s * 0.12f), s * 0.3f, StrokeCap.Round)
+            drawLine(
+                BercailColors.ClueOver,
+                Offset(badge.x, badge.y - s * 0.55f),
+                Offset(badge.x, badge.y + s * 0.12f),
+                s * 0.3f,
+                StrokeCap.Round,
+            )
             drawCircle(BercailColors.ClueOver, s * 0.16f, Offset(badge.x, badge.y + s * 0.5f))
         }
     }
@@ -94,7 +100,18 @@ fun DrawScope.drawSheep(
     val u = g.cell
     drawOval(BercailColors.Shadow, Offset(c.x - u * 0.26f, c.y + u * 0.2f + hop), Size(u * 0.52f, u * 0.1f))
     // Pattes.
-    for (dx in listOf(-0.13f, 0.11f)) drawLine(BercailColors.Face, Offset(c.x + dx * u, c.y + u * 0.08f), Offset(c.x + dx * u, c.y + u * 0.22f), u * 0.045f, StrokeCap.Round)
+    for (dx in listOf(-0.13f, 0.11f)) {
+        drawLine(
+            BercailColors.Face,
+            Offset(c.x + dx * u, c.y + u * 0.08f),
+            Offset(
+                c.x + dx * u,
+                c.y + u * 0.22f,
+            ),
+            u * 0.045f,
+            StrokeCap.Round,
+        )
+    }
     // Toison : des bouclettes autour d'un corps rond.
     val puffs = listOf(-0.16f to -0.02f, -0.06f to -0.1f, 0.06f to -0.1f, 0.15f to -0.02f, 0.08f to 0.07f, -0.08f to 0.07f)
     for ((dx, dy) in puffs) drawCircle(BercailColors.WoolShade, u * 0.115f, Offset(c.x + dx * u, c.y + dy * u))
@@ -147,7 +164,13 @@ fun DrawScope.drawWolf(
         drawCircle(BercailColors.Sun, u * 0.035f, eye)
         drawCircle(BercailColors.FurDark, u * 0.016f, eye)
         val brow = if (caught) -0.02f else 0.02f
-        drawLine(BercailColors.WolfDark, eye + Offset(-side * u * 0.05f, -u * (0.06f + brow)), eye + Offset(side * u * 0.04f, -u * 0.04f), u * 0.02f, StrokeCap.Round)
+        drawLine(
+            BercailColors.WolfDark,
+            eye + Offset(-side * u * 0.05f, -u * (0.06f + brow)),
+            eye + Offset(side * u * 0.04f, -u * 0.04f),
+            u * 0.02f,
+            StrokeCap.Round,
+        )
     }
 }
 

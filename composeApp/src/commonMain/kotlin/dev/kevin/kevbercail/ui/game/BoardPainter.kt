@@ -77,7 +77,10 @@ fun DrawScope.drawPen(
 private fun ends(
     g: BoardGeometry,
     edge: Int,
-): Pair<Offset, Offset> = g.level.grid.endsOf(edge).let { g.vertex(it[0]).offset() to g.vertex(it[1]).offset() }
+): Pair<Offset, Offset> =
+    g.level.grid
+        .endsOf(edge)
+        .let { g.vertex(it[0]).offset() to g.vertex(it[1]).offset() }
 
 /** Deux perches de bois entre deux piquets ; [length] (0..1) les fait pousser du premier piquet. */
 fun DrawScope.drawRails(
