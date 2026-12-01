@@ -1,75 +1,87 @@
 package dev.kevin.kevbercail.domain.model
 
-/** Sens de marche d'un minibus dans la cour (y vers le bas). */
-enum class Dir(
-    val dx: Int,
-    val dy: Int,
-) {
-    N(0, -1),
-    E(1, 0),
-    S(0, 1),
-    W(-1, 0),
-    ;
-
-    val horizontal: Boolean get() = dx != 0
-}
-
-/** Destinations : chacune a sa couleur ET son pictogramme (jamais la couleur seule). */
-enum class Dest { PLAGE, MARCHE, MONTAGNE, VILLAGE, PORT, VILLE, STADE }
-
-data class Cell(
-    val x: Int,
-    val y: Int,
-)
+/** Ce qui broute sur une case : rien, un mouton (toujours dans l'enclos) ou un loup (toujours dehors). */
+enum class Animal { NONE, SHEEP, WOLF }
 
 /**
- * Un minibus garé dans la cour : il occupe [len] cases à partir de ([x], [y]) (coin haut-gauche),
- * et roule tout droit dans le sens [dir] jusqu'à sortir de la cour.
+ * Un niveau : le pré ([width] x [height]), un chiffre éventuel par case ([clues], [NO_CLUE] sinon :
+ * combien de ses quatre côtés portent la clôture) et les bêtes ([animals]). Une case porte un
+ * chiffre ou une bête, jamais les deux.
  */
-data class Bus(
-    val id: Int,
-    val x: Int,
-    val y: Int,
-    val len: Int,
-    val dir: Dir,
-    val dest: Dest,
-) {
-    /** Deux places par case : 4 pour un minibus, 6 pour un car. */
-    val seats: Int get() = len * SEATS_PER_CELL
-
-    fun cells(): List<Cell> = List(len) { i -> if (dir.horizontal) Cell(x + i, y) else Cell(x, y + i) }
-
-    /** Case de l'avant (côté du sens de marche). */
-    fun front(): Cell =
-        when (dir) {
-            Dir.E -> Cell(x + len - 1, y)
-            Dir.S -> Cell(x, y + len - 1)
-            Dir.N, Dir.W -> Cell(x, y)
-        }
-
-    companion object {
-        const val SEATS_PER_CELL = 2
-    }
-}
-
-/**
- * Un niveau : la cour ([width] x [height]) et ses minibus, les étals qui gênent ([blocks]),
- * la file des voyageurs (dans l'ordre) et le nombre de places à quai ([slots]).
- * Si [mystery], seuls les premiers voyageurs de la file montrent leur destination.
- */
-data class Level(
+class Level(
     val width: Int,
     val height: Int,
-    val buses: List<Bus>,
-    val queue: List<Dest>,
-    val slots: Int,
-    val blocks: Set<Cell> = emptySet(),
-    val mystery: Boolean = false,
+    val clues: List<Int>,
+    val animals: List<Animal>,
 ) {
-    val dests: List<Dest> get() = buses.map { it.dest }.distinct().sortedBy { it.ordinal }
+    val grid: Grid = Grid(width, height)
+
+    init {
+        require(clues.size == grid.cells && animals.size == grid.cells) { "Une valeur par case" }
+        require(clues.all { it == NO_CLUE || it in 0..MAX_CLUE }) { "Chiffre impossible" }
+        require(clues.indices.none { clues[it] != NO_CLUE && animals[it] != Animal.NONE }) { "Chiffre et bête sur la même case" }
+    }
+
+    val sheep: List<Int> = animals.indices.filter { animals[it] == Animal.SHEEP }
+
+    val wolves: List<Int> = animals.indices.filter { animals[it] == Animal.WOLF }
+
+    /** Cases qui portent un chiffre. */
+    val clueCells: List<Int> = clues.indices.filter { clues[it] != NO_CLUE }
+
+    fun clue(cell: Int): Int = clues[cell]
+
+    fun hasClue(cell: Int): Boolean = clues[cell] != NO_CLUE
+
+    /** Le niveau écrit ligne à ligne (voir [parse]). */
+    fun rows(): List<String> =
+        (0 until height).map { y ->
+            (0 until width)
+                .map { x ->
+                    val c = grid.cell(x, y)
+                    when {
+                        animals[c] == Animal.SHEEP -> SHEEP_CHAR
+                        animals[c] == Animal.WOLF -> WOLF_CHAR
+                        clues[c] != NO_CLUE -> '0' + clues[c]
+                        else -> EMPTY_CHAR
+                    }
+                }.joinToString("")
+        }
+
+    override fun equals(other: Any?): Boolean =
+        other is Level && width == other.width && height == other.height && clues == other.clues && animals == other.animals
+
+    override fun hashCode(): Int = (grid.hashCode() * PRIME + clues.hashCode()) * PRIME + animals.hashCode()
+
+    override fun toString(): String = "Level(${rows().joinToString("/")})"
 
     companion object {
-        /** Voyageurs dont la destination reste visible en tête d'une file « mystère ». */
-        const val MYSTERY_VISIBLE = 4
+        const val NO_CLUE = -1
+        const val MAX_CLUE = 3
+        private const val PRIME = 31
+        const val SHEEP_CHAR = 'M'
+        const val WOLF_CHAR = 'L'
+        const val EMPTY_CHAR = '.'
+
+        /**
+         * Lit un pré écrit ligne à ligne : `M` mouton, `L` loup, `0` à `3` chiffre, `.` herbe.
+         * Exemple : `parse("M.L", "1..")`.
+         */
+        fun parse(vararg rows: String): Level {
+            require(rows.isNotEmpty() && rows.all { it.length == rows[0].length }) { "Lignes de même longueur" }
+            val chars = rows.joinToString("")
+            return Level(
+                rows[0].length,
+                rows.size,
+                chars.map { if (it.isDigit()) it - '0' else NO_CLUE },
+                chars.map {
+                    when (it) {
+                        SHEEP_CHAR -> Animal.SHEEP
+                        WOLF_CHAR -> Animal.WOLF
+                        else -> Animal.NONE
+                    }
+                },
+            )
+        }
     }
 }

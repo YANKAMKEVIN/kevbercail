@@ -1,79 +1,91 @@
 package dev.kevin.kevbercail.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
+enum class Status { PLAYING, WON }
 
-enum class Status { PLAYING, WON, LOST }
+/** Ce que porte un côté : rien, un bout de clôture, ou une croix (« la clôture ne passe pas ici »). */
+enum class Mark {
+    EMPTY,
+    FENCE,
+    CROSS,
+    ;
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+    /** Le marquage suivant quand on touche le côté : vide, clôture, croix, vide… */
+    fun next(): Mark = entries[(ordinal + 1) % entries.size]
+}
 
-/**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
- */
+/** État d'une partie : le marquage de chaque côté du pré ([marks], dans l'ordre des côtés). */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val marks: List<Mark>,
     val status: Status,
-    val loss: LossReason? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    val grid: Grid get() = level.grid
 
-    val remaining: Int get() = level.queue.size - served
+    fun isFence(edge: Int): Boolean = marks[edge] == Mark.FENCE
 
-    val freeSlots: Int get() = quay.count { it == null }
+    /** Bouts de clôture autour de la case [cell]. */
+    fun fencesAround(cell: Int): Int = grid.sidesOf(cell).count { marks[it] == Mark.FENCE }
+
+    /** Bouts de clôture qui partent du piquet [vertex]. */
+    fun degree(vertex: Int): Int = grid.edgesAt(vertex).count { marks[it] == Mark.FENCE }
+
+    val fences: Int get() = marks.count { it == Mark.FENCE }
+
+    /** Vrai si le chiffre de la case est exactement atteint. */
+    fun clueMet(cell: Int): Boolean = level.hasClue(cell) && fencesAround(cell) == level.clue(cell)
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
+/** Un côté qui change de marquage. */
+data class EdgeChange(
+    val edge: Int,
+    val before: Mark,
+    val after: Mark,
+)
 
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un geste. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
     data class Moved(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val changes: List<EdgeChange>,
+        /** Cases à chiffre devenues exactes grâce à ce geste. */
+        val met: List<Int>,
+        /** Vrai si le geste vient de fermer une boucle. */
+        val closed: Boolean,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
-    ) : MoveResult
-
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Geste sans objet (partie finie, rien ne change). */
     data object Ignored : MoveResult
+}
+
+/** Une règle enfreinte sur le plateau, montrée et expliquée au joueur. */
+sealed interface Fault {
+    /** Trop de clôture autour d'un chiffre. */
+    data class Crowded(
+        val cell: Int,
+    ) : Fault
+
+    /** Trois bouts de clôture ou plus au même piquet : la clôture ne se ramifie pas. */
+    data class Fork(
+        val vertex: Int,
+    ) : Fault
+
+    /** Une boucle est fermée mais d'autres bouts traînent : il n'y a qu'une seule clôture. */
+    data class Stray(
+        val loop: List<Int>,
+    ) : Fault
+
+    /** La boucle est fermée et laisse ce mouton dehors. */
+    data class SheepOut(
+        val cell: Int,
+    ) : Fault
+
+    /** La boucle est fermée et enferme ce loup avec les moutons. */
+    data class WolfIn(
+        val cell: Int,
+    ) : Fault
+
+    /** La boucle est fermée mais ce chiffre n'a pas son compte. */
+    data class ClueShort(
+        val cell: Int,
+    ) : Fault
 }

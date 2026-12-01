@@ -1,44 +1,17 @@
 package dev.kevin.kevbercail.domain.session
 
-import dev.kevin.kevbercail.domain.model.Blocker
-import dev.kevin.kevbercail.domain.model.Dest
+import dev.kevin.kevbercail.domain.model.EdgeChange
 import dev.kevin.kevbercail.domain.model.GameState
 import dev.kevin.kevbercail.domain.model.Level
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.model.MoveResult
 import dev.kevin.kevbercail.domain.model.Status
 import dev.kevin.kevbercail.domain.rules.Rules
-import dev.kevin.kevbercail.domain.solver.Solver
-import dev.kevin.kevbercail.domain.solver.Verdict
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
-
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
-
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/**
+ * Partie en cours, telle qu'on la sauvegarde : les marquages posés dans l'ordre (chacun codé
+ * `côté * 3 + marquage`, voir [encode]) et l'aide utilisée.
+ */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
     val undos: Int = 0,
@@ -46,15 +19,17 @@ data class SavedRun(
 )
 
 /**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
+ * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, un tracé
+ * du doigt s'annule d'un coup), et décompte de l'aide utilisée pour les étoiles.
  */
 class GameSession(
     val level: Level,
     saved: SavedRun = SavedRun(),
 ) {
     private val history = ArrayList<GameState>()
-    private val played = ArrayList<Int>()
+
+    /** Les gestes joués : chacun est la liste de ses marquages codés. */
+    private val steps = ArrayList<List<Int>>()
 
     var state: GameState = Rules.initial(level)
         private set
@@ -65,101 +40,106 @@ class GameSession(
     var hints: Int = saved.hints
         private set
 
-    val moves: List<Int> get() = played.toList()
+    /** Bouts de clôture retirés en cours de partie (un sans-faute n'en retire aucun). */
+    private var removed = 0
+
+    val moves: List<Int> get() = steps.flatten()
 
     val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
 
     init {
-        // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        // Une sauvegarde abîmée s'arrête au premier marquage impossible : la partie reste jouable.
+        for (op in saved.moves) {
+            val edge = op / Mark.entries.size
+            if (edge >= level.grid.edges) break
+            if (play(Rules.apply(state, mapOf(edge to Mark.entries[op % Mark.entries.size]))) !is MoveResult.Moved) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
+    /** Toucher le côté [edge] : vide, clôture, croix, puis vide. */
+    fun tap(edge: Int): MoveResult = play(Rules.tap(state, edge))
+
+    /** Tracé du doigt sur les côtés [edges] : clôture partout, ou tout gommer. */
+    fun stroke(edges: List<Int>): MoveResult = play(Rules.stroke(state, edges))
+
+    private fun play(result: MoveResult): MoveResult {
         if (result is MoveResult.Moved) {
+            if (steps.size >= MAX_STEPS || steps.sumOf { it.size } + result.changes.size > MAX_OPS) compact()
             history += state
-            played += busId
+            steps += result.changes.map { encode(it.edge, it.after) }
+            removed += result.changes.count { it.before == Mark.FENCE }
             state = result.state
         }
         return result
     }
 
-    fun undo(): Boolean {
-        if (!canUndo) return false
+    /** Annule le dernier geste. Renvoie ses changements (à défaire), ou `null` s'il n'y a rien à annuler. */
+    fun undo(): List<EdgeChange>? {
+        if (!canUndo) return null
+        val before = state
         state = history.removeAt(history.lastIndex)
-        played.removeAt(played.lastIndex)
         undos++
-        return true
+        return steps.removeAt(steps.lastIndex).map { op ->
+            val edge = op / Mark.entries.size
+            EdgeChange(edge, before.marks[edge], state.marks[edge])
+        }
     }
 
     fun restart() {
         history.clear()
-        played.clear()
+        steps.clear()
         state = Rules.initial(level)
         undos = 0
         hints = 0
+        removed = 0
     }
 
     fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
-
-    /** Compte un indice demandé (il coûte une étoile). */
+    /** Compte un indice demandé (les étoiles en dépendent). */
     fun useHint() {
         hints++
     }
 
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
-    }
-
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
+    /** Étoiles d'une victoire : 3 sans indice, 2 avec un ou deux, 1 au-delà. */
     fun stars(): Int =
         when {
-            hints == 0 && undos == 0 -> 3
-            hints == 0 -> 2
+            hints == 0 -> 3
+            hints <= 2 -> 2
             else -> 1
         }
 
-    companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
-            }
-        }
+    /** Vrai si rien n'a été défait : ni annulation, ni bout de clôture retiré. */
+    fun isClean(): Boolean = undos == 0 && removed == 0
 
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
+    /**
+     * Une très longue partie est réécrite au plus court : un seul geste qui pose les marquages
+     * actuels, pour que la sauvegarde reste petite. L'annulation repart de là.
+     */
+    private fun compact() {
+        val marks = state.marks
+        history.clear()
+        steps.clear()
+        val wanted = marks.withIndex().filter { it.value != Mark.EMPTY }.associate { it.index to it.value }
+        val initial = Rules.initial(level)
+        if (wanted.isNotEmpty()) {
+            history += initial
+            steps += wanted.map { (edge, mark) -> encode(edge, mark) }
         }
+        // L'historique réécrit ne dit plus ce qui a été défait : on le retient autrement.
+        undos = maxOf(undos, 1)
+    }
+
+    companion object {
+        /** Au-delà, l'historique est compacté. */
+        const val MAX_STEPS = 300
+
+        /** Au-delà, l'historique est compacté aussi : la sauvegarde en accepte 600. */
+        const val MAX_OPS = 400
+
+        fun encode(
+            edge: Int,
+            mark: Mark,
+        ): Int = edge * Mark.entries.size + mark.ordinal
     }
 }

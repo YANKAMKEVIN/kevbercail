@@ -1,28 +1,27 @@
 package dev.kevin.kevbercail.domain.generator
 
+import dev.kevin.kevbercail.domain.model.Animal
 import dev.kevin.kevbercail.domain.model.Level
-import dev.kevin.kevbercail.domain.model.MoveResult
-import dev.kevin.kevbercail.domain.model.Status
-import dev.kevin.kevbercail.domain.rules.Rules
-import dev.kevin.kit.random.Mulberry32
+import dev.kevin.kevbercail.domain.solver.Solution
+import dev.kevin.kevbercail.domain.solver.Solver
 
-/** Mesure de difficulté : part des parties gagnées par un joueur qui touche au hasard un minibus libre. */
+/**
+ * Mesure de difficulté d'un pré, pour régler la courbe de la campagne : sa taille, les cases muettes
+ * (ni chiffre ni bête), la longueur de la chaîne de déductions et les paris nécessaires au solveur.
+ */
 object Difficulty {
-    fun randomWinRate(
+    private const val SILENT = 2
+    private const val PASS = 3
+    private const val GUESS = 15
+    private const val SIZE_DIV = 2
+
+    fun score(level: Level): Int = score(level, Solver.solve(level))
+
+    fun score(
         level: Level,
-        playouts: Int,
-        seed: Long,
-    ): Double {
-        val rng = Mulberry32(seed)
-        var wins = 0
-        repeat(playouts) {
-            var state = Rules.initial(level)
-            while (state.status == Status.PLAYING) {
-                val free = Rules.exitable(state)
-                state = (Rules.tap(state, free[rng.nextInt(free.size)]) as MoveResult.Moved).state
-            }
-            if (state.status == Status.WON) wins++
-        }
-        return wins.toDouble() / playouts
+        solution: Solution,
+    ): Int {
+        val silent = level.clues.indices.count { !level.hasClue(it) && level.animals[it] == Animal.NONE }
+        return level.grid.cells / SIZE_DIV + SILENT * silent + PASS * solution.passes + GUESS * solution.guesses
     }
 }

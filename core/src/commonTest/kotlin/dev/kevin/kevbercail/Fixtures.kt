@@ -1,14 +1,12 @@
 package dev.kevin.kevbercail
 
-import dev.kevin.kevbercail.domain.model.Bus
-import dev.kevin.kevbercail.domain.model.Dest
-import dev.kevin.kevbercail.domain.model.Dir
 import dev.kevin.kevbercail.domain.model.GameState
 import dev.kevin.kevbercail.domain.model.Level
 import dev.kevin.kevbercail.domain.model.MoveResult
 import dev.kevin.kevbercail.domain.model.Progress
 import dev.kevin.kevbercail.domain.repository.ProgressRepository
 import dev.kevin.kevbercail.domain.rules.Rules
+import dev.kevin.kevbercail.domain.solver.Solver
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -30,35 +28,34 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
+/** Un mouton seul au milieu, quatre loups autour : la clôture fait le tour de la case du milieu. */
+val PEN = Level.parse(".L.", "LML", ".L.")
+
+/** Un pré de deux cases sans rien : plusieurs enclos possibles. */
+val OPEN = Level.parse("..")
+
+/** Un pré 2 x 2 : un mouton en haut à gauche, un chiffre 2 en bas à droite. */
+val SMALL = Level.parse("M.", ".2")
+
+/** Le côté horizontal du haut de la case (x, y) et le côté vertical à sa gauche. */
+fun Level.top(
     x: Int,
     y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+): Int = grid.hEdge(x, y)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+fun Level.left(
+    x: Int,
+    y: Int,
+): Int = grid.vEdge(x, y)
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/** Les côtés clôturés de la solution, dans l'ordre. */
+fun Level.solutionEdges(): List<Int> {
+    val fences = Solver.fences(this, Solver.solve(this).first!!)
+    return fences.indices.filter { fences[it] }
+}
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/** Touche les côtés dans l'ordre. */
+fun GameState.tap(vararg edges: Int): GameState = edges.fold(this) { s, e -> (Rules.tap(s, e) as MoveResult.Moved).state }
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/** Clôture les côtés d'un trait. */
+fun GameState.fence(edges: List<Int>): GameState = (Rules.stroke(this, edges) as MoveResult.Moved).state

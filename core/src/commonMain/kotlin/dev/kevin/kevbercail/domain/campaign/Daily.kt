@@ -4,10 +4,9 @@ import dev.kevin.kevbercail.domain.generator.GenParams
 import dev.kevin.kevbercail.domain.generator.LevelGenerator
 import dev.kevin.kevbercail.domain.model.Level
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** Le pré du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    private val PARAMS = GenParams(6, 7, fill = 0.5, wiggle = 0.6, sheep = 2, wolves = 2, target = 66)
 
     fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
 
