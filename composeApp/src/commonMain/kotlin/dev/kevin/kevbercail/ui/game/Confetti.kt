@@ -76,7 +76,7 @@ fun Confetti(modifier: Modifier = Modifier) {
     }
 }
 
-private val CONFETTI = BercailColors.Stages + listOf(BercailColors.Sun, BercailColors.WoodLight, BercailColors.Water)
+private val CONFETTI = BercailColors.Stages + listOf(BercailColors.Sun, BercailColors.RailLight, BercailColors.Grass)
 
 private const val SEED = 2026
 private const val PIECES = 70

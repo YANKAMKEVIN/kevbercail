@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : crème, encre brune, orange latérite pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : crème, encre brune, indigo pour agir ; Material 3 pour les composants système. */
 @Composable
 fun BercailTheme(content: @Composable () -> Unit) {
     val scheme =
@@ -15,23 +15,23 @@ fun BercailTheme(content: @Composable () -> Unit) {
             onPrimary = BercailColors.White,
             secondary = BercailColors.Sun,
             onSecondary = BercailColors.Ink,
-            background = BercailColors.Sand,
+            background = BercailColors.Cream,
             onBackground = BercailColors.Ink,
             surface = BercailColors.Paper,
             onSurface = BercailColors.Ink,
-            surfaceVariant = BercailColors.SandDeep,
+            surfaceVariant = BercailColors.CreamDeep,
             onSurfaceVariant = BercailColors.InkSoft,
-            outline = BercailColors.SandLine,
+            outline = BercailColors.CreamLine,
             error = BercailColors.Danger,
         )
     MaterialTheme(colorScheme = scheme) {
-        CompositionLocalProvider(LocalCastorTypography provides castorTypography(), content = content)
+        CompositionLocalProvider(LocalBercailTypography provides bercailTypography(), content = content)
     }
 }
 
 /** Accès court aux styles du jeu : `BercailTheme.type.title`. */
 object BercailTheme {
-    val type: CastorTypography
+    val type: BercailTypography
         @Composable @ReadOnlyComposable
-        get() = LocalCastorTypography.current
+        get() = LocalBercailTypography.current
 }

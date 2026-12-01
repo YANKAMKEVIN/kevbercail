@@ -53,7 +53,7 @@ fun AppButton(
     val lip =
         when (style) {
             ButtonStyle.PRIMARY -> BercailColors.ActionDeep
-            ButtonStyle.SECONDARY -> BercailColors.SandLine
+            ButtonStyle.SECONDARY -> BercailColors.CreamLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
@@ -78,7 +78,7 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, BercailColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, BercailColors.CreamLine, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,

@@ -25,21 +25,31 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevbercail.domain.model.Fault
 import dev.kevin.kevbercail.domain.model.GameState
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.session.Hint
 import dev.kevin.kevbercail.domain.session.HintReason
-import dev.kevin.kevbercail.domain.session.Hints
 import dev.kevin.kevbercail.game.GameUiState
 import dev.kevin.kevbercail.resources.Res
-import dev.kevin.kevbercail.resources.blocked_crossing
-import dev.kevin.kevbercail.resources.fault_cut
-import dev.kevin.kevbercail.resources.fault_over
-import dev.kevin.kevbercail.resources.hint_all_needed
-import dev.kevin.kevbercail.resources.hint_at_least
+import dev.kevin.kevbercail.resources.fault_clue_short
+import dev.kevin.kevbercail.resources.fault_crowded
+import dev.kevin.kevbercail.resources.fault_fork
+import dev.kevin.kevbercail.resources.fault_sheep_out
+import dev.kevin.kevbercail.resources.fault_stray
+import dev.kevin.kevbercail.resources.fault_wolf_in
 import dev.kevin.kevbercail.resources.hint_chain
+import dev.kevin.kevbercail.resources.hint_clue_all
+import dev.kevin.kevbercail.resources.hint_clue_full
+import dev.kevin.kevbercail.resources.hint_corner_full
+import dev.kevin.kevbercail.resources.hint_dead_end
+import dev.kevin.kevbercail.resources.hint_keep_going
 import dev.kevin.kevbercail.resources.hint_none
-import dev.kevin.kevbercail.resources.hint_only_way
-import dev.kevin.kevbercail.resources.hint_over
-import dev.kevin.kevbercail.resources.hint_wrong
+import dev.kevin.kevbercail.resources.hint_remove_cross
+import dev.kevin.kevbercail.resources.hint_remove_crowded
+import dev.kevin.kevbercail.resources.hint_remove_fence
+import dev.kevin.kevbercail.resources.hint_same_side
+import dev.kevin.kevbercail.resources.hint_sheep_border
+import dev.kevin.kevbercail.resources.hint_sheep_wolf
+import dev.kevin.kevbercail.resources.hint_wolf_border
 import dev.kevin.kevbercail.resources.upcoming
 import dev.kevin.kevbercail.ui.components.BercailIcons
 import dev.kevin.kevbercail.ui.text.label
@@ -48,14 +58,13 @@ import dev.kevin.kevbercail.ui.theme.BercailColors
 import dev.kevin.kevbercail.ui.theme.BercailTheme
 import dev.kevin.kevbercail.ui.theme.Dimens
 import dev.kevin.kevbercail.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(BercailColors.Paper, BercailColors.SandLine),
+    INFO(BercailColors.Paper, BercailColors.CreamLine),
     ADVICE(BercailColors.Paper, BercailColors.Sun),
     WARNING(BercailColors.Paper, BercailColors.Danger),
 }
@@ -68,7 +77,7 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est refusé, l'indice demandé, la règle enfreinte, la leçon du niveau, la nouveauté qui approche).
+ * (l'indice demandé, la règle enfreinte, la leçon du niveau, la nouveauté qui approche).
  */
 @Composable
 fun MessageStrip(
@@ -108,19 +117,8 @@ private fun messageFor(state: GameUiState): Message? {
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        state.blocked != null -> Message(stringResource(Res.string.blocked_crossing), Tone.WARNING, BercailIcons.Lock)
         hint != null -> Message(hintText(hint, state.game), Tone.ADVICE, BercailIcons.Hint)
-        fault is Fault.TooMany ->
-            Message(
-                stringResource(
-                    Res.string.fault_over,
-                    state.game.level.islands[fault.islandId]
-                        .need,
-                ),
-                Tone.WARNING,
-                null,
-            )
-        fault is Fault.Isolated -> Message(stringResource(Res.string.fault_cut), Tone.WARNING, null)
+        fault != null -> Message(faultText(fault, state.game), Tone.WARNING, null)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
         upcoming != null ->
             Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, BercailIcons.Lock)
@@ -128,25 +126,55 @@ private fun messageFor(state: GameUiState): Message? {
     }
 }
 
-/** L'indice dit pourquoi ce pont : il cite la déduction, c'est ce qui apprend à jouer. */
+/** La règle enfreinte, dite simplement : c'est l'échec court qui explique. */
+@Composable
+private fun faultText(
+    fault: Fault,
+    game: GameState,
+): String =
+    when (fault) {
+        is Fault.Fork -> stringResource(Res.string.fault_fork)
+        is Fault.Crowded -> stringResource(Res.string.fault_crowded, game.level.clue(fault.cell))
+        is Fault.Stray -> stringResource(Res.string.fault_stray)
+        is Fault.SheepOut -> stringResource(Res.string.fault_sheep_out)
+        is Fault.WolfIn -> stringResource(Res.string.fault_wolf_in)
+        is Fault.ClueShort -> stringResource(Res.string.fault_clue_short, game.level.clue(fault.cell))
+    }
+
+/** L'indice dit pourquoi ce côté : il cite la déduction, c'est ce qui apprend à jouer. */
 @Composable
 private fun hintText(
     hint: Hint,
     game: GameState,
 ): String =
     when (hint) {
-        is Hint.Add -> {
-            val need = game.level.islands[hint.islandId].need
-            val neighbours = game.level.linksOf[hint.islandId].count { Hints.room(game, it, hint.islandId) > 0 || game.bridges[it] > 0 }
-            when (hint.reason) {
-                HintReason.ONLY_WAY -> stringResource(Res.string.hint_only_way, need)
-                HintReason.ALL_NEEDED -> pluralStringResource(Res.plurals.hint_all_needed, neighbours, need, neighbours)
-                HintReason.AT_LEAST_ONE -> pluralStringResource(Res.plurals.hint_at_least, neighbours, need, neighbours)
-                HintReason.CHAIN -> stringResource(Res.string.hint_chain)
+        is Hint.Place -> placeText(hint, game)
+        is Hint.Remove -> {
+            val crowded = hint.cell
+            when {
+                crowded != null -> stringResource(Res.string.hint_remove_crowded, game.level.clue(crowded))
+                hint.mark == Mark.CROSS -> stringResource(Res.string.hint_remove_cross)
+                else -> stringResource(Res.string.hint_remove_fence)
             }
         }
-        is Hint.Remove ->
-            hint.islandId?.let { stringResource(Res.string.hint_over, game.level.islands[it].need) }
-                ?: stringResource(Res.string.hint_wrong)
         Hint.None -> stringResource(Res.string.hint_none)
     }
+
+@Composable
+private fun placeText(
+    hint: Hint.Place,
+    game: GameState,
+): String {
+    val clue = hint.cell?.let { game.level.clue(it) } ?: 0
+    val border = game.grid.onBorder(hint.edge)
+    return when (hint.reason) {
+        HintReason.SHEEP_WOLF -> stringResource(if (border) Res.string.hint_sheep_border else Res.string.hint_sheep_wolf)
+        HintReason.SAME_SIDE -> stringResource(if (border) Res.string.hint_wolf_border else Res.string.hint_same_side)
+        HintReason.CLUE_ALL -> stringResource(Res.string.hint_clue_all, clue)
+        HintReason.CLUE_FULL -> stringResource(Res.string.hint_clue_full, clue)
+        HintReason.KEEP_GOING -> stringResource(Res.string.hint_keep_going)
+        HintReason.CORNER_FULL -> stringResource(Res.string.hint_corner_full)
+        HintReason.DEAD_END -> stringResource(Res.string.hint_dead_end)
+        HintReason.CHAIN -> stringResource(Res.string.hint_chain)
+    }
+}

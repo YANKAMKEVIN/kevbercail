@@ -15,7 +15,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -24,22 +23,19 @@ import dev.kevin.kevbercail.game.GameEvent
 import dev.kevin.kevbercail.game.GameUiState
 import dev.kevin.kevbercail.scene.BoardGeometry
 import dev.kevin.kevbercail.scene.BoardScene
+import dev.kevin.kevbercail.scene.StrokeTracer
 import dev.kevin.kevbercail.ui.components.LocalAnimated
 import dev.kevin.kevbercail.ui.theme.BercailTheme
 import kotlin.math.PI
+import kotlin.math.hypot
 import kotlin.math.sin
 
-/** Le geste en cours : glisser depuis l'île [from], le doigt est en [point]. */
-data class Drag(
-    val from: Int,
-    val point: Offset,
-)
-
 /**
- * Le plateau : l'étang, ses ponts et ses îles, dessinés d'après la scène à l'instant présent. On glisse
- * d'une île vers sa voisine pour poser un pont ; pendant le geste, le pont à venir s'affiche en
- * transparence. Le plateau ne redessine en continu que pendant une animation ou un geste ; au repos,
- * il ne coûte rien. Îles et passages sont aussi des éléments lisibles par un lecteur d'écran.
+ * Le plateau : le pré, ses piquets, la clôture, les chiffres et les bêtes, dessinés d'après la scène
+ * à l'instant présent. On glisse le doigt de piquet en piquet pour clôturer tout un tracé (le tracé
+ * à venir s'affiche en transparence avant de lâcher), ou on touche un côté pour faire tourner son
+ * marquage. Le plateau ne redessine en continu que pendant une animation ; au repos, il ne coûte rien.
+ * Côtés et cases sont aussi des éléments lisibles par un lecteur d'écran.
  */
 @Composable
 fun BoardView(
@@ -53,10 +49,10 @@ fun BoardView(
     val animated = LocalAnimated.current
     val focus = focusOf(state)
     var frame by remember { mutableLongStateOf(now()) }
-    var drag by remember { mutableStateOf<Drag?>(null) }
+    var traced by remember { mutableStateOf<List<Int>>(emptyList()) }
     val send by rememberUpdatedState(onEvent)
-    val pulsing = animated && focus != null
-    LaunchedEffect(state.game, state.blocked?.stamp, pulsing) {
+    val pulsing = animated && (focus != null || state.pointAt != null)
+    LaunchedEffect(state.game, state.hint, pulsing) {
         do {
             withFrameNanos { }
             frame = now()
@@ -72,8 +68,8 @@ fun BoardView(
             }
         val digits =
             remember(g, digitStyle) {
-                val size = with(density) { (g.islandRadius * DIGIT_SIZE).toSp() }
-                (0..MAX_NEED).map { measurer.measure("$it", digitStyle.copy(fontSize = size)) }
+                val size = with(density) { (g.cell * DIGIT_SIZE).toSp() }
+                (0..MAX_CLUE).map { measurer.measure("$it", digitStyle.copy(fontSize = size)) }
             }
         Canvas(
             Modifier
@@ -82,28 +78,38 @@ fun BoardView(
                 .pointerInput(g) {
                     awaitEachGesture {
                         val down = awaitFirstDown()
-                        val from = g.islandAt(down.position.x, down.position.y) ?: return@awaitEachGesture
+                        val start = g.vertexAt(down.position.x, down.position.y) ?: return@awaitEachGesture
                         down.consume()
-                        drag = Drag(from, down.position)
+                        val tracer = StrokeTracer(g, start)
+                        var moved = false
                         try {
                             while (true) {
                                 val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                                 change.consume()
-                                drag = Drag(from, change.position)
+                                val p = change.position
+                                if (hypot(p.x - down.position.x, p.y - down.position.y) > viewConfiguration.touchSlop) moved = true
+                                if (moved) {
+                                    tracer.moveTo(p.x, p.y)
+                                    traced = tracer.traced
+                                }
                                 if (!change.pressed) {
-                                    g.dragTarget(from, change.position.x, change.position.y)?.let { send(GameEvent.Bridge(from, it)) }
+                                    val edges = tracer.traced
+                                    when {
+                                        edges.isNotEmpty() -> send(GameEvent.Stroke(edges))
+                                        !moved -> g.edgeAt(down.position.x, down.position.y)?.let { send(GameEvent.EdgeTapped(it)) }
+                                    }
                                     break
                                 }
                             }
                         } finally {
-                            drag = null
+                            traced = emptyList()
                         }
                     }
                 },
         ) {
             val beat = if (animated) (sin(frame % GLOW_MS / GLOW_MS.toFloat() * 2 * PI.toFloat()) + 1f) / 2f else 1f
-            drawPond(g, level)
-            drawBoard(g, state, scene, frame, BoardMarks(focus, beat, drag), digits)
+            drawField(g)
+            drawBoard(g, state, scene, frame, BoardMarks(focus, beat, traced), digits)
         }
         BoardTargets(state, g, onEvent)
         state.pointAt?.let { TutorialHand(g, it, frame, animated) }
@@ -111,5 +117,5 @@ fun BoardView(
 }
 
 private const val GLOW_MS = 1100L
-private const val DIGIT_SIZE = 1.05f
-private const val MAX_NEED = 8
+private const val DIGIT_SIZE = 0.36f
+private const val MAX_CLUE = 3

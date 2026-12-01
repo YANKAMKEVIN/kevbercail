@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.Font
  * Nunito pour le texte. Échelle courte : six tailles.
  */
 @Immutable
-data class CastorTypography(
+data class BercailTypography(
     /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
     val display: TextStyle,
     val title: TextStyle,
@@ -34,7 +34,7 @@ data class CastorTypography(
 )
 
 @Composable
-fun castorTypography(): CastorTypography {
+fun bercailTypography(): BercailTypography {
     val round =
         FontFamily(
             Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
@@ -46,7 +46,7 @@ fun castorTypography(): CastorTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    return CastorTypography(
+    return BercailTypography(
         display =
             TextStyle(
                 fontFamily = round,
@@ -101,4 +101,4 @@ fun castorTypography(): CastorTypography {
     )
 }
 
-val LocalCastorTypography = staticCompositionLocalOf<CastorTypography> { error("BercailTheme absent") }
+val LocalBercailTypography = staticCompositionLocalOf<BercailTypography> { error("BercailTheme absent") }

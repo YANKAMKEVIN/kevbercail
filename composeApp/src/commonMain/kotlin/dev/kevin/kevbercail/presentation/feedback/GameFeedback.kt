@@ -7,27 +7,30 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val ISLAND_STEPS = 6
+    /** Notes de la gamme jouées par les piquets d'un tracé, puis par les chiffres complétés. */
+    const val STEPS = 6
     const val MUSIC = "musique"
+    const val CROSS = "croix"
     const val REMOVE = "retrait"
-    const val BLOCKED = "bloque"
+    const val CLOSE = "ferme"
+    const val FAULT = "faute"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
     const val VICTORY = "victoire"
     const val CHEST = "coffre"
 
-    /** Premier (1) ou second (2) pont posé. */
-    fun bridge(step: Int) = "pont_${step.coerceIn(1, 2)}"
+    /** Un piquet planté : la note monte le long du tracé. */
+    fun fence(step: Int) = "piquet_${step % STEPS}"
 
-    fun island(step: Int) = "ile_$step"
+    fun clue(step: Int) = "chiffre_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        listOf(bridge(1), bridge(2)) +
-            (0 until ISLAND_STEPS).map(::island) +
-            listOf(MUSIC, REMOVE, BLOCKED, UNDO, HINT, UI, VICTORY, CHEST) +
+        (0 until STEPS).map(::fence) +
+            (0 until STEPS).map(::clue) +
+            listOf(MUSIC, CROSS, REMOVE, CLOSE, FAULT, UNDO, HINT, UI, VICTORY, CHEST) +
             (0..2).map(::star)
 }
 
@@ -40,9 +43,14 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun build(step: Int) {
-        sounds.play(Sounds.bridge(step), sfx)
+    override fun fence(step: Int) {
+        sounds.play(Sounds.fence(step), sfx)
         if (hapticsOn) haptics.click()
+    }
+
+    override fun cross() {
+        sounds.play(Sounds.CROSS, sfx)
+        if (hapticsOn) haptics.tick()
     }
 
     override fun remove() {
@@ -50,15 +58,21 @@ class GameFeedback(
         if (hapticsOn) haptics.tick()
     }
 
-    /** Chaque île servie joue une note plus haute que la précédente. */
+    /** Chaque chiffre complété joue une note plus haute que le précédent. */
     override fun complete(step: Int) {
-        sounds.play(Sounds.island((step - 1).coerceIn(0, Sounds.ISLAND_STEPS - 1)), sfx)
+        sounds.play(Sounds.clue((step - 1).coerceIn(0, Sounds.STEPS - 1)), sfx)
         if (hapticsOn) haptics.thud(COMPLETE_THUD)
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    /** La boucle se ferme : le loquet de la barrière claque. */
+    override fun close() {
+        sounds.play(Sounds.CLOSE, sfx)
+        if (hapticsOn) haptics.thud(CLOSE_THUD)
+    }
+
+    override fun fault() {
+        sounds.play(Sounds.FAULT, sfx)
+        if (hapticsOn) haptics.thud(FAULT_THUD)
     }
 
     override fun undo() {
@@ -101,6 +115,7 @@ class GameFeedback(
 
     private companion object {
         const val COMPLETE_THUD = 0.4f
-        const val BLOCKED_THUD = 0.8f
+        const val CLOSE_THUD = 0.6f
+        const val FAULT_THUD = 0.8f
     }
 }

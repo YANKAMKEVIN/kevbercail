@@ -14,35 +14,36 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.kevin.kevbercail.ui.theme.BercailColors
 
-/** Humeurs et poses de Kossi, le castor bâtisseur. */
+/** Humeurs et poses de Wouri, le chien de berger. */
 enum class Mood {
-    /** Content, les pattes jointes. */
+    /** Assis, content, la langue un peu sortie. */
     HAPPY,
 
-    /** Les deux pattes en l'air, bouche ouverte. */
+    /** Les deux pattes en l'air, il aboie de joie. */
     CHEER,
 
-    /** Une planche sur l'épaule, un clin d'œil. */
+    /** Son bâton de berger contre l'épaule, un clin d'œil. */
     PROUD,
 
-    /** Patte au menton, il réfléchit (pause, indice). */
+    /** Une oreille dressée, la tête penchée : il réfléchit (pause, indice). */
     THINK,
 }
 
 /**
- * Kossi, le castor bâtisseur de la rivière : casque de chantier jaune, grandes incisives, queue plate
- * en pagaie. Dessiné en code, il reste net à toutes les tailles et change de pose selon le moment.
+ * Wouri, le chien de berger du village : pelage fauve et poitrail blanc, oreilles tombantes, foulard
+ * jaune noué au cou, et le bâton du berger qu'il garde fièrement. Dessiné en code, il reste net à
+ * toutes les tailles et change de pose selon le moment.
  */
 @Composable
 fun Mascot(
     mood: Mood,
     modifier: Modifier = Modifier,
 ) {
-    Canvas(modifier.clearAndSetSemantics {}) { drawBeaver(mood) }
+    Canvas(modifier.clearAndSetSemantics {}) { drawDog(mood) }
 }
 
 /** Repère de 100 x 100 unités centré dans le cadre. */
-private class Frame(
+internal class MascotFrame(
     scope: DrawScope,
 ) {
     val u = scope.size.minDimension / UNITS
@@ -60,151 +61,95 @@ private class Frame(
     ) = Size(w * u, h * u)
 }
 
-private fun DrawScope.drawBeaver(mood: Mood) {
-    val f = Frame(this)
-    drawOval(BercailColors.Shadow, f.at(18f, 90f), f.size(64f, 8f))
-    drawTail(f)
-    if (mood == Mood.PROUD) drawPlank(f)
-    // Corps et ventre.
-    drawOval(BercailColors.WoodDark, f.at(22f, 46f), f.size(56f, 48f))
-    drawOval(BercailColors.Fur, f.at(24f, 47.5f), f.size(52f, 44f))
-    drawOval(BercailColors.FurLight, f.at(34f, 58f), f.size(32f, 32f))
-    // Pieds.
-    drawOval(BercailColors.WoodDark, f.at(28f, 86f), f.size(16f, 8f))
-    drawOval(BercailColors.WoodDark, f.at(56f, 86f), f.size(16f, 8f))
+private fun DrawScope.drawDog(mood: Mood) {
+    val f = MascotFrame(this)
+    drawOval(BercailColors.Shadow, f.at(16f, 90f), f.size(68f, 8f))
+    drawTail(f, mood)
+    if (mood == Mood.PROUD) drawStaff(f)
+    // Corps assis et poitrail blanc.
+    drawOval(BercailColors.FurDark, f.at(23f, 48f), f.size(54f, 46f))
+    drawOval(BercailColors.Fur, f.at(25f, 49.5f), f.size(50f, 42f))
+    drawOval(BercailColors.Wool, f.at(36f, 54f), f.size(28f, 34f))
+    // Pattes arrière.
+    drawOval(BercailColors.FurDark, f.at(24f, 84f), f.size(20f, 9f))
+    drawOval(BercailColors.FurDark, f.at(56f, 84f), f.size(20f, 9f))
+    drawOval(BercailColors.Wool, f.at(26f, 85f), f.size(15f, 6.5f))
+    drawOval(BercailColors.Wool, f.at(59f, 85f), f.size(15f, 6.5f))
+    drawScarf(f)
     drawHead(f, mood)
     drawPaws(f, mood)
 }
 
-/** La queue plate, quadrillée comme une pagaie. */
-private fun DrawScope.drawTail(f: Frame) {
-    rotate(TAIL_TILT, f.at(70f, 80f)) {
-        drawRoundRect(BercailColors.WoodDark, f.at(64f, 70f), f.size(30f, 18f), CornerRadius(9 * f.u))
-        for (i in 1..3) {
-            val x = 64f + i * 7.5f
-            drawLine(BercailColors.Ink.copy(alpha = 0.35f), f.at(x, 72f), f.at(x, 86f), 1.2f * f.u)
-        }
-        drawLine(BercailColors.Ink.copy(alpha = 0.35f), f.at(67f, 79f), f.at(91f, 79f), 1.2f * f.u)
-    }
-}
-
-private fun DrawScope.drawPlank(f: Frame) {
-    rotate(PLANK_TILT, f.at(50f, 40f)) {
-        drawRoundRect(BercailColors.WoodDark, f.at(2f, 30f), f.size(96f, 11f), CornerRadius(2.5f * f.u))
-        drawRoundRect(BercailColors.WoodLight, f.at(3f, 31f), f.size(94f, 9f), CornerRadius(2f * f.u))
-        drawLine(BercailColors.Wood, f.at(8f, 35.5f), f.at(92f, 35.5f), 1.2f * f.u)
-    }
-}
-
-@Suppress("LongMethod")
-private fun DrawScope.drawHead(
-    f: Frame,
+/** La queue en panache, qui remue plus haut quand il est content. */
+private fun DrawScope.drawTail(
+    f: MascotFrame,
     mood: Mood,
 ) {
-    // Oreilles, tête.
-    drawCircle(BercailColors.WoodDark, 7f * f.u, f.at(29f, 20f))
-    drawCircle(BercailColors.WoodDark, 7f * f.u, f.at(71f, 20f))
-    drawCircle(BercailColors.WoodDark, 27f * f.u, f.at(50f, 38f))
-    drawCircle(BercailColors.Fur, 25.5f * f.u, f.at(50f, 38f))
-    // Casque de chantier.
-    val helmet = Path()
-    helmet.moveTo(f.at(25f, 27f).x, f.at(25f, 27f).y)
-    helmet.cubicTo(f.at(26f, 6f).x, f.at(26f, 6f).y, f.at(74f, 6f).x, f.at(74f, 6f).y, f.at(75f, 27f).x, f.at(75f, 27f).y)
-    helmet.close()
-    drawPath(helmet, BercailColors.Sun)
-    drawRoundRect(BercailColors.SunDeep, f.at(20f, 25f), f.size(60f, 5.5f), CornerRadius(2.75f * f.u))
-    drawRoundRect(BercailColors.SunDeep, f.at(46f, 9f), f.size(8f, 17f), CornerRadius(3f * f.u))
-    // Museau, nez, dents.
-    drawOval(BercailColors.FurLight, f.at(36f, 41f), f.size(28f, 19f))
-    drawRoundRect(BercailColors.White, f.at(44.6f, 52f), f.size(5f, 8f), CornerRadius(1.2f * f.u))
-    drawRoundRect(BercailColors.White, f.at(50.4f, 52f), f.size(5f, 8f), CornerRadius(1.2f * f.u))
-    drawLine(BercailColors.SandLine, f.at(50f, 52.5f), f.at(50f, 59.5f), 0.8f * f.u)
-    drawOval(BercailColors.Ink, f.at(44f, 42f), f.size(12f, 7.5f))
-    drawCircle(BercailColors.White.copy(alpha = 0.6f), 1.4f * f.u, f.at(47.5f, 43.8f))
-    drawMouth(f, mood)
-    drawEyes(f, mood)
-    // Joues.
-    drawCircle(BercailColors.ActionLight.copy(alpha = 0.35f), 4f * f.u, f.at(32f, 46f))
-    drawCircle(BercailColors.ActionLight.copy(alpha = 0.35f), 4f * f.u, f.at(68f, 46f))
-}
-
-private fun DrawScope.drawMouth(
-    f: Frame,
-    mood: Mood,
-) {
-    val mouth = Path()
-    val stroke = Stroke(2f * f.u, cap = StrokeCap.Round)
-    when (mood) {
-        Mood.CHEER -> {
-            mouth.moveTo(f.at(41f, 50f).x, f.at(41f, 50f).y)
-            mouth.quadraticTo(f.at(50f, 66f).x, f.at(50f, 66f).y, f.at(59f, 50f).x, f.at(59f, 50f).y)
-            mouth.close()
-            drawPath(mouth, BercailColors.Ink)
-            drawRoundRect(BercailColors.White, f.at(44.6f, 50f), f.size(5f, 7f), CornerRadius(1.2f * f.u))
-            drawRoundRect(BercailColors.White, f.at(50.4f, 50f), f.size(5f, 7f), CornerRadius(1.2f * f.u))
-        }
-        Mood.THINK -> drawLine(BercailColors.Ink, f.at(44f, 51f), f.at(55f, 50f), 2f * f.u, StrokeCap.Round)
-        Mood.HAPPY, Mood.PROUD -> {
-            mouth.moveTo(f.at(40f, 49f).x, f.at(40f, 49f).y)
-            mouth.quadraticTo(f.at(50f, 55f).x, f.at(50f, 55f).y, f.at(60f, 49f).x, f.at(60f, 49f).y)
-            drawPath(mouth, BercailColors.Ink, style = stroke)
-        }
+    val tilt = if (mood == Mood.CHEER || mood == Mood.HAPPY) TAIL_UP else TAIL_DOWN
+    rotate(tilt, f.at(72f, 80f)) {
+        drawOval(BercailColors.FurDark, f.at(68f, 62f), f.size(14f, 26f))
+        drawOval(BercailColors.Fur, f.at(69.5f, 63f), f.size(11f, 23f))
+        drawOval(BercailColors.Wool, f.at(71f, 62f), f.size(8f, 8f))
     }
 }
 
-private fun DrawScope.drawEyes(
-    f: Frame,
-    mood: Mood,
-) {
-    val gaze =
-        when (mood) {
-            Mood.THINK -> Offset(1.5f * f.u, -1.8f * f.u)
-            else -> Offset.Zero
-        }
-    for ((index, x) in listOf(39f, 61f).withIndex()) {
-        val closed = mood == Mood.CHEER || (mood == Mood.PROUD && index == 1)
-        if (closed) {
-            // Œil rieur : un arc.
-            val arc = Path()
-            arc.moveTo(f.at(x - 4.5f, 35f).x, f.at(x - 4.5f, 35f).y)
-            arc.quadraticTo(f.at(x, 29f).x, f.at(x, 29f).y, f.at(x + 4.5f, 35f).x, f.at(x + 4.5f, 35f).y)
-            drawPath(arc, BercailColors.Ink, style = Stroke(2.4f * f.u, cap = StrokeCap.Round))
-        } else {
-            drawCircle(BercailColors.White, 6f * f.u, f.at(x, 34f))
-            drawCircle(BercailColors.Ink, 3.4f * f.u, f.at(x, 34.5f) + gaze)
-            drawCircle(BercailColors.White, 1.2f * f.u, f.at(x - 1.2f, 33.2f) + gaze)
-        }
+/** Le bâton du berger, poli par les années, avec sa crosse. */
+private fun DrawScope.drawStaff(f: MascotFrame) {
+    rotate(STAFF_TILT, f.at(20f, 60f)) {
+        drawLine(BercailColors.Post, f.at(18f, 18f), f.at(18f, 94f), 4.2f * f.u, StrokeCap.Round)
+        drawLine(BercailColors.RailLight, f.at(17.2f, 22f), f.at(17.2f, 90f), 1.4f * f.u, StrokeCap.Round)
+        val crook = Path()
+        crook.moveTo(f.at(18f, 18f).x, f.at(18f, 18f).y)
+        crook.cubicTo(f.at(18f, 6f).x, f.at(18f, 6f).y, f.at(31f, 6f).x, f.at(31f, 6f).y, f.at(30f, 15f).x, f.at(30f, 15f).y)
+        drawPath(crook, BercailColors.Post, style = Stroke(4.2f * f.u, cap = StrokeCap.Round))
     }
+}
+
+/** Le foulard jaune noué au cou, avec un liseré à motif. */
+private fun DrawScope.drawScarf(f: MascotFrame) {
+    drawRoundRect(BercailColors.SunDeep, f.at(30f, 52f), f.size(40f, 8f), CornerRadius(4f * f.u))
+    drawRoundRect(BercailColors.Sun, f.at(31f, 52.5f), f.size(38f, 6f), CornerRadius(3f * f.u))
+    val knot = Path()
+    knot.moveTo(f.at(44f, 57f).x, f.at(44f, 57f).y)
+    knot.lineTo(f.at(56f, 57f).x, f.at(56f, 57f).y)
+    knot.lineTo(f.at(50f, 68f).x, f.at(50f, 68f).y)
+    knot.close()
+    drawPath(knot, BercailColors.SunDeep)
+    for (i in 0..4) drawCircle(BercailColors.ClueDone, 0.9f * f.u, f.at(36f + i * 7f, 55.5f))
 }
 
 private fun DrawScope.drawPaws(
-    f: Frame,
+    f: MascotFrame,
     mood: Mood,
 ) {
-    val paw = 5.5f * f.u
+    val paw = 5f * f.u
     when (mood) {
         Mood.HAPPY -> {
-            drawCircle(BercailColors.WoodDark, paw, f.at(42f, 66f))
-            drawCircle(BercailColors.WoodDark, paw, f.at(58f, 66f))
+            drawLine(BercailColors.Fur, f.at(42f, 72f), f.at(42f, 86f), 8f * f.u, StrokeCap.Round)
+            drawLine(BercailColors.Fur, f.at(58f, 72f), f.at(58f, 86f), 8f * f.u, StrokeCap.Round)
+            drawCircle(BercailColors.Wool, paw, f.at(42f, 88f))
+            drawCircle(BercailColors.Wool, paw, f.at(58f, 88f))
         }
         Mood.CHEER -> {
-            drawLine(BercailColors.Fur, f.at(28f, 58f), f.at(14f, 40f), 8f * f.u, StrokeCap.Round)
-            drawLine(BercailColors.Fur, f.at(72f, 58f), f.at(86f, 40f), 8f * f.u, StrokeCap.Round)
-            drawCircle(BercailColors.WoodDark, paw, f.at(13f, 38f))
-            drawCircle(BercailColors.WoodDark, paw, f.at(87f, 38f))
+            drawLine(BercailColors.Fur, f.at(30f, 62f), f.at(15f, 42f), 8f * f.u, StrokeCap.Round)
+            drawLine(BercailColors.Fur, f.at(70f, 62f), f.at(85f, 42f), 8f * f.u, StrokeCap.Round)
+            drawCircle(BercailColors.Wool, paw, f.at(14f, 40f))
+            drawCircle(BercailColors.Wool, paw, f.at(86f, 40f))
         }
         Mood.PROUD -> {
-            drawCircle(BercailColors.WoodDark, paw, f.at(28f, 52f))
-            drawCircle(BercailColors.WoodDark, paw, f.at(58f, 68f))
+            drawLine(BercailColors.Fur, f.at(32f, 66f), f.at(22f, 60f), 8f * f.u, StrokeCap.Round)
+            drawCircle(BercailColors.Wool, paw, f.at(21f, 59f))
+            drawCircle(BercailColors.Wool, paw, f.at(58f, 88f))
         }
         Mood.THINK -> {
-            drawLine(BercailColors.Fur, f.at(62f, 70f), f.at(58f, 60f), 8f * f.u, StrokeCap.Round)
-            drawCircle(BercailColors.WoodDark, paw, f.at(58f, 59f))
-            drawCircle(BercailColors.WoodDark, paw, f.at(40f, 68f))
+            drawLine(BercailColors.Fur, f.at(60f, 72f), f.at(57f, 62f), 8f * f.u, StrokeCap.Round)
+            drawCircle(BercailColors.Wool, paw, f.at(57f, 60f))
+            drawCircle(BercailColors.Wool, paw, f.at(42f, 88f))
         }
     }
 }
 
 private const val UNITS = 100f
-private const val TAIL_TILT = -18f
-private const val PLANK_TILT = -24f
+private const val TAIL_UP = -35f
+private const val TAIL_DOWN = 10f
+private const val STAFF_TILT = -8f

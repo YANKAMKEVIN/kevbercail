@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 data class HomeUiState(
-    /** Prochain niveau de la rivière. */
+    /** Prochain niveau de la transhumance. */
     val level: Int = 1,
     /** Étang (0..5) de ce niveau. */
     val stage: Int = 0,
@@ -26,7 +26,7 @@ data class HomeUiState(
     val stars: Int = 0,
     /** Niveaux restants avant le prochain coffre. */
     val toChest: Int = Campaign.STAGE,
-    /** L'étang du jour s'ouvre une fois les règles apprises. */
+    /** Le pré du jour s'ouvre une fois les règles apprises. */
     val dailyOpen: Boolean = false,
     val dailyDone: Boolean = false,
     val streak: Int = 0,
@@ -81,7 +81,7 @@ class HomeViewModel(
     }
 
     companion object {
-        /** L'étang du jour s'ouvre après ce niveau. */
+        /** Le pré du jour s'ouvre après ce niveau. */
         const val DAILY_FROM = 5
     }
 }

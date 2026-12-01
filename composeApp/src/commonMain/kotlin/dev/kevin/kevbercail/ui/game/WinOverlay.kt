@@ -71,7 +71,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Kossi
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Wouri
  * dans une pose qui change, étoiles qui tombent une à une, confettis) se joue autour sans jamais faire
  * attendre. La phrase nomme la performance ; la prochaine récompense vient en dernier.
  */
@@ -196,8 +196,8 @@ private fun Stars(
     }
 }
 
-/** Kossi change de pose d'une victoire à l'autre. */
-private fun victoryPose(title: Int): Mood = if (title % 2 == 0) Mood.CHEER else Mood.PROUD
+/** Wouri change de pose d'une victoire à l'autre. */
+private fun victoryPose(title: Int): Mood = listOf(Mood.CHEER, Mood.PROUD, Mood.HAPPY)[title % POSES]
 
 private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimens.starBig * SIDE_STAR
 
@@ -213,9 +213,9 @@ private fun Rewards(
     fun Modifier.reveal(index: Int) = graphicsLayer { alpha = if (index < lines) 1f else 0f }
     Text(
         when {
-            overlay.hints > 0 -> pluralStringResource(Res.plurals.win_with_hints, overlay.hints, overlay.hints, overlay.bridges)
-            overlay.clean -> stringResource(Res.string.win_perfect, overlay.bridges)
-            else -> stringResource(Res.string.win_no_hint, overlay.bridges)
+            overlay.hints > 0 -> pluralStringResource(Res.plurals.win_with_hints, overlay.hints, overlay.hints, overlay.fences)
+            overlay.clean -> pluralStringResource(Res.plurals.win_perfect, overlay.sheep, overlay.sheep, overlay.fences)
+            else -> pluralStringResource(Res.plurals.win_no_hint, overlay.sheep, overlay.sheep, overlay.fences)
         },
         style = BercailTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
@@ -258,6 +258,7 @@ private fun Rewards(
 }
 
 private const val STAGGER_MS = 300L
+private const val POSES = 3
 private const val REWARD_LINES = 3
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.2f

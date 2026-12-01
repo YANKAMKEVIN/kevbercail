@@ -127,7 +127,7 @@ private fun Volume(
             SliderDefaults.colors(
                 thumbColor = BercailColors.Action,
                 activeTrackColor = BercailColors.Action,
-                inactiveTrackColor = BercailColors.SandLine,
+                inactiveTrackColor = BercailColors.CreamLine,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

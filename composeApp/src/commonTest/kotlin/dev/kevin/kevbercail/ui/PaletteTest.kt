@@ -16,21 +16,23 @@ class PaletteTest {
     fun `l'ecran reprend la palette verifiee du moteur`() {
         val pairs =
             listOf(
-                BercailColors.Sand to Palette.SAND,
+                BercailColors.Cream to Palette.CREAM,
                 BercailColors.Ink to Palette.INK,
                 BercailColors.Action to Palette.ACTION,
                 BercailColors.ActionDeep to Palette.ACTION_DEEP,
-                BercailColors.IslandOpen to Palette.ISLAND_OPEN,
-                BercailColors.IslandDone to Palette.ISLAND_DONE,
-                BercailColors.IslandOver to Palette.ISLAND_OVER,
-                BercailColors.Water to Palette.WATER,
-                BercailColors.Wood to Palette.WOOD,
+                BercailColors.ClueOpen to Palette.CLUE_OPEN,
+                BercailColors.ClueDone to Palette.CLUE_DONE,
+                BercailColors.ClueOver to Palette.CLUE_OVER,
+                BercailColors.Grass to Palette.GRASS,
+                BercailColors.Rail to Palette.RAIL,
+                BercailColors.Wool to Palette.WOOL,
+                BercailColors.Wolf to Palette.WOLF,
             )
         pairs.forEach { (color, argb) -> assertEquals(Color(argb), color) }
     }
 
     @Test
-    fun `chaque etang a sa propre encre de tampon`() {
+    fun `chaque paturage a sa propre encre de tampon`() {
         assertEquals(6, BercailColors.Stages.size)
         assertTrue(BercailColors.Stages.toSet().size == BercailColors.Stages.size)
     }

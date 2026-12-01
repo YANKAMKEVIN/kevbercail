@@ -43,7 +43,7 @@ fun ScreenBackground(
     Box(
         modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(BercailColors.Sand, BercailColors.SandDeep)))
+            .background(Brush.verticalGradient(listOf(BercailColors.Cream, BercailColors.CreamDeep)))
             .safeDrawingPadding(),
         content = content,
     )
@@ -59,7 +59,7 @@ fun Panel(
         modifier
             .clip(RoundedCornerShape(Dimens.cardRadius))
             .background(BercailColors.Paper)
-            .border(Dimens.border, BercailColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
+            .border(Dimens.border, BercailColors.CreamLine, RoundedCornerShape(Dimens.cardRadius))
             .padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
@@ -120,7 +120,7 @@ fun ProgressPill(
         modifier
             .height(Dimens.progressBar)
             .clip(CircleShape)
-            .background(BercailColors.SandLine),
+            .background(BercailColors.CreamLine),
     ) {
         Box(
             Modifier

@@ -51,7 +51,7 @@ fun RoundIconButton(
                 }.alpha(if (enabled) 1f else DISABLED_ALPHA)
                 .clip(CircleShape)
                 .background(background)
-                .border(Dimens.border, BercailColors.SandLine, CircleShape)
+                .border(Dimens.border, BercailColors.CreamLine, CircleShape)
                 .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     feedback()
                     onClick()

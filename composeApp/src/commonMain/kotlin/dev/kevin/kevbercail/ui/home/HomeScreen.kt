@@ -75,7 +75,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 
 /**
  * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain niveau. Autour : le titre,
- * Kossi, l'étang en cours et le prochain coffre ; l'étang du jour vient en second.
+ * Wouri, le pâturage en cours et le prochain coffre ; le pré du jour vient en second.
  */
 @Composable
 fun HomeScreenContent(
@@ -129,7 +129,7 @@ fun HomeScreenContent(
     }
 }
 
-/** Étoiles à gauche ; carnet du castor et réglages à droite. */
+/** Étoiles à gauche ; carnet du berger et réglages à droite. */
 @Composable
 private fun TopRow(
     state: HomeUiState,
@@ -170,7 +170,7 @@ private fun TopRow(
     }
 }
 
-/** Où en est la rivière : l'étang en cours et le chemin jusqu'au prochain coffre. */
+/** Où en est la transhumance : le pâturage en cours et le chemin jusqu'au prochain coffre. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
@@ -191,7 +191,7 @@ private fun Journey(state: HomeUiState) {
     }
 }
 
-/** L'étang du jour : un casse-tête par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
+/** Le pré du jour : un casse-tête par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
 @Composable
 private fun Daily(
     state: HomeUiState,

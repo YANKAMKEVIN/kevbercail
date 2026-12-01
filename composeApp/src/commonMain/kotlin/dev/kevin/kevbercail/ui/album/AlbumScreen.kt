@@ -54,6 +54,9 @@ import dev.kevin.kevbercail.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
@@ -61,7 +64,7 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet du castor : une page par étang, tamponnée quand ses dix niveaux sont gagnés. */
+/** Le carnet du berger : une page par pâturage, tamponnée quand ses dix niveaux sont gagnés. */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -93,8 +96,8 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) BercailColors.Paper else BercailColors.SandDeep)
-            .border(Dimens.border, if (card.current) BercailColors.Action else BercailColors.SandLine, shape)
+            .background(if (reached) BercailColors.Paper else BercailColors.CreamDeep)
+            .border(Dimens.border, if (card.current) BercailColors.Action else BercailColors.CreamLine, shape)
             .padding(Spacing.m)
             .testTag("etang-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
@@ -117,7 +120,7 @@ private fun Stage(card: StageCard) {
     }
 }
 
-/** Le tampon de l'étang : un pont sur l'eau à l'encre de sa couleur une fois gagné, un cadenas sinon. */
+/** Le tampon du pâturage : une tête de mouton derrière sa clôture, à l'encre de sa couleur une fois gagné, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
     val ink = BercailColors.Stages[card.index % BercailColors.Stages.size]
@@ -129,19 +132,15 @@ private fun Stamp(card: StageCard) {
                 val c = Offset(size.width / 2, size.height / 2)
                 drawCircle(ink, r * OUTER, c, style = Stroke(r * RING))
                 drawCircle(ink, r * INNER, c, style = Stroke(r * THIN))
-                // Un pont en arche au-dessus de deux vagues, et un chiffre d'étang.
-                drawArc(ink, 200f, 140f, false, Offset(c.x - r * 0.5f, c.y - r * 0.35f), Size(r, r * 0.7f), style = Stroke(r * RING))
-                drawLine(ink, Offset(c.x - r * 0.5f, c.y + r * 0.02f), Offset(c.x + r * 0.5f, c.y + r * 0.02f), r * THIN * 2)
-                for (i in -1..1) {
-                    drawArc(
-                        ink,
-                        0f,
-                        180f,
-                        false,
-                        Offset(c.x + i * r * 0.3f - r * 0.15f, c.y + r * 0.2f),
-                        Size(r * 0.3f, r * 0.16f),
-                        style = Stroke(r * THIN * 1.5f),
-                    )
+                // Une tête de mouton (toison en bouclettes) derrière deux perches de clôture.
+                for (i in 0 until CURLS) {
+                    val angle = i * 2 * PI / CURLS
+                    val p = Offset(c.x + (r * 0.26f * cos(angle)).toFloat(), c.y - r * 0.08f + (r * 0.22f * sin(angle)).toFloat())
+                    drawCircle(ink, r * 0.12f, p, style = Stroke(r * THIN * 1.5f))
+                }
+                drawOval(ink, Offset(c.x - r * 0.12f, c.y - r * 0.16f), Size(r * 0.24f, r * 0.3f))
+                for (dy in listOf(0.22f, 0.38f)) {
+                    drawLine(ink, Offset(c.x - r * 0.55f, c.y + r * dy), Offset(c.x + r * 0.55f, c.y + r * dy), r * THIN * 2)
                 }
             }
         } else {
@@ -155,3 +154,4 @@ private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
 private const val THIN = 0.04f
+private const val CURLS = 7

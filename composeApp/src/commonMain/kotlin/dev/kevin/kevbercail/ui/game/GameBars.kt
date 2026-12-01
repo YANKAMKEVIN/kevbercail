@@ -59,7 +59,7 @@ import dev.kevin.kevbercail.ui.theme.Dimens
 import dev.kevin.kevbercail.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, îles prêtes à droite (le compteur défile et sautille). */
+/** Barre du haut : pause à gauche, niveau au centre, clôture posée à droite (le compteur défile et sautille). */
 @Composable
 fun GameTopBar(
     state: GameUiState,

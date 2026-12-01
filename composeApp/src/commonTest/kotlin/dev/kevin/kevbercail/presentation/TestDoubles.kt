@@ -1,7 +1,9 @@
 package dev.kevin.kevbercail.presentation
 
+import dev.kevin.kevbercail.domain.model.Level
 import dev.kevin.kevbercail.domain.model.Progress
 import dev.kevin.kevbercail.domain.repository.ProgressRepository
+import dev.kevin.kevbercail.domain.solver.Solver
 import dev.kevin.kevbercail.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevbercail.presentation.feedback.GameFeedback
 import dev.kevin.kit.ui.Haptics
@@ -109,4 +111,10 @@ fun withMain(block: () -> Unit) {
     } finally {
         Dispatchers.resetMain()
     }
+}
+
+/** Les côtés de la seule clôture du niveau, d'un trait. */
+fun solutionOf(level: Level): List<Int> {
+    val fences = Solver.fences(level, Solver.solve(level).first!!)
+    return fences.indices.filter { fences[it] }
 }

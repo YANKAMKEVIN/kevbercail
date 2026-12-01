@@ -8,217 +8,207 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import dev.kevin.kevbercail.domain.model.Level
-import dev.kevin.kevbercail.domain.model.Link
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.scene.BoardGeometry
-import dev.kevin.kevbercail.scene.LinkPose
+import dev.kevin.kevbercail.scene.EdgePose
 import dev.kevin.kevbercail.scene.Pt
 import dev.kevin.kevbercail.ui.theme.BercailColors
-import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.sin
 
 fun Pt.offset(): Offset = Offset(x, y)
 
-/** L'étang : l'eau, ses rides, les repères de la grille et quelques roseaux sur les berges. Décor fixe. */
-fun DrawScope.drawPond(
-    g: BoardGeometry,
-    level: Level,
-) {
-    val pad = g.cell * 0.18f
-    val corner = CornerRadius(g.cell * 0.6f)
-    drawRoundRect(BercailColors.WaterDeep, Offset(g.left - pad, g.top - pad), Size(g.pondWidth + 2 * pad, g.pondHeight + 2 * pad), corner)
+/** Le pré : une bordure de terre battue, l'herbe, des touffes toujours aux mêmes endroits, la grille en pointillé léger. Décor fixe. */
+fun DrawScope.drawField(g: BoardGeometry) {
+    val grid = g.level.grid
+    val pad = g.cell * 0.26f
+    val corner = CornerRadius(g.cell * 0.3f)
+    drawRoundRect(BercailColors.SoilDeep, Offset(g.left - pad, g.top - pad), Size(g.fieldWidth + 2 * pad, g.fieldHeight + 2 * pad), corner)
     drawRoundRect(
-        BercailColors.Water,
-        Offset(g.left - pad * 0.6f, g.top - pad * 0.6f),
-        Size(
-            g.pondWidth + pad * 1.2f,
-            g.pondHeight + pad * 1.2f,
-        ),
+        BercailColors.Soil,
+        Offset(g.left - pad * 0.7f, g.top - pad * 0.7f),
+        Size(g.fieldWidth + pad * 1.4f, g.fieldHeight + pad * 1.4f),
         corner,
     )
-    // Rides : de petits arcs posés sur une case sur trois, toujours aux mêmes endroits.
-    for (x in 0 until level.width) {
-        for (y in 0 until level.height) {
-            val c = Offset(g.left + (x + 0.5f) * g.cell, g.top + (y + 0.5f) * g.cell)
-            if ((x * 7 + y * 3) % 5 == 0 && level.islandAt(x, y) == null) {
-                drawArc(
-                    BercailColors.WaterLine,
-                    200f,
-                    140f,
-                    false,
-                    Offset(c.x - g.cell * 0.28f, c.y - g.cell * 0.1f),
-                    Size(g.cell * 0.56f, g.cell * 0.3f),
-                    style = Stroke(g.cell * 0.045f, cap = StrokeCap.Round),
-                )
-            } else {
-                drawCircle(BercailColors.WaterLine.copy(alpha = 0.7f), g.cell * 0.04f, c)
-            }
+    drawRect(BercailColors.Grass, Offset(g.left, g.top), Size(g.fieldWidth, g.fieldHeight))
+    for (c in 0 until grid.cells) {
+        val x = grid.cellX(c)
+        val y = grid.cellY(c)
+        if ((x + y) % 2 == 0) {
+            drawRect(BercailColors.GrassLine.copy(alpha = 0.35f), Offset(g.left + x * g.cell, g.top + y * g.cell), Size(g.cell, g.cell))
         }
+        if ((x * 7 + y * 3) % 5 == 0) drawTuft(g.center(c).offset() + Offset(g.cell * 0.28f, g.cell * 0.3f), g.cell)
     }
-    drawReeds(Offset(g.left - pad * 0.2f, g.top + g.pondHeight + pad * 0.2f), g.cell, 1f)
-    drawReeds(Offset(g.left + g.pondWidth + pad * 0.2f, g.top - pad * 0.2f), g.cell, -1f)
+    val dash = PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.06f, g.cell * 0.1f))
+    for (e in 0 until grid.edges) {
+        val (a, b) = grid.endsOf(e).let { g.vertex(it[0]).offset() to g.vertex(it[1]).offset() }
+        drawLine(BercailColors.GrassDeep, a, b, g.cell * 0.02f, StrokeCap.Round, dash, alpha = 0.7f)
+    }
 }
 
-private fun DrawScope.drawReeds(
+/** Une touffe d'herbe : trois brins. */
+private fun DrawScope.drawTuft(
     base: Offset,
     cell: Float,
-    side: Float,
 ) {
-    for (i in 0..2) {
-        val x = base.x + side * i * cell * 0.14f
-        val tip = Offset(x + side * cell * 0.08f * i, base.y - side * cell * (0.55f + 0.12f * i))
-        drawLine(BercailColors.Reed, Offset(x, base.y), tip, cell * 0.05f, StrokeCap.Round)
-        drawOval(
-            BercailColors.WoodDark,
-            Offset(tip.x - cell * 0.045f, tip.y - side * cell * 0.02f - cell * 0.08f),
-            Size(
-                cell * 0.09f,
-                cell * 0.18f,
-            ),
+    for (i in -1..1) {
+        drawLine(
+            BercailColors.Leaf.copy(alpha = 0.55f),
+            base,
+            base + Offset(i * cell * 0.06f, -cell * (0.12f + 0.03f * (1 - i * i))),
+            cell * 0.025f,
+            StrokeCap.Round,
         )
     }
 }
 
-/** Où dessiner une planche : ses deux bouts, au ras des îles, décalés de [shift] vers le côté. */
-private fun plankEnds(
+/** Une case dans l'enclos, une fois la victoire acquise : herbe plus claire, à l'abri. */
+fun DrawScope.drawPen(
     g: BoardGeometry,
-    link: Link,
-    shift: Float,
-): Pair<Offset, Offset> {
-    val a = g.center(link.a).offset()
-    val b = g.center(link.b).offset()
-    val r = g.islandRadius * 0.85f
-    return if (link.horizontal) {
-        Offset(a.x + r, a.y + shift) to Offset(b.x - r, b.y + shift)
-    } else {
-        Offset(a.x + shift, a.y + r) to Offset(b.x + shift, b.y - r)
-    }
-}
-
-/** Une planche du castor : bois sombre, cœur clair, et des lattes en travers. [length] (0..1) la fait pousser. */
-fun DrawScope.drawPlank(
-    g: BoardGeometry,
-    link: Link,
-    shift: Float,
-    length: Float = 1f,
-    alpha: Float = 1f,
-    tint: Color? = null,
+    cell: Int,
 ) {
-    if (length <= 0f || alpha <= 0f) return
-    val (start, full) = plankEnds(g, link, shift)
-    val end = Offset(start.x + (full.x - start.x) * length, start.y + (full.y - start.y) * length)
-    val w = g.cell * 0.16f
-    drawLine(tint ?: BercailColors.WoodDark, start, end, w, StrokeCap.Round, alpha = alpha)
-    drawLine(tint?.copy(alpha = 0.6f) ?: BercailColors.WoodLight, start, end, w * 0.55f, StrokeCap.Round, alpha = alpha)
-    val span = if (link.horizontal) end.x - start.x else end.y - start.y
-    val step = g.cell * 0.3f
-    var d = step / 2
-    while (d < span) {
-        val p = if (link.horizontal) Offset(start.x + d, start.y) else Offset(start.x, start.y + d)
-        val half = w * 0.5f
-        val (from, to) =
-            if (link.horizontal) {
-                Offset(p.x, p.y - half) to Offset(p.x, p.y + half)
-            } else {
-                Offset(p.x - half, p.y) to
-                    Offset(p.x + half, p.y)
-            }
-        drawLine(BercailColors.WoodDark, from, to, g.cell * 0.025f, alpha = alpha * 0.8f)
-        d += step
-    }
-}
-
-/** Écart entre les deux planches d'un pont double. */
-fun gap(g: BoardGeometry): Float = g.cell * 0.12f
-
-/** Les ponts d'une liaison à l'instant présent : ils poussent, glissent de côté ou s'effacent. */
-fun DrawScope.drawBridge(
-    g: BoardGeometry,
-    link: Link,
-    pose: LinkPose,
-) {
-    val p = pose.progress.coerceIn(0f, 1f)
-    val grow = BoardGeometry.overshoot(p).coerceAtMost(1f)
-    val d = gap(g)
-    when {
-        pose.to == pose.from -> repeat(pose.to) { drawPlank(g, link, offsetOf(it, pose.to, d)) }
-        pose.to > pose.from -> {
-            // Un pont de plus : le premier glisse de côté, le nouveau pousse d'une île à l'autre.
-            if (pose.from == 1) drawPlank(g, link, -d * p)
-            drawPlank(g, link, offsetOf(pose.to - 1, pose.to, d), grow)
-        }
-        else -> {
-            // Retrait : les planches en trop s'effacent, celle qui reste revient au milieu.
-            if (pose.to == 1) drawPlank(g, link, -d * (1f - p))
-            for (i in pose.to until pose.from) drawPlank(g, link, offsetOf(i, pose.from, d), alpha = 1f - p)
-        }
-    }
-}
-
-fun offsetOf(
-    index: Int,
-    count: Int,
-    d: Float,
-): Float =
-    if (count < 2) {
-        0f
-    } else if (index == 0) {
-        -d
-    } else {
-        d
-    }
-
-/** Refus : un trait rouge en pointillé là où le pont aurait croisé, qui s'efface. */
-fun DrawScope.drawRefused(
-    g: BoardGeometry,
-    link: Link,
-    fade: Float,
-) {
-    if (fade <= 0f) return
-    val (a, b) = plankEnds(g, link, 0f)
-    val shake = sin(fade * PI.toFloat() * 6f) * g.cell * 0.05f * fade
-    val s = if (link.horizontal) Offset(0f, shake) else Offset(shake, 0f)
-    drawLine(
-        BercailColors.IslandOver,
-        a + s,
-        b + s,
-        g.cell * 0.09f,
-        StrokeCap.Round,
-        PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.16f, g.cell * 0.14f)),
-        alpha = fade,
+    val grid = g.level.grid
+    drawRect(
+        BercailColors.GrassLine.copy(alpha = 0.8f),
+        Offset(g.left + grid.cellX(cell) * g.cell, g.top + grid.cellY(cell) * g.cell),
+        Size(g.cell, g.cell),
     )
 }
 
-/** Halo sous une liaison (indice, main du tutoriel, pont fautif). */
-fun DrawScope.drawLinkGlow(
+private fun ends(
     g: BoardGeometry,
-    link: Link,
+    edge: Int,
+): Pair<Offset, Offset> = g.level.grid.endsOf(edge).let { g.vertex(it[0]).offset() to g.vertex(it[1]).offset() }
+
+/** Deux perches de bois entre deux piquets ; [length] (0..1) les fait pousser du premier piquet. */
+fun DrawScope.drawRails(
+    g: BoardGeometry,
+    edge: Int,
+    length: Float = 1f,
+    alpha: Float = 1f,
+    shine: Float = -1f,
+) {
+    if (length <= 0f || alpha <= 0f) return
+    val (start, full) = ends(g, edge)
+    val end = Offset(start.x + (full.x - start.x) * length, start.y + (full.y - start.y) * length)
+    val horizontal = g.level.grid.isHorizontal(edge)
+    val gap = g.cell * 0.055f
+    val w = g.cell * 0.075f
+    for (side in listOf(-1f, 1f)) {
+        val shift = if (horizontal) Offset(0f, side * gap) else Offset(side * gap, 0f)
+        drawLine(BercailColors.Post, start + shift, end + shift, w, StrokeCap.Round, alpha = alpha)
+        drawLine(BercailColors.RailLight, start + shift, end + shift, w * 0.45f, StrokeCap.Round, alpha = alpha)
+    }
+    if (shine in 0f..1f) {
+        drawLine(BercailColors.Sun, start, end, g.cell * 0.2f, StrokeCap.Round, alpha = 0.7f * sin(shine * PI_F))
+    }
+}
+
+/** Une croix : « la clôture ne passe pas ici ». [scale] la fait apparaître. */
+private fun DrawScope.drawCross(
+    g: BoardGeometry,
+    edge: Int,
+    scale: Float,
+    alpha: Float = 1f,
+) {
+    if (scale <= 0f || alpha <= 0f) return
+    val m = g.middle(edge).offset()
+    val r = g.cell * 0.09f * scale
+    drawLine(BercailColors.InkSoft, m + Offset(-r, -r), m + Offset(r, r), g.cell * 0.035f, StrokeCap.Round, alpha = alpha)
+    drawLine(BercailColors.InkSoft, m + Offset(-r, r), m + Offset(r, -r), g.cell * 0.035f, StrokeCap.Round, alpha = alpha)
+}
+
+/** Un côté à l'instant présent : la clôture pousse ou s'efface, la croix apparaît ou s'éteint. */
+fun DrawScope.drawEdge(
+    g: BoardGeometry,
+    edge: Int,
+    pose: EdgePose,
+) {
+    val p = pose.progress.coerceIn(0f, 1f)
+    if (pose.bump in 0f..1f) drawEdgeGlow(g, edge, BercailColors.Sun, 1f - pose.bump)
+    // Ce qui s'en va.
+    if (pose.from != pose.to && p < 1f) {
+        when (pose.from) {
+            Mark.FENCE -> drawRails(g, edge, alpha = 1f - p)
+            Mark.CROSS -> drawCross(g, edge, 1f, alpha = 1f - p)
+            Mark.EMPTY -> Unit
+        }
+    }
+    // Ce qui arrive (ou reste).
+    val grow = if (pose.from == pose.to) 1f else BoardGeometry.overshoot(p).coerceAtMost(1f)
+    when (pose.to) {
+        Mark.FENCE -> drawRails(g, edge, length = if (pose.from == pose.to) 1f else p.coerceAtLeast(0.001f), shine = pose.shine)
+        Mark.CROSS -> drawCross(g, edge, grow)
+        Mark.EMPTY -> Unit
+    }
+}
+
+/** Halo sous un côté (indice, main du tutoriel, faute, gomme). */
+fun DrawScope.drawEdgeGlow(
+    g: BoardGeometry,
+    edge: Int,
     color: Color,
     strength: Float,
 ) {
     if (strength <= 0f) return
-    val (a, b) = plankEnds(g, link, 0f)
-    drawLine(color, a, b, g.cell * 0.5f, StrokeCap.Round, alpha = 0.55f * strength)
+    val (a, b) = ends(g, edge)
+    drawLine(color, a, b, g.cell * 0.3f, StrokeCap.Round, alpha = 0.55f * strength)
 }
 
-/** Fil tendu de l'île de départ jusqu'au doigt, tant qu'aucune voisine n'est visée. */
-fun DrawScope.drawRope(
+/** Un piquet planté au sommet ; plus gros quand la clôture y passe. */
+fun DrawScope.drawPost(
     g: BoardGeometry,
-    from: Int,
-    to: Offset,
+    vertex: Int,
+    used: Boolean,
 ) {
-    val a = g.center(from).offset()
-    val dx = to.x - a.x
-    val dy = to.y - a.y
-    val end = if (abs(dx) >= abs(dy)) Offset(to.x, a.y) else Offset(a.x, to.y)
-    drawLine(
-        BercailColors.WoodDark,
-        a,
-        end,
-        g.cell * 0.05f,
-        StrokeCap.Round,
-        PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.1f, g.cell * 0.1f)),
-        alpha = 0.6f,
+    val c = g.vertex(vertex).offset()
+    val r = g.cell * if (used) 0.085f else 0.05f
+    if (used) drawCircle(BercailColors.Shadow, r * 1.15f, c + Offset(0f, r * 0.35f))
+    drawCircle(if (used) BercailColors.Post else BercailColors.GrassDeep, r, c)
+    if (used) drawCircle(BercailColors.RailLight, r * 0.45f, c + Offset(-r * 0.2f, -r * 0.25f))
+}
+
+/** Anneau autour d'un piquet : jaune pour l'indice, pointillé rouge pour une clôture qui se ramifie. */
+fun DrawScope.drawVertexRing(
+    g: BoardGeometry,
+    vertex: Int,
+    color: Color,
+    strength: Float,
+    dashed: Boolean = false,
+) {
+    drawCircle(
+        color,
+        g.cell * 0.2f,
+        g.vertex(vertex).offset(),
+        alpha = 0.4f + 0.6f * strength,
+        style = ringStroke(g, dashed),
     )
 }
+
+/** Anneau autour d'une case : jaune pour l'indice, pointillé rouge pour une règle enfreinte. */
+fun DrawScope.drawCellRing(
+    g: BoardGeometry,
+    cell: Int,
+    color: Color,
+    strength: Float,
+    dashed: Boolean = false,
+) {
+    drawCircle(
+        color,
+        g.cell * (0.4f + 0.03f * strength),
+        g.center(cell).offset(),
+        alpha = 0.4f + 0.6f * strength,
+        style = ringStroke(g, dashed),
+    )
+}
+
+private fun ringStroke(
+    g: BoardGeometry,
+    dashed: Boolean,
+): Stroke =
+    Stroke(
+        g.cell * 0.06f,
+        cap = StrokeCap.Round,
+        pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.1f, g.cell * 0.08f)) else null,
+    )
+
+private const val PI_F = 3.1415927f
