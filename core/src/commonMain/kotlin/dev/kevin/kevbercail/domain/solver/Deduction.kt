@@ -82,7 +82,18 @@ class Deduction(
      * sans traverser le dedans.
      */
     fun connectable(rel: Relations): Boolean {
-        val state = IntArray(grid.cells) { c -> rel.inside(c).let { if (it == null) UNSURE else if (it) IN else OUT } }
+        val state =
+            IntArray(grid.cells) { c ->
+                rel.inside(c).let {
+                    if (it == null) {
+                        UNSURE
+                    } else if (it) {
+                        IN
+                    } else {
+                        OUT
+                    }
+                }
+            }
         val firstIn = state.indexOfFirst { it == IN }
         if (firstIn >= 0) {
             val reached = flood(listOf(firstIn), state, blocked = OUT)
@@ -148,23 +159,7 @@ class Deduction(
             if (k == distinct) roots[distinct++] = r
             index[j] = k
         }
-        val values = IntArray(count)
-        // Pour chaque paire de racines : -2 jamais vue, sinon la parité commune, ou -1 si elle varie.
-        val common = IntArray(distinct * distinct) { NEVER }
-        var valid = 0
-        for (mask in 0 until (1 shl (distinct - 1))) {
-            for (j in 0 until count) values[j] = rootValue(mask, index[j]) xor parities[j]
-            if (!allowed(values, rule)) continue
-            valid++
-            for (a in 0 until distinct) {
-                for (b in a + 1 until distinct) {
-                    val p = rootValue(mask, a) xor rootValue(mask, b)
-                    val slot = a * distinct + b
-                    common[slot] = if (common[slot] == NEVER || common[slot] == p) p else VARIES
-                }
-            }
-        }
-        if (valid == 0) return Step.CONFLICT
+        val common = common(index, parities, distinct, rule) ?: return Step.CONFLICT
         var step = Step.SAME
         for (a in 0 until distinct) {
             for (b in a + 1 until distinct) {
@@ -178,6 +173,34 @@ class Deduction(
             }
         }
         return step
+    }
+
+    /**
+     * Pour chaque paire de racines, la parité commune à toutes les répartitions permises, ou -1 si
+     * elle varie ; `null` si aucune répartition n'est permise.
+     */
+    private fun common(
+        index: IntArray,
+        parities: IntArray,
+        distinct: Int,
+        rule: Int,
+    ): IntArray? {
+        val values = IntArray(index.size)
+        val common = IntArray(distinct * distinct) { NEVER }
+        var valid = 0
+        for (mask in 0 until (1 shl (distinct - 1))) {
+            for (j in index.indices) values[j] = rootValue(mask, index[j]) xor parities[j]
+            if (!allowed(values, rule)) continue
+            valid++
+            for (a in 0 until distinct) {
+                for (b in a + 1 until distinct) {
+                    val p = rootValue(mask, a) xor rootValue(mask, b)
+                    val slot = a * distinct + b
+                    common[slot] = if (common[slot] == NEVER || common[slot] == p) p else VARIES
+                }
+            }
+        }
+        return common.takeIf { valid > 0 }
     }
 
     /** Valeur de la racine [k] dans la répartition [mask] (la première racine vaut toujours 0). */

@@ -49,7 +49,10 @@ object Rules {
         wanted: Map<Int, Mark>,
     ): MoveResult {
         if (state.status != Status.PLAYING) return MoveResult.Ignored
-        val changes = wanted.filter { (edge, mark) -> state.marks[edge] != mark }.map { (edge, mark) -> EdgeChange(edge, state.marks[edge], mark) }
+        val changes =
+            wanted
+                .filter { (edge, mark) -> state.marks[edge] != mark }
+                .map { (edge, mark) -> EdgeChange(edge, state.marks[edge], mark) }
         if (changes.isEmpty()) return MoveResult.Ignored
         val marks = state.marks.toMutableList()
         for (change in changes) marks[change.edge] = change.after
@@ -71,7 +74,10 @@ object Rules {
     fun faults(state: GameState): List<Fault> {
         val grid = state.grid
         val forks = (0 until grid.vertices).filter { state.degree(it) > 2 }.map { Fault.Fork(it) }
-        val crowded = state.level.clueCells.filter { state.fencesAround(it) > state.level.clue(it) }.map { Fault.Crowded(it) }
+        val crowded =
+            state.level.clueCells
+                .filter { state.fencesAround(it) > state.level.clue(it) }
+                .map { Fault.Crowded(it) }
         val pieces = Loops.pieces(state)
         val loop = pieces.firstOrNull { Loops.isClosed(state, it) }
         val closed =

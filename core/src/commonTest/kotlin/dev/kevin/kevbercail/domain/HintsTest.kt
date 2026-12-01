@@ -2,11 +2,6 @@ package dev.kevin.kevbercail.domain
 
 import dev.kevin.kevbercail.OPEN
 import dev.kevin.kevbercail.PEN
-import dev.kevin.kevbercail.fence
-import dev.kevin.kevbercail.left
-import dev.kevin.kevbercail.solutionEdges
-import dev.kevin.kevbercail.tap
-import dev.kevin.kevbercail.top
 import dev.kevin.kevbercail.domain.model.Level
 import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.rules.Rules
@@ -14,6 +9,11 @@ import dev.kevin.kevbercail.domain.session.Hint
 import dev.kevin.kevbercail.domain.session.HintReason
 import dev.kevin.kevbercail.domain.session.Hints
 import dev.kevin.kevbercail.domain.session.LocalRules
+import dev.kevin.kevbercail.fence
+import dev.kevin.kevbercail.left
+import dev.kevin.kevbercail.solutionEdges
+import dev.kevin.kevbercail.tap
+import dev.kevin.kevbercail.top
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
 
 class HintsTest {
     @Test
-    fun `un mouton contre un loup : la cloture passe entre eux`() {
+    fun `un mouton contre un loup, la cloture passe entre eux`() {
         val hint = assertIs<Hint.Place>(Hints.hintFor(Rules.initial(PEN)))
         assertEquals(Mark.FENCE, hint.mark)
         assertEquals(HintReason.SHEEP_WOLF, hint.reason)

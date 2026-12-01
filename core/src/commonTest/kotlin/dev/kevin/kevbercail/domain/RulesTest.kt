@@ -2,11 +2,6 @@ package dev.kevin.kevbercail.domain
 
 import dev.kevin.kevbercail.PEN
 import dev.kevin.kevbercail.SMALL
-import dev.kevin.kevbercail.fence
-import dev.kevin.kevbercail.left
-import dev.kevin.kevbercail.solutionEdges
-import dev.kevin.kevbercail.tap
-import dev.kevin.kevbercail.top
 import dev.kevin.kevbercail.domain.model.Animal
 import dev.kevin.kevbercail.domain.model.Fault
 import dev.kevin.kevbercail.domain.model.Grid
@@ -16,6 +11,11 @@ import dev.kevin.kevbercail.domain.model.MoveResult
 import dev.kevin.kevbercail.domain.model.Status
 import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.rules.Rules
+import dev.kevin.kevbercail.fence
+import dev.kevin.kevbercail.left
+import dev.kevin.kevbercail.solutionEdges
+import dev.kevin.kevbercail.tap
+import dev.kevin.kevbercail.top
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -104,8 +104,8 @@ class RulesTest {
         val state = Rules.initial(SMALL)
         val moved = assertIs<MoveResult.Moved>(Rules.stroke(state, solution))
         assertEquals(Status.WON, moved.state.status)
-        assertEquals(listOf(3), moved.met)
-        assertTrue(moved.state.clueMet(3))
+        assertEquals(listOf(2, 6, 7), moved.met)
+        assertTrue(moved.state.clueMet(2))
     }
 
     @Test
@@ -132,7 +132,8 @@ class RulesTest {
     @Test
     fun `un loup enferme ou un chiffre trop court sont expliques`() {
         val level = Level.parse("ML", "3.")
-        val all = Rules.initial(level).fence(Loops.fencesOf(level.grid, BooleanArray(4) { true }).withIndex().filter { it.value }.map { it.index })
+        val border = Loops.fencesOf(level.grid, BooleanArray(4) { true })
+        val all = Rules.initial(level).fence(border.indices.filter { border[it] })
         val faults = Rules.faults(all)
         assertTrue(Fault.WolfIn(1) in faults)
         assertTrue(Fault.ClueShort(2) in faults)

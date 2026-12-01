@@ -82,7 +82,12 @@ class GameController(
                 saved = progress.daily.run.takeIf { progress.daily.runDay == mode.day }
             }
         }
-        val fences = Solver.solve(level, limit = 1).first?.let { Solver.fences(level, it) }.orEmpty()
+        val fences =
+            Solver
+                .solve(level, limit = 1)
+                .first
+                ?.let { Solver.fences(level, it) }
+                .orEmpty()
         loop = Loops.walk(level.grid, fences.indices.filter { fences[it] })
         session = GameSession(level, saved ?: SavedRun())
         scene = BoardScene(level, deps.timing).also { it.reset(session.state) }
@@ -207,7 +212,12 @@ class GameController(
                 }
                 is GameMode.Daily -> {
                     deps.recordDailyWin(mode.day)
-                    base.copy(streak = deps.observeProgress().value.daily.streak)
+                    base.copy(
+                        streak =
+                            deps
+                                .observeProgress()
+                                .value.daily.streak,
+                    )
                 }
             }
         scene.celebrate(session.state, scene.settleAt.coerceAtLeast(deps.clock()))

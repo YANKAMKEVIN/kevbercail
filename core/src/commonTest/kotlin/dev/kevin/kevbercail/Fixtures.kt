@@ -34,8 +34,8 @@ val PEN = Level.parse(".L.", "LML", ".L.")
 /** Un pré de deux cases sans rien : plusieurs enclos possibles. */
 val OPEN = Level.parse("..")
 
-/** Un pré 2 x 2 : un mouton en haut à gauche, un chiffre 2 en bas à droite. */
-val SMALL = Level.parse("M.", ".2")
+/** Un pré 3 x 3 : un mouton et quatre chiffres, l'enclos fait 2 x 2 en haut à gauche. */
+val SMALL = Level.parse("M.1", "...", "110")
 
 /** Le côté horizontal du haut de la case (x, y) et le côté vertical à sa gauche. */
 fun Level.top(

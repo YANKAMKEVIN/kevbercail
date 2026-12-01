@@ -22,7 +22,10 @@ data class Timing(
     }
 }
 
-/** Où en est un côté : il passe de [from] à [to] ; [progress] (0..1) ; [bump] : clignotement de faute (0..1, ou -1) ; [shine] : reflet de victoire. */
+/**
+ * Où en est un côté : il passe de [from] à [to] ; [progress] (0..1) ; [bump] : clignotement de faute
+ * (0..1, ou -1) ; [shine] : reflet de victoire (0..1, ou -1).
+ */
 data class EdgePose(
     val from: Mark,
     val to: Mark,

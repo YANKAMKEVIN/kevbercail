@@ -18,12 +18,10 @@ object Loops {
             while (stack.isNotEmpty()) {
                 val edge = stack.removeLast()
                 piece += edge
-                for (end in grid.endsOf(edge)) {
-                    for (next in grid.edgesAt(end)) {
-                        if (state.isFence(next) && !seen[next]) {
-                            seen[next] = true
-                            stack += next
-                        }
+                for (next in touching(state, edge)) {
+                    if (!seen[next]) {
+                        seen[next] = true
+                        stack += next
                     }
                 }
             }
@@ -31,6 +29,12 @@ object Loops {
         }
         return pieces
     }
+
+    /** Les bouts de clôture qui touchent [edge] par l'un de ses piquets. */
+    private fun touching(
+        state: GameState,
+        edge: Int,
+    ): List<Int> = state.grid.endsOf(edge).flatMap { end -> state.grid.edgesAt(end).filter { it != edge && state.isFence(it) } }
 
     /** Vrai si le morceau est une boucle fermée : chacun de ses piquets porte exactement deux bouts. */
     fun isClosed(
