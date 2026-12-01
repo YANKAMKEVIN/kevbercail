@@ -6,15 +6,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
-import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -24,11 +25,14 @@ import dev.kevin.kevbercail.di.appModules
 import dev.kevin.kevbercail.domain.campaign.Campaign
 import dev.kevin.kevbercail.domain.campaign.Daily
 import dev.kevin.kevbercail.domain.model.Level
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.model.Progress
 import dev.kevin.kevbercail.domain.repository.ProgressRepository
+import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.solver.Solver
 import dev.kevin.kevbercail.domain.usecase.TodayUseCase
 import dev.kevin.kevbercail.presentation.AppConfig
+import dev.kevin.kevbercail.scene.BoardGeometry
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -47,8 +51,8 @@ import kotlin.time.Duration.Companion.minutes
 
 /**
  * Parcours de l'interface complète (bureau, écran de téléphone en portrait), au doigt sur le plateau :
- * du premier lancement au premier coffre, avec île surchargée annulée, pont refusé, pause, reprise,
- * indice, étang du jour, carnet et réglages.
+ * du premier lancement au premier coffre, avec clôture de trop annulée, croix posée, pause, reprise,
+ * indice, pré du jour, carnet et réglages.
  * Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place du
  * bouton principal, aucun toucher sans effet.
  */
@@ -89,33 +93,52 @@ class AppJourneyTest {
         waitForIdle()
     }
 
-    /** Les gestes de la seule solution : une paire d'îles par pont à poser. */
-    private fun solution(level: Level): List<Pair<Int, Int>> =
-        Solver.solve(level).first!!.flatMapIndexed { id, n -> List(n) { level.links[id].a to level.links[id].b } }
+    /** Le tour de l'enclos de la seule solution, piquet après piquet, en revenant au départ. */
+    private fun loopOf(level: Level): List<Int> {
+        val inside = Solver.solve(level).first!!
+        val fences = Solver.fences(level, inside)
+        return Loops.walk(level.grid, fences.indices.filter { fences[it] })
+    }
 
-    /** Glisse le doigt de l'île [from] à l'île [to], comme un joueur. */
-    private fun ComposeUiTest.bridge(
-        from: Int,
-        to: Int,
+    /** Glisse le doigt de piquet en piquet le long de [vertices], comme un joueur, puis lâche. */
+    private fun ComposeUiTest.trace(
+        level: Level,
+        vertices: List<Int>,
     ) {
-        waitTag("ile-$from")
-        val board = onNodeWithTag("plateau").fetchSemanticsNode().boundsInRoot
-        val start = onNodeWithTag("ile-$from").fetchSemanticsNode().boundsInRoot.center - board.topLeft
-        val end = onNodeWithTag("ile-$to").fetchSemanticsNode().boundsInRoot.center - board.topLeft
-        onNodeWithTag("plateau").performTouchInput { swipe(start, end, SWIPE_MS) }
+        waitTag("plateau")
+        val size = onNodeWithTag("plateau").fetchSemanticsNode().size
+        val g = BoardGeometry(level, size.width.toFloat(), size.height.toFloat())
+        val points = vertices.map { g.vertex(it).let { p -> Offset(p.x, p.y) } }
+        onNodeWithTag("plateau").performTouchInput {
+            down(points.first())
+            points.zipWithNext().forEach { (a, b) ->
+                for (i in 1..STEPS) moveTo(a + (b - a) * (i / STEPS.toFloat()), STEP_MS)
+            }
+            up()
+        }
         waitForIdle()
     }
 
-    private fun ComposeUiTest.win(
+    /** Touche le milieu du côté [edge], sans glisser. */
+    private fun ComposeUiTest.touch(
         level: Level,
-        moves: List<Pair<Int, Int>> = solution(level),
+        edge: Int,
     ) {
-        moves.forEach { (a, b) -> bridge(a, b) }
+        waitTag("plateau")
+        val size = onNodeWithTag("plateau").fetchSemanticsNode().size
+        val m = BoardGeometry(level, size.width.toFloat(), size.height.toFloat()).middle(edge)
+        onNodeWithTag("plateau").performTouchInput { click(Offset(m.x, m.y)) }
+        waitForIdle()
+    }
+
+    /** Toute la clôture d'un seul geste : un tour complet de l'enclos. */
+    private fun ComposeUiTest.win(level: Level) {
+        trace(level, loopOf(level))
         waitTag("victoire")
     }
 
     @Test
-    fun `du premier lancement au premier coffre, puis etang du jour, carnet et reglages`() =
+    fun `du premier lancement au premier coffre - puis pre du jour - carnet et reglages`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             firstLevels()
@@ -126,8 +149,9 @@ class AppJourneyTest {
         }
 
     /**
-     * Un écran, un bouton : le premier niveau se gagne en un geste montré par la main. Puis une règle
-     * par niveau : le pont double, le compte (une île surchargée s'explique et s'annule), le croisement.
+     * Un écran, un bouton : le premier niveau se gagne en un seul tour de doigt montré par la main.
+     * Puis une règle par niveau : le loup dehors, le compte (une clôture de trop s'explique et
+     * s'annule), la croix posée en touchant deux fois un côté.
      */
     private fun ComposeUiTest.firstLevels() {
         waitTag("ecran-accueil")
@@ -136,8 +160,7 @@ class AppJourneyTest {
         waitTag("ecran-partie")
         assertTrue(exists("conseil"))
         waitTag("main")
-        bridge(0, 1)
-        waitTag("victoire")
+        win(Campaign.level(1))
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
         next()
@@ -145,37 +168,39 @@ class AppJourneyTest {
         win(Campaign.level(2))
         next()
 
-        // Niveau 3 : deux ponts vers l'île à 1, c'est trop ; on annule et on gagne.
-        bridge(1, 2)
-        bridge(1, 2)
+        // Niveau 3 : une clôture contre le 0, c'est trop ; on annule, on recommence, on gagne.
+        val third = Campaign.level(3)
+        val grid = third.grid
+        val tooMuch = listOf(grid.vertex(2, 2), grid.vertex(3, 2))
+        trace(third, tooMuch)
+        assertEquals(1, progress.run?.moves?.size)
         assertTrue(exists("conseil"))
         tap("annuler")
-        assertEquals(1, progress.run?.moves?.size)
-        bridge(1, 2)
-        bridge(1, 2)
+        assertEquals(0, progress.run?.moves?.size ?: 0)
+        trace(third, tooMuch)
         tap("recommencer")
         assertNull(progress.run)
-        win(Campaign.level(3))
+        win(third)
         next()
 
-        // Niveau 4 : un pont posé au milieu ; celui qui le croiserait est refusé.
-        bridge(2, 3)
-        bridge(0, 1)
-        assertEquals(listOf(3), progress.run?.moves)
-        assertTrue(exists("conseil"))
+        // Niveau 4 : toucher un côté pose la clôture, le toucher encore la change en croix.
+        val fourth = Campaign.level(4)
+        touch(fourth, 0)
+        touch(fourth, 0)
+        assertEquals(Mark.CROSS.ordinal, progress.run?.moves?.last())
         tap("recommencer")
-        win(Campaign.level(4))
+        win(fourth)
         next()
 
         win(Campaign.level(LAST_LESSON + 1))
         next()
     }
 
-    /** Niveau 6 : un pont, pause, accueil ; la partie est gardée et reprend là où elle en était. */
+    /** Niveau 6 : un bout de clôture, pause, accueil ; la partie est gardée et reprend là où elle en était. */
     private fun ComposeUiTest.pauseThenResume() {
         val level = Campaign.level(LAST_LESSON + 2)
-        val moves = solution(level)
-        bridge(moves.first().first, moves.first().second)
+        val loop = loopOf(level)
+        trace(level, loop.takeLast(2))
         tap("pause")
         waitTag("pause-fenetre")
         tap("reprendre")
@@ -190,13 +215,13 @@ class AppJourneyTest {
         assertTrue(exists("annuler"))
         tap("indice")
         waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
-        win(level, moves.drop(1))
+        win(level)
         assertTrue(exists("performance"))
         assertEquals(2, progress.stars.last())
         next()
     }
 
-    /** Jusqu'au niveau 10 : le coffre du premier étang s'ouvre. */
+    /** Jusqu'au niveau 10 : le coffre du premier pré s'ouvre. */
     private fun ComposeUiTest.reachFirstChest() {
         for (n in LAST_LESSON + 3..Campaign.STAGE) {
             win(Campaign.level(n))
@@ -208,7 +233,7 @@ class AppJourneyTest {
         waitTag("ecran-accueil")
     }
 
-    /** Étang du jour : une victoire fait naître la série, puis il se ferme jusqu'à demain. */
+    /** Pré du jour : une victoire fait naître la série, puis il se ferme jusqu'à demain. */
     private fun ComposeUiTest.dailyRun() {
         val day = GlobalContext.get().get<TodayUseCase>()()
         tap("jour")
@@ -224,7 +249,7 @@ class AppJourneyTest {
     private fun ComposeUiTest.albumAndSettings() {
         tap("carnet")
         waitTag("ecran-carnet")
-        assertTrue(exists("etang-0"))
+        assertTrue(exists("pre-0"))
         tap("retour")
         waitTag("ecran-accueil")
         tap("reglages")
@@ -241,7 +266,7 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -256,15 +281,14 @@ class AppJourneyTest {
             // Un toucher, et on joue : le plateau est le deuxième écran.
             tap("jouer")
             waitTag("ecran-partie")
-            assertTrue(exists("ile-0"))
+            assertTrue(exists("case-0"))
             assertTargets("niveau 1")
             tap("pause")
             waitTag("pause-fenetre")
             assertTargets("pause")
             tap("reprendre")
             waitGone("pause-fenetre")
-            bridge(0, 1)
-            waitTag("victoire")
+            win(Campaign.level(1))
             assertTargets("victoire")
         }
 
@@ -279,9 +303,9 @@ class AppJourneyTest {
                 tap("jouer")
                 waitTag("ecran-partie")
                 assertTargets("niveau $level")
-                // Les îles du plus grand étang restent faciles à viser : 44 dp au moins de zone tactile.
-                val first = solution(Campaign.level(level)).first()
-                bridge(first.first, first.second)
+                // Les piquets du plus grand pré restent faciles à suivre du doigt : un côté tracé, un geste gardé.
+                val field = Campaign.level(level)
+                trace(field, loopOf(field).take(2))
                 assertEquals(1, progress.run?.moves?.size)
                 tap("pause")
                 tap("accueil")
@@ -325,7 +349,8 @@ class AppJourneyTest {
 
     private companion object {
         const val TIMEOUT = 20_000L
-        const val SWIPE_MS = 250L
+        const val STEPS = 6
+        const val STEP_MS = 16L
         const val LAST_LESSON = 4
         const val MIN_TARGET = 44
         const val MAIN_WIDTH = 240

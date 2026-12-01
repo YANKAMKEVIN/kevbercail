@@ -169,7 +169,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `une faute est expliquee, sonne, puis s'annule d'un toucher`() =
+    fun `une faute est expliquee - sonne - puis s'annule d'un toucher`() =
         runTest {
             val repo = at(3)
             val c = controller(GameMode.Route(3), repo)
@@ -317,7 +317,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `toucher fait tourner cloture, croix et vide, avec leurs sons`() =
+    fun `toucher fait tourner cloture - croix et vide - avec leurs sons`() =
         runTest {
             val c = controller(GameMode.Route(4), at(4))
             assertEquals(Lesson.CROSS, c.state.value.lesson)

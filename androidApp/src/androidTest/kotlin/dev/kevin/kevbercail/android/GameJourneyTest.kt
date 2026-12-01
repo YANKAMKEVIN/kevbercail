@@ -3,18 +3,21 @@ package dev.kevin.kevbercail.android
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.SystemClock
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevbercail.domain.campaign.Campaign
+import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.solver.Solver
+import dev.kevin.kevbercail.scene.BoardGeometry
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -24,8 +27,8 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Parcours complet sur un vrai Android, au doigt : accueil, premier niveau gagné en un glisser, île
- * surchargée annulée, pont refusé, retour système (pause), reprise après fermeture, indice, carnet et réglages.
+ * Parcours complet sur un vrai Android, au doigt : accueil, premier niveau gagné en un tour de doigt,
+ * clôture de trop annulée, croix posée, retour système (pause), reprise après fermeture, indice, carnet et réglages.
  * Mesure le temps jusqu'au premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
 @RunWith(AndroidJUnit4::class)
@@ -71,37 +74,34 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
-    private fun moves(number: Int): List<Pair<Int, Int>> {
+    /** Le tour de l'enclos de la seule solution, piquet après piquet. */
+    private fun loopOf(number: Int): List<Int> {
         val level = Campaign.level(number)
-        return Solver.solve(level).first!!.flatMapIndexed { id, n -> List(n) { level.links[id].a to level.links[id].b } }
+        val fences = Solver.fences(level, Solver.solve(level).first!!)
+        return Loops.walk(level.grid, fences.indices.filter { fences[it] })
     }
 
-    /** Glisse le doigt de l'île [from] à l'île [to] sur le plateau. */
-    private fun bridge(
-        from: Int,
-        to: Int,
+    /** Glisse le doigt de piquet en piquet le long de [vertices] sur le plateau du niveau [number]. */
+    private fun trace(
+        number: Int,
+        vertices: List<Int>,
     ) {
-        rule.waitTag("ile-$from")
-        val board = rule.onNodeWithTag("plateau").fetchSemanticsNode().boundsInRoot
-        val start =
-            rule
-                .onNodeWithTag("ile-$from")
-                .fetchSemanticsNode()
-                .boundsInRoot.center - board.topLeft
-        val end =
-            rule
-                .onNodeWithTag("ile-$to")
-                .fetchSemanticsNode()
-                .boundsInRoot.center - board.topLeft
-        rule.onNodeWithTag("plateau").performTouchInput { swipe(start, end, SWIPE_MS) }
+        rule.waitTag("plateau")
+        val size = rule.onNodeWithTag("plateau").fetchSemanticsNode().size
+        val g = BoardGeometry(Campaign.level(number), size.width.toFloat(), size.height.toFloat())
+        val points = vertices.map { g.vertex(it).let { p -> Offset(p.x, p.y) } }
+        rule.onNodeWithTag("plateau").performTouchInput {
+            down(points.first())
+            points.zipWithNext().forEach { (a, b) ->
+                for (i in 1..STEPS) moveTo(a + (b - a) * (i / STEPS.toFloat()), STEP_MS)
+            }
+            up()
+        }
         rule.waitForIdle()
     }
 
-    private fun win(
-        number: Int,
-        list: List<Pair<Int, Int>> = moves(number),
-    ) {
-        list.forEach { (a, b) -> bridge(a, b) }
+    private fun win(number: Int) {
+        trace(number, loopOf(number))
         rule.waitTag("victoire")
     }
 
@@ -116,39 +116,43 @@ class GameJourneyTest {
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
         rule.tap("jouer")
-        rule.waitTag("ile-0")
+        rule.waitTag("case-0")
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
         capture("02-niveau-1")
-        bridge(0, 1)
-        rule.waitTag("victoire")
+        win(1)
         capture("03-victoire")
         next()
         win(2)
         next()
 
-        // Niveau 3 : une île surchargée s'explique, on annule.
-        bridge(1, 2)
-        bridge(1, 2)
-        capture("04-trop-de-ponts")
+        // Niveau 3 : une clôture contre le 0 s'explique, on annule.
+        val grid = Campaign.level(LAST_LESSON - 1).grid
+        trace(LAST_LESSON - 1, listOf(grid.vertex(2, 2), grid.vertex(3, 2)))
+        capture("04-trop-de-cloture")
         rule.tap("annuler")
         rule.tap("recommencer")
         win(LAST_LESSON - 1)
         next()
 
-        // Niveau 4 : un pont qui en croiserait un autre est refusé.
-        bridge(2, 3)
-        bridge(0, 1)
-        capture("05-croisement")
+        // Niveau 4 : toucher deux fois un côté y pose une croix.
+        val middle =
+            rule.onNodeWithTag("plateau").fetchSemanticsNode().size.let {
+                BoardGeometry(Campaign.level(LAST_LESSON), it.width.toFloat(), it.height.toFloat()).middle(0)
+            }
+        repeat(2) {
+            rule.onNodeWithTag("plateau").performTouchInput { click(Offset(middle.x, middle.y)) }
+            rule.waitForIdle()
+        }
+        capture("05-croix")
         rule.tap("recommencer")
         win(LAST_LESSON)
         next()
         win(LAST_LESSON + 1)
         next()
 
-        // Niveau 6 : un pont, retour système (pause), puis l'appli se ferme et reprend la partie.
-        val six = moves(LAST_LESSON + 2)
-        bridge(six.first().first, six.first().second)
+        // Niveau 6 : un bout de clôture, retour système (pause), puis l'appli se ferme et reprend la partie.
+        trace(LAST_LESSON + 2, loopOf(LAST_LESSON + 2).takeLast(2))
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("06-pause")
@@ -161,7 +165,7 @@ class GameJourneyTest {
         rule.waitTag("ecran-partie")
         rule.tap("indice")
         capture("08-reprise-indice")
-        win(LAST_LESSON + 2, six.drop(1))
+        win(LAST_LESSON + 2)
         capture("09-victoire")
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
@@ -184,6 +188,7 @@ class GameJourneyTest {
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
         const val LAST_LESSON = 4
-        const val SWIPE_MS = 250L
+        const val STEPS = 6
+        const val STEP_MS = 16L
     }
 }

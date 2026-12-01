@@ -99,7 +99,7 @@ private fun Stage(card: StageCard) {
             .background(if (reached) BercailColors.Paper else BercailColors.CreamDeep)
             .border(Dimens.border, if (card.current) BercailColors.Action else BercailColors.CreamLine, shape)
             .padding(Spacing.m)
-            .testTag("etang-${card.index}"),
+            .testTag("pre-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

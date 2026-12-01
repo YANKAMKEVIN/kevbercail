@@ -46,7 +46,7 @@ class SceneTest {
     }
 
     @Test
-    fun `un trace suit les piquets, saute les rapides et revient sur ses pas`() {
+    fun `un trace suit les piquets - saute les rapides et revient sur ses pas`() {
         val grid = PEN.grid
         val t = StrokeTracer(g, grid.vertex(0, 0))
         val far = g.vertex(grid.vertex(2, 0))

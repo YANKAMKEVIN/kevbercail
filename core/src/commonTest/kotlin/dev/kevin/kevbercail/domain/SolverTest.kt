@@ -90,7 +90,7 @@ class SolverTest {
     }
 
     @Test
-    fun `l'enclos pousse d'un seul tenant, sans trou ni damier`() {
+    fun `l'enclos pousse d'un seul tenant - sans trou ni damier`() {
         val grid = Grid(6, 6)
         repeat(20) { seed ->
             val inside = Region.grow(grid, 0.5, 0.6, Mulberry32(seed.toLong()))
@@ -103,7 +103,7 @@ class SolverTest {
     }
 
     @Test
-    fun `le generateur donne des pres a solution unique, reproductibles`() {
+    fun `le generateur donne des pres a solution unique - reproductibles`() {
         val params = GenParams(5, 5, sheep = 2, wolves = 2, target = 40)
         for (seed in 1L..8L) {
             val level = LevelGenerator.generate(params, seed)

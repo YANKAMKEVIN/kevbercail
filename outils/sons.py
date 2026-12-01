@@ -78,42 +78,60 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def pont() -> None:
-    """Une planche se pose : un « toc » de bois creux, puis une note de sanza (plus haute pour le second pont)."""
-    for step, midi in ((1, 76), (2, 81)):
-        mix = np.zeros(int(0.36 * RATE))
-        x = t(0.09)
-        toc = (np.sin(2 * np.pi * 240 * x) + 0.6 * np.sin(2 * np.pi * 530 * x)) * np.exp(-x * 55)
-        pose(mix, toc + 0.25 * passe_bas(bruit(0.09), 0.35) * np.exp(-x * 80), 0.0, 0.9)
-        pose(mix, lamelle(midi, 0.3), 0.03, 0.45)
-        ecrire(f"pont_{step}", mix, 0.7)
+def piquets() -> None:
+    """Un piquet se plante : un « toc » de bois sec, puis une note de sanza qui monte le long du tracé."""
+    for i, midi in enumerate(PENTA):
+        mix = np.zeros(int(0.34 * RATE))
+        x = t(0.08)
+        toc = (np.sin(2 * np.pi * 300 * x) + 0.5 * np.sin(2 * np.pi * 710 * x)) * np.exp(-x * 60)
+        pose(mix, toc + 0.2 * passe_bas(bruit(0.08), 0.4) * np.exp(-x * 90), 0.0, 0.8)
+        pose(mix, lamelle(midi, 0.28), 0.025, 0.4)
+        ecrire(f"piquet_{i}", mix, 0.65)
+
+
+def croix() -> None:
+    """Une croix posée dans l'herbe : un petit froissement, bref et feutré."""
+    x = t(0.12)
+    herbe = (bruit(0.12) - passe_bas(bruit(0.12), 0.2)) * np.exp(-x * 35)
+    ecrire("croix", herbe + 0.3 * np.sin(2 * np.pi * 900 * x) * np.exp(-x * 80), 0.45)
 
 
 def retrait() -> None:
-    """Le castor retire ses planches : un petit « plouf » qui descend dans l'eau."""
-    x = t(0.3)
-    f = 520 * np.exp(-x * 9) + 140
+    """Le berger arrache la clôture : un grincement de bois qui descend."""
+    x = t(0.26)
+    f = 420 * np.exp(-x * 7) + 160
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    bulle = np.sin(phase) * np.exp(-x * 11)
-    eau = passe_bas(bruit(0.3), 0.08) * np.exp(-x * 14)
-    ecrire("retrait", bulle + 0.6 * eau, 0.55)
+    grince = np.sin(phase) * np.exp(-x * 10) * (1 + 0.3 * np.sin(2 * np.pi * 38 * x))
+    ecrire("retrait", grince + 0.25 * passe_bas(bruit(0.26), 0.15) * np.exp(-x * 18), 0.5)
 
 
-def iles() -> None:
-    """Une île a son compte : six notes qui montent au fil des îles servies."""
+def chiffres() -> None:
+    """Un chiffre a son compte : six notes qui montent au fil des chiffres servis."""
     for i, midi in enumerate(PENTA):
         mix = np.zeros(int(0.42 * RATE))
         pose(mix, lamelle(midi, 0.38), 0.0)
         pose(mix, lamelle(midi + 12, 0.3), 0.02, 0.25)
-        ecrire(f"ile_{i}", mix, 0.7)
+        ecrire(f"chiffre_{i}", mix, 0.7)
 
 
-def bloque() -> None:
-    """Pont refusé (il en croiserait un autre) : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+def ferme() -> None:
+    """L'enclos se referme : le loquet de la barrière, puis deux notes qui se posent."""
+    mix = np.zeros(int(0.6 * RATE))
+    x = t(0.06)
+    pose(mix, (np.sin(2 * np.pi * 1200 * x) + 0.5 * np.sin(2 * np.pi * 2600 * x)) * np.exp(-x * 120), 0.0, 0.6)
+    pose(mix, lamelle(79, 0.45), 0.06, 0.6)
+    pose(mix, lamelle(84, 0.5), 0.16, 0.6)
+    ecrire("ferme", mix, 0.7)
+
+
+def faute() -> None:
+    """Une règle enfreinte : un « bêê » doux de mouton, sans reproche."""
+    x = t(0.4)
+    vibrato = 1 + 0.025 * np.sin(2 * np.pi * 7 * x)
+    phase = 2 * np.pi * np.cumsum(260 * vibrato) / RATE
+    voix = sum(np.sin(k * phase) / k for k in range(1, 6))
+    enveloppe = np.minimum(1, x * 25) * np.exp(-x * 5)
+    ecrire("faute", passe_bas(voix * enveloppe, 0.25), 0.5)
 
 
 def annuler() -> None:
@@ -168,7 +186,7 @@ def etoiles() -> None:
 
 
 def musique() -> None:
-    """Musique d'ambiance : huit mesures au bord de l'eau qui bouclent sans couture, sanza, basse ronde et shaker léger."""
+    """Musique d'ambiance : huit mesures dans le pré qui bouclent sans couture, sanza, basse ronde et shaker léger."""
     tempo = 92
     beat = 60 / tempo
     bars = 8
@@ -205,6 +223,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (pont, retrait, iles, bloque, annuler, indice, interface, victoire, coffre, etoiles, musique):
+    for build in (piquets, croix, retrait, chiffres, ferme, faute, annuler, indice, interface, victoire, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

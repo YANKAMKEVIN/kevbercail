@@ -18,7 +18,7 @@ class CampaignTest {
     private val levels = (1..Campaign.LEVELS).map { Campaign.level(it) }
 
     @Test
-    fun `les 60 niveaux ont une solution et une seule, sans deviner`() {
+    fun `les 60 niveaux ont une solution et une seule - sans deviner`() {
         for ((i, level) in levels.withIndex()) {
             val solution = Solver.solve(level)
             assertTrue(solution.isUnique, "niveau ${i + 1}")
@@ -41,7 +41,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `la courbe monte, de paturage en paturage`() {
+    fun `la courbe monte - de paturage en paturage`() {
         val scores = levels.map { Difficulty.score(it) }
         val means = scores.chunked(Campaign.STAGE).map { it.average() }
         for (i in 1 until means.size) assertTrue(means[i] > means[i - 1], "pâturage ${i + 1}")
@@ -53,7 +53,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `paturages, coffres et nouveautes`() {
+    fun `paturages - coffres et nouveautes`() {
         assertEquals(0, Campaign.stage(1))
         assertEquals(5, Campaign.stage(60))
         assertEquals(5, Campaign.stage(200))
@@ -69,7 +69,7 @@ class CampaignTest {
     }
 
     @Test
-    fun `apres 60, le chemin continue sans fin`() {
+    fun `apres 60 - le chemin continue sans fin`() {
         for (n in listOf(61, 75)) assertTrue(Solver.solve(Campaign.level(n)).isUnique, "niveau $n")
     }
 

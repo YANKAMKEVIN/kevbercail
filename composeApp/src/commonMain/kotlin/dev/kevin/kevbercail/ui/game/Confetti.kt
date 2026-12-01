@@ -27,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis et de copeaux aux couleurs de la rivière : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis et de brins de laine aux couleurs du pré : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =

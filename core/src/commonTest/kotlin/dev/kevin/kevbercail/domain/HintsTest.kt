@@ -21,7 +21,7 @@ import kotlin.test.assertTrue
 
 class HintsTest {
     @Test
-    fun `un mouton contre un loup, la cloture passe entre eux`() {
+    fun `un mouton contre un loup - la cloture passe entre eux`() {
         val hint = assertIs<Hint.Place>(Hints.hintFor(Rules.initial(PEN)))
         assertEquals(Mark.FENCE, hint.mark)
         assertEquals(HintReason.SHEEP_WOLF, hint.reason)
@@ -46,7 +46,7 @@ class HintsTest {
     }
 
     @Test
-    fun `la cloture continue, s'arrete aux coins pleins, evite les culs-de-sac`() {
+    fun `la cloture continue - s'arrete aux coins pleins - evite les culs-de-sac`() {
         val level = Level.parse("...", "...")
         val g = level.grid
         // Un bout qui arrive au coin haut gauche : la seule sortie est vers le bas.
@@ -71,7 +71,7 @@ class HintsTest {
     }
 
     @Test
-    fun `une cloture de trop est a retirer, en citant le chiffre deborde`() {
+    fun `une cloture de trop est a retirer - en citant le chiffre deborde`() {
         val level = Level.parse("M1", "..")
         val solution = level.solutionEdges()
         val wrong = (0 until level.grid.edges).first { it !in solution && it in level.grid.sidesOf(1) }
@@ -91,7 +91,7 @@ class HintsTest {
     }
 
     @Test
-    fun `une croix utile est conseillee, sinon le prochain bout de la chaine`() {
+    fun `une croix utile est conseillee - sinon le prochain bout de la chaine`() {
         val level = Level.parse("3.", "..", "M.")
         val start = Rules.initial(level)
         val hint = Hints.hintFor(start)
@@ -102,7 +102,7 @@ class HintsTest {
     }
 
     @Test
-    fun `sans solution sure, pas d'indice`() {
+    fun `sans solution sure - pas d'indice`() {
         assertEquals(Hint.None, Hints.hintFor(Rules.initial(OPEN), budget = 1))
         assertEquals(Hint.None, Hints.hintFor(Rules.initial(Level.parse("MLM"))))
     }

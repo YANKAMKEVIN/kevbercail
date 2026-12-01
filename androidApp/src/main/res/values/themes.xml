@@ -9,7 +9,7 @@
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
-    <!-- Écran de démarrage du système : Kossi sur le crème, puis l'accueil. Pas de logo de studio. -->
+    <!-- Écran de démarrage du système : Wouri sur le crème, puis l'accueil. Pas de logo de studio. -->
     <style name="BercailTheme.Launch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/bercail_fond</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>

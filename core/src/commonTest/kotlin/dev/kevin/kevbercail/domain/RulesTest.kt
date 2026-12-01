@@ -29,7 +29,7 @@ class RulesTest {
     private val ring = listOf(PEN.top(1, 1), PEN.left(2, 1), PEN.top(1, 2), PEN.left(1, 1))
 
     @Test
-    fun `la grille numerote cases, cotes et piquets`() {
+    fun `la grille numerote cases - cotes et piquets`() {
         val g = Grid(3, 2)
         assertEquals(6, g.cells)
         assertEquals(9 + 8, g.edges)
@@ -75,7 +75,7 @@ class RulesTest {
     }
 
     @Test
-    fun `un trace cloture tout, puis gomme en repassant`() {
+    fun `un trace cloture tout - puis gomme en repassant`() {
         val start = Rules.initial(PEN)
         val half = start.fence(ring.take(2))
         assertEquals(2, half.fences)
