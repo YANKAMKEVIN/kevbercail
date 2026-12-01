@@ -14,14 +14,14 @@ class ObserveProgressUseCase(
     operator fun invoke(): StateFlow<Progress> = repository.progress
 }
 
-/** Garde la partie en cours du niveau de la route (`null` pour l'effacer). */
+/** Garde la partie en cours du niveau de la transhumance (`null` pour l'effacer). */
 class SaveRunUseCase(
     private val repository: ProgressRepository,
 ) {
     operator fun invoke(run: SavedRun?): Boolean = repository.update { it.copy(run = run?.takeIf { r -> r.moves.isNotEmpty() }) }
 }
 
-/** Garde la partie en cours du départ du jour. */
+/** Garde la partie en cours du pré du jour. */
 class SaveDailyRunUseCase(
     private val repository: ProgressRepository,
 ) {
@@ -34,7 +34,7 @@ class SaveDailyRunUseCase(
         }
 }
 
-/** Victoire sur le niveau [level] de la route : étoiles enregistrées, niveau suivant ouvert. */
+/** Victoire sur le niveau [level] de la transhumance : étoiles enregistrées, niveau suivant ouvert. */
 class RecordWinUseCase(
     private val repository: ProgressRepository,
 ) {
@@ -51,7 +51,7 @@ class RecordWinUseCase(
     }
 }
 
-/** Victoire sur le départ du jour : la série avance (une fois par jour). */
+/** Victoire sur le pré du jour : la série avance (une fois par jour). */
 class RecordDailyWinUseCase(
     private val repository: ProgressRepository,
 ) {

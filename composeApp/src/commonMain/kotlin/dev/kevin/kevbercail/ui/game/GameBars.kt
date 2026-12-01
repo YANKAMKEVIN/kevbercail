@@ -1,5 +1,11 @@
 package dev.kevin.kevbercail.ui.game
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +18,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,36 +40,44 @@ import dev.kevin.kevbercail.game.Overlay
 import dev.kevin.kevbercail.resources.Res
 import dev.kevin.kevbercail.resources.game_beyond
 import dev.kevin.kevbercail.resources.game_daily
+import dev.kevin.kevbercail.resources.game_done
+import dev.kevin.kevbercail.resources.game_done_short
 import dev.kevin.kevbercail.resources.game_hard
 import dev.kevin.kevbercail.resources.game_level
 import dev.kevin.kevbercail.resources.game_pause
-import dev.kevin.kevbercail.resources.game_remaining
-import dev.kevin.kevbercail.resources.game_remaining_short
 import dev.kevin.kevbercail.resources.tool_hint
 import dev.kevin.kevbercail.resources.tool_restart
 import dev.kevin.kevbercail.resources.tool_undo
-import dev.kevin.kevbercail.ui.components.GareIcons
+import dev.kevin.kevbercail.ui.components.BercailIcons
+import dev.kevin.kevbercail.ui.components.LocalAnimated
 import dev.kevin.kevbercail.ui.components.RoundIconButton
 import dev.kevin.kevbercail.ui.components.pulse
 import dev.kevin.kevbercail.ui.text.stageName
+import dev.kevin.kevbercail.ui.theme.BercailColors
+import dev.kevin.kevbercail.ui.theme.BercailTheme
 import dev.kevin.kevbercail.ui.theme.Dimens
-import dev.kevin.kevbercail.ui.theme.GareColors
-import dev.kevin.kevbercail.ui.theme.GareTheme
 import dev.kevin.kevbercail.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, niveau au centre, clôture posée à droite (le compteur défile et sautille). */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    val doneLabel = stringResource(Res.string.game_done, state.done, state.total)
+    val animated = LocalAnimated.current
+    val shown by animateIntAsState(state.done, if (animated) tween(COUNTER_MS) else snap(), label = "compteur")
+    val bump = remember { Animatable(1f) }
+    LaunchedEffect(state.done) {
+        if (animated && state.done > 0) {
+            bump.snapTo(BUMP_FROM)
+            bump.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+        }
+    }
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            BercailIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +87,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = BercailTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +98,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = BercailTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = BercailTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -96,14 +112,18 @@ fun GameTopBar(
         Column(
             Modifier
                 .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .background(GareColors.Paper)
+                .graphicsLayer {
+                    scaleX = bump.value
+                    scaleY = bump.value
+                }.clip(CircleShape)
+                .background(BercailColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                .clearAndSetSemantics { contentDescription = remainingLabel },
+                .testTag("compteur")
+                .clearAndSetSemantics { contentDescription = doneLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            Text("$shown/${state.total}", style = BercailTheme.type.number)
+            Text(stringResource(Res.string.game_done_short), style = BercailTheme.type.caption)
         }
     }
 }
@@ -121,20 +141,20 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            BercailIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
-            urgent = state.deadEnd && state.canUndo,
+            urgent = state.faults.isNotEmpty() && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(BercailIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(BercailIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (impasse : il faut annuler). */
+/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (une règle est enfreinte : annuler aide). */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -156,7 +176,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) BercailColors.Sun else BercailColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,10 +185,12 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = BercailTheme.type.label.copy(color = if (enabled) BercailColors.Ink else BercailColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }
 
 private const val URGENT_GROW = 0.12f
+private const val COUNTER_MS = 450
+private const val BUMP_FROM = 1.3f

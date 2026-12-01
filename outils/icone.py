@@ -3,8 +3,10 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage de Wouri, le chien de berger (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt et MascotHead.kt), en très gros plan devant une clôture de pré : pas de texte,
+lisible à 48 px. La variante de saison (fin d'année) le coiffe d'un bonnet aux bandes vertes, or et
+rouges, avec une étoile.
 """
 import json
 import pathlib
@@ -19,67 +21,107 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+FUR = "#B0703A"
+FUR_DARK = "#3B2A20"
+WOOL = "#FFFDF6"
+SUN = "#FFC23A"
+SUN_DEEP = "#D7900D"
+RED = "#C0392B"
+GREEN = "#2F7D4F"
+POST = "#5C3820"
+RAIL_LIGHT = "#C48C55"
+GRASS = "#B5D486"
+GRASS_DEEP = "#8DB85E"
+GRASS_LINE = "#D3E8B0"
+CREAM = "#F7EFD9"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
-    )
-    garland = ""
-    if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
-        )
+def bonnet() -> str:
+    """Bonnet de fin d'année : rouge, bandes vertes et or, bord blanc et une étoile au sommet."""
+    dome = "M27 21C27 -1 73 -1 73 21Z"
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        f'<defs><clipPath id="b"><path d="{dome}"/></clipPath></defs>'
+        f'<path d="{dome}" fill="{RED}"/>'
+        f'<g clip-path="url(#b)"><rect x="20" y="8" width="60" height="3.6" fill="{GREEN}"/>'
+        f'<rect x="20" y="13.5" width="60" height="3.6" fill="{SUN}"/></g>'
+        f'<rect x="24" y="17" width="52" height="6.5" rx="3.25" fill="{WOOL}"/>'
+        '<path d="M50 -4l2 4.1 4.5.6-3.3 3.1.9 4.4-4.1-2.2-4.1 2.2.9-4.4-3.3-3.1 4.5-.6z" fill="#FFF3C4"/>'
+    )
+
+
+def oreilles() -> str:
+    return (
+        f'<ellipse cx="25" cy="27" rx="7" ry="13" fill="{FUR_DARK}" transform="rotate(18 28 18)"/>'
+        f'<ellipse cx="75" cy="27" rx="7" ry="13" fill="{FUR_DARK}" transform="rotate(-18 72 18)"/>'
+    )
+
+
+def tete(saison: bool = False) -> str:
+    """La tête de Wouri, repère de 100 x 100 (mêmes cotes que MascotHead.kt, humeur joyeuse)."""
+    eyes = "".join(
+        f'<circle cx="{x}" cy="29" r="5.6" fill="#fff"/><circle cx="{x}" cy="29.5" r="3.4" fill="{FUR_DARK}"/>'
+        f'<circle cx="{x - 1.2}" cy="28.2" r="1.2" fill="#fff"/>'
+        for x in (39, 61)
+    )
+    return (
+        oreilles()
+        + f'<ellipse cx="50" cy="35" rx="26" ry="23" fill="{FUR_DARK}"/><ellipse cx="50" cy="35" rx="24.5" ry="21.5" fill="{FUR}"/>'
+        f'<path d="M47 14H53L58 40H42Z" fill="{WOOL}"/>'
+        f'<ellipse cx="50" cy="45.5" rx="14" ry="9.5" fill="{WOOL}"/>'
+        f'<ellipse cx="50" cy="40.75" rx="5.5" ry="3.75" fill="{FUR_DARK}"/><circle cx="47.5" cy="38.6" r="1.3" fill="#fff" opacity=".6"/>'
+        f'<path d="M42 45Q46 49 50 45Q54 49 58 45" stroke="{FUR_DARK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+        f'<ellipse cx="50" cy="50" rx="2.5" ry="3" fill="{RED}" opacity=".75"/>'
+        + (bonnet() if saison else "")
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + f'<circle cx="33" cy="41" r="3.5" fill="{RED}" opacity=".22"/><circle cx="67" cy="41" r="3.5" fill="{RED}" opacity=".22"/>'
+    )
+
+
+def foulard() -> str:
+    dots = "".join(f'<circle cx="{36 + i * 7}" cy="55.5" r=".9" fill="{GREEN}"/>' for i in range(5))
+    return (
+        f'<rect x="30" y="52" width="40" height="8" rx="4" fill="{SUN_DEEP}"/>'
+        f'<rect x="31" y="52.5" width="38" height="6" rx="3" fill="{SUN}"/>'
+        f'<path d="M44 57H56L50 68Z" fill="{SUN_DEEP}"/>' + dots
+    )
+
+
+def wouri(saison: bool = False) -> str:
+    """Wouri en entier, assis : queue en panache, corps, poitrail blanc, foulard, tête, pattes."""
+    return (
+        '<ellipse cx="50" cy="94" rx="34" ry="4" fill="#301808" opacity=".2"/>'
+        f'<g transform="rotate(-35 72 80)"><ellipse cx="75" cy="75" rx="7" ry="13" fill="{FUR_DARK}"/>'
+        f'<ellipse cx="75" cy="74.5" rx="5.5" ry="11.5" fill="{FUR}"/><circle cx="75" cy="66" r="4" fill="{WOOL}"/></g>'
+        f'<ellipse cx="50" cy="71" rx="27" ry="23" fill="{FUR_DARK}"/><ellipse cx="50" cy="70.5" rx="25" ry="21" fill="{FUR}"/>'
+        f'<ellipse cx="50" cy="71" rx="14" ry="17" fill="{WOOL}"/>'
+        f'<ellipse cx="34" cy="88.5" rx="10" ry="4.5" fill="{FUR_DARK}"/><ellipse cx="66" cy="88.5" rx="10" ry="4.5" fill="{FUR_DARK}"/>'
+        f'<ellipse cx="33.5" cy="88.25" rx="7.5" ry="3.25" fill="{WOOL}"/><ellipse cx="66.5" cy="88.25" rx="7.5" ry="3.25" fill="{WOOL}"/>'
+        + foulard()
+        + tete(saison)
+        + f'<path d="M42 72V86M58 72V86" stroke="{FUR}" stroke-width="8" stroke-linecap="round"/>'
+        f'<circle cx="42" cy="88" r="5" fill="{WOOL}"/><circle cx="58" cy="88" r="5" fill="{WOOL}"/>'
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond de pré en dégradé, plus clair derrière Wouri."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
-        f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
+        f'<stop offset="0" stop-color="{GRASS_LINE}"/><stop offset=".55" stop-color="{GRASS}"/>'
+        f'<stop offset="1" stop-color="{GRASS_DEEP}"/></radialGradient></defs>'
         + shape
     )
+
+
+def cloture() -> str:
+    """Deux perches de bois entre deux piquets, au bas de l'icône : l'enclos."""
+    rails = "".join(
+        f'<rect x="-2" y="{y}" width="104" height="4.2" rx="2.1" fill="{POST}"/>'
+        f'<rect x="-2" y="{y + 1.1}" width="104" height="1.6" rx=".8" fill="{RAIL_LIGHT}"/>'
+        for y in (76, 86)
+    )
+    posts = "".join(f'<rect x="{x}" y="70" width="7" height="32" rx="2.5" fill="{POST}"/>' for x in (9, 84))
+    return rails + posts
 
 
 def svg(inner: str) -> str:
@@ -87,18 +129,24 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Wouri en entier, centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{wouri(saison)}</g>'
+
+
+def visage(scale: float, saison: bool = False) -> str:
+    """Gros plan sur la tête de Wouri (centre de la tête au centre du canevas)."""
+    return f'<g transform="translate({50 - 50 * scale} {52 - 33 * scale}) scale({scale})">{tete(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
-    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(0.86, saison, 1.5))
+    coins = '<defs><clipPath id="r"><rect width="100" height="100" rx="22"/></clipPath></defs>'
+    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + coins + f'<g clip-path="url(#r)">{cloture()}</g>' + visage(1.38, saison))
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
-    return svg(pose(0.56, dy=0.8))
+    """Icône adaptative : la tête de Wouri dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    return svg(visage(0.95))
 
 
 def arriere_plan() -> str:
@@ -106,13 +154,13 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Wouri seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
-def plein(inner_scale: float = 0.78) -> str:
+def plein() -> str:
     """Icône iOS : carré plein (le système arrondit les coins)."""
-    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + pose(inner_scale, dy=1.5))
+    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + cloture() + visage(1.3))
 
 
 def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
@@ -129,7 +177,7 @@ def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
             if out.suffix == ".webp":
                 image.save(out, "WEBP", quality=92, method=6)
             elif out.name.startswith("AppIcon"):
-                flat = Image.new("RGB", image.size, ACTION)
+                flat = Image.new("RGB", image.size, GRASS_DEEP)
                 flat.paste(image, mask=image.split()[3])
                 flat.save(out, "PNG", optimize=True)
             else:

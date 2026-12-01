@@ -1,100 +1,99 @@
 package dev.kevin.kevbercail.domain.solver
 
-import dev.kevin.kevbercail.domain.model.GameState
-import dev.kevin.kevbercail.domain.model.MoveResult
-import dev.kevin.kevbercail.domain.model.Status
-import dev.kevin.kevbercail.domain.rules.Rules
-
-enum class Verdict { WINNABLE, DEAD, UNKNOWN }
-
-/** Résultat d'une recherche : verdict, et la suite de minibus à sortir si la partie est gagnable. */
-data class Solution(
-    val verdict: Verdict,
-    val moves: List<Int> = emptyList(),
-    val nodes: Int = 0,
-)
+import dev.kevin.kevbercail.domain.model.Grid
+import dev.kevin.kevbercail.domain.model.Level
+import dev.kevin.kevbercail.domain.rules.Loops
 
 /**
- * Solveur : recherche en profondeur avec mémoire des impasses. Sert à vérifier les niveaux,
- * à signaler une impasse au joueur dès qu'elle se crée et à donner un indice qui s'explique.
+ * Résultat d'une recherche : les enclos trouvés (cases dedans ; deux au plus, pour prouver
+ * l'unicité), le nombre de paris qu'il a fallu ([guesses], 0 si la déduction pure suffit), les tours
+ * de déduction du départ ([passes]) et si la recherche a été coupée faute de temps.
+ */
+data class Solution(
+    val solutions: List<List<Boolean>>,
+    val guesses: Int,
+    val passes: Int,
+    val exhausted: Boolean,
+) {
+    val isUnique: Boolean get() = !exhausted && solutions.size == 1
+
+    /** Cases dans l'enclos de la première solution. */
+    val first: List<Boolean>? get() = solutions.firstOrNull()
+}
+
+/**
+ * Solveur : déduction (voir [Deduction]) puis paris avec retour arrière sur les cases encore
+ * incertaines. Sert à prouver que chaque niveau a une solution et une seule, à mesurer sa difficulté
+ * et à nourrir les indices.
  */
 object Solver {
-    const val DEFAULT_BUDGET = 60_000
+    const val DEFAULT_BUDGET = 4_000
+    private const val UNIQUENESS = 2
 
     fun solve(
-        state: GameState,
+        level: Level,
+        limit: Int = UNIQUENESS,
         budget: Int = DEFAULT_BUDGET,
     ): Solution {
-        if (state.status == Status.WON) return Solution(Verdict.WINNABLE)
-        if (state.status == Status.LOST) return Solution(Verdict.DEAD)
-        val search = Search(budget)
-        val path = ArrayList<Int>()
-        val verdict = search.run(state, path)
-        return Solution(verdict, if (verdict == Verdict.WINNABLE) path.reversed() else emptyList(), search.nodes)
+        val deduction = Deduction(level)
+        val start = deduction.start() ?: return Solution(emptyList(), 0, 0, exhausted = false)
+        val search = Search(deduction, limit, budget)
+        search.run(start, root = true)
+        return Solution(search.found, search.guesses, search.passes, search.nodes > budget)
     }
+
+    /** Les côtés clôturés de la solution [inside] (cases dans l'enclos). */
+    fun fences(
+        level: Level,
+        inside: List<Boolean>,
+    ): List<Boolean> = Loops.fencesOf(level.grid, inside.toBooleanArray())
 
     private class Search(
+        private val deduction: Deduction,
+        private val limit: Int,
         private val budget: Int,
     ) {
-        private val dead = HashSet<Key>()
+        val found = ArrayList<List<Boolean>>()
+        var guesses = 0
         var nodes = 0
+        var passes = 0
+        private val grid: Grid = deduction.level.grid
 
-        /** [path] reçoit les coups gagnants, du dernier au premier. */
         fun run(
-            state: GameState,
-            path: MutableList<Int>,
-        ): Verdict {
-            val key = keyOf(state)
-            if (key in dead) return Verdict.DEAD
-            if (++nodes > budget) return Verdict.UNKNOWN
-            var unknown = false
-            for (busId in ordered(state)) {
-                val next = (Rules.tap(state, busId) as? MoveResult.Moved)?.state ?: continue
-                val verdict =
-                    when (next.status) {
-                        Status.WON -> Verdict.WINNABLE
-                        Status.LOST -> Verdict.DEAD
-                        Status.PLAYING -> run(next, path)
-                    }
-                if (verdict == Verdict.WINNABLE) {
-                    path += busId
-                    return verdict
+            rel: Relations,
+            root: Boolean = false,
+        ) {
+            if (found.size >= limit || ++nodes > budget) return
+            val ok = deduction.propagate(rel)
+            if (root) passes = deduction.passes
+            if (!ok || !deduction.connectable(rel)) return
+            val pick = pick(rel)
+            if (pick == null) {
+                val inside = deduction.inside(rel) ?: return
+                if (inside.any { it }) found += inside.toList()
+                return
+            }
+            guesses++
+            for (relation in intArrayOf(Relations.DIFFERENT, Relations.SAME)) {
+                val branch = rel.copy()
+                branch.link(pick, rel.outside, relation)
+                run(branch)
+            }
+        }
+
+        /** La case incertaine qui touche le plus de cases sûres : le pari le plus éclairé. */
+        private fun pick(rel: Relations): Int? {
+            var best: Int? = null
+            var bestScore = -1
+            for (c in 0 until grid.cells) {
+                if (rel.inside(c) != null) continue
+                val score = grid.neighboursOf(c).count { it == Grid.OUTSIDE || rel.inside(it) != null }
+                if (score > bestScore) {
+                    best = c
+                    bestScore = score
                 }
-                if (verdict == Verdict.UNKNOWN) unknown = true
             }
-            if (unknown) return Verdict.UNKNOWN
-            dead += key
-            return Verdict.DEAD
-        }
-
-        /** Les minibus attendus par les prochains voyageurs d'abord : la recherche trouve vite. */
-        private fun ordered(state: GameState): List<Int> {
-            val level = state.level
-            val soon = level.queue.subList(state.served, minOf(level.queue.size, state.served + LOOKAHEAD))
-            return Rules.exitable(state).sortedBy { id ->
-                val i = soon.indexOf(level.buses[id].dest)
-                if (i < 0) LOOKAHEAD else i
-            }
+            return best
         }
     }
-
-    private data class Key(
-        val yard: Long,
-        val quay: Long,
-    )
-
-    /** La position des minibus à quai ne change rien à l'issue : clé triée. */
-    private fun keyOf(state: GameState): Key {
-        var packed = 0L
-        state.quay
-            .filterNotNull()
-            .map { (it.busId shl BOARD_BITS) or it.boarded }
-            .sorted()
-            .forEach { packed = packed * PACK_BASE + it + 1 }
-        return Key(state.yard, packed)
-    }
-
-    private const val LOOKAHEAD = 8
-    private const val BOARD_BITS = 3
-    private const val PACK_BASE = 513L
 }

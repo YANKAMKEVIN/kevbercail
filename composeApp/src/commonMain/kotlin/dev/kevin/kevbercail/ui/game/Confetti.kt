@@ -14,8 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevbercail.domain.model.Dest
-import dev.kevin.kevbercail.ui.theme.colors
+import dev.kevin.kevbercail.ui.theme.BercailColors
 import kotlin.random.Random
 
 private class Piece(
@@ -28,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis aux couleurs des destinations : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis et de brins de laine aux couleurs du pré : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -42,7 +41,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = CONFETTI[it % CONFETTI.size],
                 )
             }
         }
@@ -76,6 +75,8 @@ fun Confetti(modifier: Modifier = Modifier) {
         }
     }
 }
+
+private val CONFETTI = BercailColors.Stages + listOf(BercailColors.Sun, BercailColors.RailLight, BercailColors.Grass)
 
 private const val SEED = 2026
 private const val PIECES = 70

@@ -11,15 +11,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Une gare du carnet de route. */
+/** Un pâturage du carnet du berger. */
 data class StageCard(
     val index: Int,
-    /** Niveaux gagnés dans cette gare (0..10). */
+    /** Niveaux gagnés dans ce pâturage (0..10). */
     val won: Int,
     val stars: Int,
     /** Tampon obtenu : les dix niveaux sont gagnés. */
     val stamped: Boolean,
-    /** Gare en cours. */
+    /** Étang en cours. */
     val current: Boolean,
 )
 
@@ -27,7 +27,7 @@ data class AlbumUiState(
     val stages: List<StageCard> = emptyList(),
     val stars: Int = 0,
     val bestStreak: Int = 0,
-    /** Niveaux gagnés au-delà de la route. */
+    /** Niveaux gagnés au-delà des pâturages. */
     val beyond: Int = 0,
 )
 

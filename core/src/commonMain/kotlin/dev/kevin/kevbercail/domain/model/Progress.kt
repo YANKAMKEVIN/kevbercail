@@ -9,7 +9,7 @@ data class GameSettings(
     val haptics: Boolean = true,
 )
 
-/** Le départ du jour : partie en cours et série de jours gagnés d'affilée. */
+/** Le pré du jour : partie en cours et série de jours gagnés d'affilée. */
 data class DailyProgress(
     /** Jour (depuis 1970) de la partie en cours, si [run] existe. */
     val runDay: Long = 0,

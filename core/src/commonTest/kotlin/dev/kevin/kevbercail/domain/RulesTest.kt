@@ -1,163 +1,157 @@
 package dev.kevin.kevbercail.domain
 
-import dev.kevin.kevbercail.BLOCKED_PAIR
-import dev.kevin.kevbercail.THREE_FREE
-import dev.kevin.kevbercail.bus
-import dev.kevin.kevbercail.domain.model.Blocker
-import dev.kevin.kevbercail.domain.model.Cell
-import dev.kevin.kevbercail.domain.model.Dest
-import dev.kevin.kevbercail.domain.model.Dir
-import dev.kevin.kevbercail.domain.model.Docked
+import dev.kevin.kevbercail.PEN
+import dev.kevin.kevbercail.SMALL
+import dev.kevin.kevbercail.domain.model.Animal
+import dev.kevin.kevbercail.domain.model.Fault
+import dev.kevin.kevbercail.domain.model.Grid
 import dev.kevin.kevbercail.domain.model.Level
-import dev.kevin.kevbercail.domain.model.LossReason
-import dev.kevin.kevbercail.domain.model.MoveEvent
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.model.MoveResult
 import dev.kevin.kevbercail.domain.model.Status
+import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.rules.Rules
-import dev.kevin.kevbercail.play
-import dev.kevin.kevbercail.travelers
+import dev.kevin.kevbercail.fence
+import dev.kevin.kevbercail.left
+import dev.kevin.kevbercail.solutionEdges
+import dev.kevin.kevbercail.tap
+import dev.kevin.kevbercail.top
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class RulesTest {
+    /** Les quatre côtés de la case du milieu de [PEN]. */
+    private val ring = listOf(PEN.top(1, 1), PEN.left(2, 1), PEN.top(1, 2), PEN.left(1, 1))
+
     @Test
-    fun `au depart tous les minibus sont dans la cour et le quai est vide`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertTrue(s.inYard(0) && s.inYard(1))
-        assertEquals(listOf(null, null), s.quay)
-        assertEquals(8, s.remaining)
-        assertEquals(Status.PLAYING, s.status)
+    fun `la grille numerote cases - cotes et piquets`() {
+        val g = Grid(3, 2)
+        assertEquals(6, g.cells)
+        assertEquals(9 + 8, g.edges)
+        assertEquals(12, g.vertices)
+        assertContentEquals(intArrayOf(g.hEdge(1, 1), g.vEdge(2, 1), g.hEdge(1, 2), g.vEdge(1, 1)), g.sidesOf(g.cell(1, 1)))
+        assertContentEquals(intArrayOf(Grid.OUTSIDE, 0), g.banksOf(g.hEdge(0, 0)))
+        assertContentEquals(intArrayOf(2, Grid.OUTSIDE), g.banksOf(g.vEdge(3, 0)))
+        assertEquals(2, g.edgesAt(g.vertex(0, 0)).size)
+        assertEquals(4, g.edgesAt(g.vertex(1, 1)).size)
+        assertEquals(g.hEdge(0, 1), g.edgeBetween(g.vertex(0, 1), g.vertex(1, 1)))
+        assertEquals(null, g.edgeBetween(g.vertex(0, 0), g.vertex(1, 1)))
+        assertEquals(g.vertex(1, 1), g.across(g.hEdge(0, 1), g.vertex(0, 1)))
+        assertTrue(g.onBorder(g.vEdge(0, 1)))
+        assertFalse(g.onBorder(g.vEdge(1, 1)))
+        assertContentEquals(intArrayOf(1, 5, Grid.OUTSIDE, 3), g.neighboursOf(g.cell(1, 1)))
+        assertEquals(Grid(3, 2), g)
+        assertFailsWith<IllegalArgumentException> { Grid(0, 3) }
     }
 
     @Test
-    fun `un niveau sans voyageur est deja gagne`() {
-        assertEquals(Status.WON, Rules.initial(Level(3, 3, emptyList(), emptyList(), 2)).status)
+    fun `un niveau se lit et s'ecrit ligne a ligne`() {
+        val level = Level.parse("M.L", "1.3")
+        assertEquals(listOf(0), level.sheep)
+        assertEquals(listOf(2), level.wolves)
+        assertEquals(listOf(3, 5), level.clueCells)
+        assertEquals(listOf("M.L", "1.3"), level.rows())
+        assertEquals(Level.parse("M.L", "1.3"), level)
+        assertEquals(Animal.NONE, level.animals[1])
+        assertFailsWith<IllegalArgumentException> { Level.parse("M", "..") }
+        assertFailsWith<IllegalArgumentException> { Level(1, 1, listOf(2), listOf(Animal.SHEEP)) }
     }
 
     @Test
-    fun `un minibus occupe ses cases et son avant suit son sens de marche`() {
-        assertEquals(listOf(Cell(1, 0), Cell(2, 0), Cell(3, 0)), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).cells())
-        assertEquals(Cell(3, 0), bus(0, 1, 0, Dir.E, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(1, 0), bus(0, 1, 0, Dir.W, Dest.PLAGE, len = 3).front())
-        assertEquals(Cell(2, 3), bus(0, 2, 2, Dir.S, Dest.PLAGE).front())
-        assertEquals(Cell(2, 2), bus(0, 2, 2, Dir.N, Dest.PLAGE).front())
-        assertEquals(6, bus(0, 0, 0, Dir.E, Dest.PLAGE, len = 3).seats)
+    fun `toucher un cote fait tourner clotures et croix`() {
+        val start = Rules.initial(PEN)
+        val e = ring[0]
+        val fenced = start.tap(e)
+        assertEquals(Mark.FENCE, fenced.marks[e])
+        val crossed = fenced.tap(e)
+        assertEquals(Mark.CROSS, crossed.marks[e])
+        assertEquals(Mark.EMPTY, crossed.tap(e).marks[e])
+        assertEquals(MoveResult.Ignored, Rules.tap(start, -1))
     }
 
     @Test
-    fun `un minibus barre par un autre ne sort pas et on sait par qui`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(Blocker.ByBus(1), Rules.blocker(s, 0))
-        assertNull(Rules.blocker(s, 1))
-        assertEquals(MoveResult.Blocked(0, Blocker.ByBus(1)), Rules.tap(s, 0))
-        assertEquals(listOf(1), Rules.exitable(s))
+    fun `un trace cloture tout - puis gomme en repassant`() {
+        val start = Rules.initial(PEN)
+        val half = start.fence(ring.take(2))
+        assertEquals(2, half.fences)
+        val erased = (Rules.stroke(half, ring.take(1)) as MoveResult.Moved).state
+        assertEquals(1, erased.fences)
+        assertEquals(MoveResult.Ignored, Rules.stroke(start, emptyList()))
+        assertEquals(MoveResult.Ignored, Rules.stroke(half, listOf(999)))
+        assertEquals(3, (Rules.stroke(half, listOf(ring[2], ring[2], 999)) as MoveResult.Moved).state.fences)
     }
 
     @Test
-    fun `un etal bloque comme un minibus`() {
-        val level = BLOCKED_PAIR.copy(blocks = setOf(Cell(3, 0)))
-        assertEquals(Blocker.ByStall(Cell(3, 0)), Rules.blocker(Rules.initial(level), 1))
-    }
-
-    @Test
-    fun `le minibus sorti se range a la premiere place et les voyageurs montent`() {
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(Rules.initial(BLOCKED_PAIR), 1))
-        assertEquals(MoveEvent.Exited(1, 0), moved.events.first())
-        assertEquals(4, moved.events.count { it is MoveEvent.Boarded })
-        assertEquals(MoveEvent.Departed(1, 0), moved.events.last())
-        assertEquals(4, moved.state.served)
-        assertFalse(moved.state.inYard(1))
-        assertEquals(listOf(null, null), moved.state.quay)
-        assertNull(Rules.blocker(moved.state, 0))
-    }
-
-    @Test
-    fun `la partie est gagnee quand la file est vide`() {
-        val end = Rules.initial(BLOCKED_PAIR).play(1, 0)
-        assertEquals(Status.WON, end.status)
-        assertEquals(0, end.remaining)
-        assertEquals(MoveResult.Ignored, Rules.tap(end, 0))
-    }
-
-    @Test
-    fun `quai plein sans personne qui monte la partie est perdue`() {
-        val end = Rules.initial(THREE_FREE).play(0, 1)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.QUAY_FULL, end.loss)
-        assertEquals(listOf(Docked(0, 0), Docked(1, 0)), end.quay)
-    }
-
-    @Test
-    fun `suivre la file gagne avec deux places`() {
-        assertEquals(Status.WON, Rules.initial(THREE_FREE).play(2, 1, 0).status)
-    }
-
-    @Test
-    fun `le voyageur monte dans le minibus le plus rempli de sa destination`() {
-        val level =
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 0, 1, Dir.W, Dest.MARCHE), bus(2, 0, 2, Dir.W, Dest.PLAGE)),
-                travelers(Dest.PLAGE to 2, Dest.MARCHE to 4, Dest.PLAGE to 6),
-                slots = 3,
-            )
-        val s = Rules.initial(level).play(0, 2)
-        assertEquals(listOf(Docked(0, 2), Docked(2, 0), null), s.quay)
-        val moved = assertIs<MoveResult.Moved>(Rules.tap(s, 1))
-        // Les Plage suivants finissent d'abord le minibus 0 (déjà à moitié plein), puis remplissent le 2.
-        val boarded = moved.events.filterIsInstance<MoveEvent.Boarded>().map { it.busId }
-        assertEquals(listOf(1, 1, 1, 1, 0, 0, 2, 2, 2, 2), boarded)
+    fun `fermer la bonne boucle gagne`() {
+        val move = Rules.stroke(Rules.initial(PEN), ring)
+        val moved = assertIs<MoveResult.Moved>(move)
         assertEquals(Status.WON, moved.state.status)
+        assertTrue(moved.closed)
+        assertEquals(4, moved.changes.size)
+        assertTrue(Rules.faults(moved.state).isEmpty())
+        // Plus rien ne bouge une fois gagné.
+        assertEquals(MoveResult.Ignored, Rules.tap(moved.state, ring[0]))
     }
 
     @Test
-    fun `toucher un minibus deja sorti ou inconnu est ignore`() {
-        val s = Rules.initial(BLOCKED_PAIR).play(1)
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 1))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, 9))
-        assertEquals(MoveResult.Ignored, Rules.tap(s, -1))
+    fun `un chiffre exact est signale`() {
+        val solution = SMALL.solutionEdges()
+        val state = Rules.initial(SMALL)
+        val moved = assertIs<MoveResult.Moved>(Rules.stroke(state, solution))
+        assertEquals(Status.WON, moved.state.status)
+        assertEquals(listOf(2, 6, 7), moved.met)
+        assertTrue(moved.state.clueMet(2))
     }
 
     @Test
-    fun `une cour ou plus rien ne peut sortir est perdue`() {
-        // Deux minibus face à face, un troisième libre qui ne sert pas la tête de file.
-        val level =
-            Level(
-                4,
-                3,
-                listOf(bus(0, 0, 0, Dir.E, Dest.PLAGE), bus(1, 2, 0, Dir.W, Dest.PLAGE), bus(2, 0, 2, Dir.W, Dest.MARCHE)),
-                travelers(Dest.PLAGE to 8, Dest.MARCHE to 4),
-                slots = 3,
-            )
-        val end = Rules.initial(level).play(2)
-        assertEquals(Status.LOST, end.status)
-        assertEquals(LossReason.STUCK, end.loss)
+    fun `les fautes sont lues sur le plateau`() {
+        val level = Level.parse("M1", "..")
+        val start = Rules.initial(level)
+        // Trois bouts à un même piquet.
+        val v = level.grid.vertex(1, 1)
+        val fork = start.fence(level.grid.edgesAt(v).take(3))
+        assertTrue(Rules.faults(fork).any { it is Fault.Fork && it.vertex == v })
+        // Trop de clôture autour du 1.
+        val crowded = start.fence(listOf(level.top(1, 0), level.left(1, 0)))
+        assertTrue(Fault.Crowded(1) in Rules.faults(crowded))
+        // Une boucle fermée autour de la case du 1 : le mouton reste dehors, le 1 déborde.
+        val wrongLoop = start.fence(level.grid.sidesOf(1).toList())
+        val faults = Rules.faults(wrongLoop)
+        assertTrue(Fault.SheepOut(0) in faults)
+        assertTrue(Fault.Crowded(1) in faults)
+        // Une boucle et un bout qui traîne.
+        val stray = wrongLoop.tap(level.top(0, 2))
+        assertIs<Fault.Stray>(Rules.faults(stray).last())
     }
 
     @Test
-    fun `la validation refuse les niveaux incoherents`() {
-        assertNull(Rules.validate(BLOCKED_PAIR))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(queue = travelers(Dest.PLAGE to 4))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(slots = 0)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(width = 3)))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(blocks = setOf(Cell(0, 2)))))
-        assertNotNull(Rules.validate(BLOCKED_PAIR.copy(buses = BLOCKED_PAIR.buses.reversed())))
-        val overlap = BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], bus(1, 1, 2, Dir.N, Dest.MARCHE)))
-        assertNotNull(Rules.validate(overlap))
+    fun `un loup enferme ou un chiffre trop court sont expliques`() {
+        val level = Level.parse("ML", "3.")
+        val border = Loops.fencesOf(level.grid, BooleanArray(4) { true })
+        val all = Rules.initial(level).fence(border.indices.filter { border[it] })
+        val faults = Rules.faults(all)
+        assertTrue(Fault.WolfIn(1) in faults)
+        assertTrue(Fault.ClueShort(2) in faults)
+        assertFalse(Rules.isSolved(all))
     }
 
     @Test
-    fun `busAt retrouve le minibus d'une case tant qu'il est dans la cour`() {
-        val s = Rules.initial(BLOCKED_PAIR)
-        assertEquals(0, Rules.busAt(s, Cell(1, 2)))
-        assertEquals(1, Rules.busAt(s, Cell(3, 2)))
-        assertNull(Rules.busAt(s, Cell(2, 2)))
-        assertNull(Rules.busAt(s.play(1), Cell(3, 2)))
+    fun `le dedans se lit par la parite des clotures`() {
+        val state = Rules.initial(PEN).fence(ring)
+        val inside = Loops.inside(state)
+        assertEquals(listOf(4), inside.indices.filter { inside[it] })
+        val pieces = Loops.pieces(state)
+        assertEquals(1, pieces.size)
+        assertTrue(Loops.isClosed(state, pieces[0]))
+        val walk = Loops.walk(PEN.grid, pieces[0])
+        assertEquals(5, walk.size)
+        assertEquals(walk.first(), walk.last())
+        assertEquals(emptyList(), Loops.walk(PEN.grid, emptyList()))
+        assertFalse(Loops.isClosed(state, pieces[0].take(2)))
     }
 }

@@ -1,19 +1,12 @@
 package dev.kevin.kevbercail.domain
 
-import dev.kevin.kevbercail.BLOCKED_PAIR
-import dev.kevin.kevbercail.THREE_FREE
-import dev.kevin.kevbercail.bus
-import dev.kevin.kevbercail.domain.campaign.Campaign
-import dev.kevin.kevbercail.domain.model.Dest
-import dev.kevin.kevbercail.domain.model.Dir
-import dev.kevin.kevbercail.domain.model.Level
+import dev.kevin.kevbercail.PEN
+import dev.kevin.kevbercail.domain.model.Mark
 import dev.kevin.kevbercail.domain.model.MoveResult
 import dev.kevin.kevbercail.domain.model.Status
 import dev.kevin.kevbercail.domain.session.GameSession
-import dev.kevin.kevbercail.domain.session.Hint
-import dev.kevin.kevbercail.domain.session.HintReason
 import dev.kevin.kevbercail.domain.session.SavedRun
-import dev.kevin.kevbercail.travelers
+import dev.kevin.kevbercail.solutionEdges
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -22,153 +15,84 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SessionTest {
-    @Test
-    fun `annuler revient au coup precedent et se compte`() {
-        val s = GameSession(THREE_FREE)
-        assertFalse(s.canUndo)
-        assertFalse(s.undo())
-        assertIs<MoveResult.Moved>(s.tap(0))
-        assertEquals(listOf(0), s.moves)
-        assertTrue(s.undo())
-        assertEquals(emptyList(), s.moves)
-        assertTrue(s.state.inYard(0))
-        assertEquals(1, s.undos)
-    }
+    private val ring = PEN.solutionEdges()
 
     @Test
-    fun `un toucher bloque ne change rien`() {
-        val s = GameSession(BLOCKED_PAIR)
-        assertIs<MoveResult.Blocked>(s.tap(0))
-        assertEquals(emptyList(), s.moves)
-        assertFalse(s.canUndo)
-    }
-
-    @Test
-    fun `on peut annuler apres un echec mais pas apres une victoire`() {
-        val lost =
-            GameSession(THREE_FREE).apply {
-                tap(0)
-                tap(1)
-            }
-        assertEquals(Status.LOST, lost.state.status)
-        assertTrue(lost.undo())
-        assertEquals(Status.PLAYING, lost.state.status)
-        val won =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                tap(0)
-            }
-        assertEquals(Status.WON, won.state.status)
-        assertFalse(won.canUndo)
-    }
-
-    @Test
-    fun `les etoiles recompensent le jeu sans aide`() {
-        val clean = GameSession(BLOCKED_PAIR)
-        assertEquals(3, clean.stars())
-        val undone =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                undo()
-            }
-        assertEquals(2, undone.stars())
-        val hinted = GameSession(BLOCKED_PAIR).apply { hint() }
-        assertEquals(1, hinted.stars())
-    }
-
-    @Test
-    fun `l'indice explique pourquoi`() {
-        val direct = assertIs<Hint.Play>(GameSession(BLOCKED_PAIR).hint())
-        assertEquals(Hint.Play(1, HintReason.BOARD_NOW, Dest.MARCHE), direct)
-
-        // La file attend Plage, barré par le minibus Marché : il faut d'abord le dégager.
-        val frees = GameSession(BLOCKED_PAIR.copy(queue = travelers(Dest.PLAGE to 4, Dest.MARCHE to 4)))
-        assertEquals(Hint.Play(1, HintReason.FREES, Dest.PLAGE), frees.hint())
-
-        // Le minibus Village barre le Marché, qui barre lui-même la Plage attendue : il prépare la suite.
-        val chain =
-            Level(
-                5,
-                3,
-                listOf(bus(0, 0, 1, Dir.E, Dest.PLAGE), bus(1, 2, 0, Dir.S, Dest.MARCHE), bus(2, 1, 2, Dir.W, Dest.VILLAGE)),
-                travelers(Dest.PLAGE to 4, Dest.MARCHE to 4, Dest.VILLAGE to 4),
-                slots = 3,
-            )
-        assertEquals(Hint.Play(2, HintReason.PREPARE, Dest.PLAGE), GameSession(chain).hint())
-    }
-
-    @Test
-    fun `dans une impasse l'indice conseille d'annuler`() {
-        val s = GameSession(THREE_FREE.copy(slots = 1))
-        s.tap(0)
-        // Une place, occupée par un minibus que personne n'attend encore : perdu d'office.
-        assertEquals(Status.LOST, s.state.status)
-        assertEquals(Hint.None, s.hint())
-        val dead = GameSession(DEAD_END).apply { tap(0) }
-        assertEquals(Status.PLAYING, dead.state.status)
-        assertEquals(true, dead.isDeadEnd())
-        assertEquals(Hint.Undo, dead.hint())
-        assertEquals(false, GameSession(DEAD_END).isDeadEnd())
-        assertNull(GameSession(Campaign.level(45)).isDeadEnd(budget = 1))
-        assertEquals(Hint.None, GameSession(Campaign.level(45)).hint(budget = 1))
-    }
-
-    @Test
-    fun `une victoire ne donne plus d'indice`() {
-        val s =
-            GameSession(BLOCKED_PAIR).apply {
-                tap(1)
-                tap(0)
-            }
-        assertEquals(Hint.None, s.hint())
-        assertEquals(0, s.hints)
-    }
-
-    @Test
-    fun `recommencer remet tout a zero`() {
-        val s =
-            GameSession(THREE_FREE).apply {
-                tap(0)
-                undo()
-                hint()
-                tap(2)
-                restart()
-            }
-        assertEquals(SavedRun(), s.snapshot())
-        assertEquals(12, s.state.remaining)
-    }
-
-    @Test
-    fun `une partie sauvegardee reprend la ou elle en etait`() {
-        val s = GameSession(THREE_FREE, SavedRun(listOf(2, 1), undos = 2, hints = 1))
-        assertEquals(8, s.state.served)
-        assertEquals(SavedRun(listOf(2, 1), 2, 1), s.snapshot())
+    fun `un trace s'annule d'un coup`() {
+        val s = GameSession(PEN)
+        assertIs<MoveResult.Moved>(s.stroke(ring.take(3)))
         assertTrue(s.canUndo)
+        val undone = s.undo()!!
+        assertEquals(3, undone.size)
+        assertTrue(undone.all { it.before == Mark.FENCE && it.after == Mark.EMPTY })
+        assertEquals(0, s.state.fences)
+        assertNull(s.undo())
+        assertEquals(1, s.undos)
+        assertFalse(s.isClean())
+    }
+
+    @Test
+    fun `la partie se sauvegarde et se reprend`() {
+        val s = GameSession(PEN)
+        s.tap(ring[0])
+        s.tap(ring[1])
+        s.tap(ring[1])
+        s.useHint()
+        val saved = s.snapshot()
+        val expected =
+            listOf(
+                GameSession.encode(ring[0], Mark.FENCE),
+                GameSession.encode(ring[1], Mark.FENCE),
+                GameSession.encode(ring[1], Mark.CROSS),
+            )
+        assertEquals(expected, saved.moves)
+        val again = GameSession(PEN, saved)
+        assertEquals(s.state.marks, again.state.marks)
+        assertEquals(1, again.hints)
+    }
+
+    @Test
+    fun `une sauvegarde abimee s'arrete au premier marquage impossible`() {
+        val again = GameSession(PEN, SavedRun(listOf(GameSession.encode(ring[0], Mark.FENCE), 9_999, 3)))
+        assertEquals(1, again.state.fences)
+        val same = GameSession(PEN, SavedRun(listOf(GameSession.encode(ring[0], Mark.FENCE), GameSession.encode(ring[0], Mark.FENCE))))
+        assertEquals(1, same.moves.size)
+    }
+
+    @Test
+    fun `gagner sans aide donne trois etoiles et un sans-faute`() {
+        val s = GameSession(PEN)
+        s.stroke(ring)
+        assertEquals(Status.WON, s.state.status)
+        assertFalse(s.canUndo)
+        assertEquals(3, s.stars())
+        assertTrue(s.isClean())
+        repeat(2) { s.useHint() }
+        assertEquals(2, s.stars())
+        s.useHint()
         assertEquals(1, s.stars())
     }
 
     @Test
-    fun `une sauvegarde abimee s'arrete au premier coup impossible`() {
-        val s = GameSession(BLOCKED_PAIR, SavedRun(listOf(1, 1, 0)))
-        assertEquals(listOf(1), s.moves)
-        assertEquals(Status.PLAYING, s.state.status)
+    fun `recommencer efface tout`() {
+        val s = GameSession(PEN)
+        s.stroke(ring.take(2))
+        s.stroke(ring.take(1))
+        assertFalse(s.isClean())
+        s.restart()
+        assertEquals(0, s.state.fences)
+        assertTrue(s.isClean())
+        assertTrue(s.moves.isEmpty())
     }
 
-    private companion object {
-        /** Deux places : la Ville attendue est barrée par le Stade, il faut les deux places. Sortir la Plage d'abord condamne la partie. */
-        val DEAD_END =
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.W, Dest.PLAGE),
-                    bus(1, 0, 1, Dir.W, Dest.VILLAGE),
-                    bus(2, 0, 2, Dir.W, Dest.MARCHE),
-                    bus(3, 3, 3, Dir.W, Dest.VILLE),
-                    bus(4, 1, 3, Dir.W, Dest.STADE),
-                ),
-                travelers(Dest.VILLE to 4, Dest.STADE to 4, Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-                slots = 2,
-            )
+    @Test
+    fun `une tres longue partie est compactee`() {
+        val s = GameSession(PEN)
+        s.tap(ring[0])
+        repeat(GameSession.MAX_STEPS + 5) { s.tap(ring[1]) }
+        assertTrue(s.moves.size <= GameSession.MAX_OPS)
+        val again = GameSession(PEN, s.snapshot())
+        assertEquals(s.state.marks, again.state.marks)
+        assertTrue(s.undos >= 1)
     }
 }

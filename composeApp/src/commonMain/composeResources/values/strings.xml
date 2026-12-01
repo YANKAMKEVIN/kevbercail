@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Enclos du\nberger</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Pré du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Pré du jour réussi</string>
+    <string name="home_daily_pitch">Un pré par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
@@ -21,93 +21,101 @@
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Pré du Village</string>
+    <string name="stage_1">Colline aux Karités</string>
+    <string name="stage_2">Vallée du Marigot</string>
+    <string name="stage_3">Plateau des Baobabs</string>
+    <string name="stage_4">Prairie des Collines</string>
+    <string name="stage_5">Grande Savane</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Pré du jour</string>
     <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_beyond">Au-delà des pâturages</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+    <string name="game_done_short">clôture</string>
+    <string name="game_done">%1$d bouts de clôture posés sur %2$d</string>
+    <string name="edge_label">Côté entre les piquets %1$d-%2$d et %3$d-%4$d : %5$s</string>
+    <string name="mark_empty">libre</string>
+    <string name="mark_fence">clôturé</string>
+    <string name="mark_cross">barré d’une croix</string>
+    <string name="edge_action">Changer : clôture, croix, libre</string>
+    <string name="cell_sheep">Mouton, ligne %1$d, colonne %2$d</string>
+    <string name="cell_wolf">Loup, ligne %1$d, colonne %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">Chiffre %1$d, ligne %2$d, colonne %3$d : %4$d côté clôturé</item>
+        <item quantity="other">Chiffre %1$d, ligne %2$d, colonne %3$d : %4$d côtés clôturés</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
+    <string name="clue_done">exact</string>
+    <string name="clue_over">trop de clôture</string>
+    <string name="clue_open">à compléter</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_drag">Glisse le doigt le long des piquets, tout autour des moutons, jusqu’à refermer l’enclos.</string>
+    <string name="lesson_wolf">Les loups restent dehors : la clôture passe entre eux et les moutons.</string>
+    <string name="lesson_count">Un chiffre dit combien de ses quatre côtés portent la clôture, ni plus ni moins.</string>
+    <string name="lesson_cross">Touche un côté : un bout de clôture. Touche encore : une croix, là où la clôture ne passe pas.</string>
+    <string name="hint_sheep_wolf">Un mouton et un loup côte à côte : la clôture passe forcément entre eux.</string>
+    <string name="hint_sheep_border">Ce mouton touche le bord du pré : la clôture le sépare du dehors.</string>
+    <string name="hint_clue_all">Ce %1$d n’a plus que juste assez de côtés libres : clôture-les tous.</string>
+    <string name="hint_keep_going">La clôture arrive à ce piquet et ne peut pas s’arrêter : elle n’a qu’une sortie.</string>
+    <string name="hint_same_side">Ces deux voisins sont du même côté de la clôture : rien ne passe entre eux.</string>
+    <string name="hint_wolf_border">Ce loup touche le bord : il est déjà dehors, pas de clôture ici.</string>
+    <string name="hint_clue_full">Ce %1$d a déjà son compte : ses autres côtés restent libres.</string>
+    <string name="hint_corner_full">Deux bouts se rejoignent déjà à ce piquet : la clôture ne se ramifie pas.</string>
+    <string name="hint_dead_end">Ce piquet n’a qu’un côté libre : une clôture qui y entrerait ne pourrait plus ressortir.</string>
+    <string name="hint_chain">Déduction plus longue : ce bout fait partie de la seule clôture possible. Cherche pourquoi !</string>
+    <string name="hint_remove_crowded">Ce %1$d a trop de clôture : ce bout-là est de trop.</string>
+    <string name="hint_remove_fence">Ce bout de clôture ne fait pas partie de la seule solution : retire-le.</string>
+    <string name="hint_remove_cross">Cette croix barre un côté où la clôture doit passer : retire-la.</string>
+    <string name="hint_none">Rien de sûr à conseiller : regarde les chiffres 0 et 3, et les moutons près des loups.</string>
+    <string name="fault_fork">Trois bouts au même piquet : la clôture ne se ramifie jamais.</string>
+    <string name="fault_crowded">Ce %1$d a trop de côtés clôturés.</string>
+    <string name="fault_stray">L’enclos est fermé mais d’autres bouts traînent : il n’y a qu’une seule clôture.</string>
+    <string name="fault_sheep_out">L’enclos est fermé mais laisse un mouton dehors !</string>
+    <string name="fault_wolf_in">L’enclos est fermé avec un loup dedans !</string>
+    <string name="fault_clue_short">L’enclos est fermé mais ce %1$d n’a pas son compte.</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_big_field">des prés plus grands</string>
+    <string name="feature_lone_sheep">un mouton seul, les chiffres disent tout</string>
+    <string name="feature_long_chain">les grands parcours, à déduire en chaîne</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta clôture est gardée, piquet par piquet.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
+    <string name="win_title_0">Enclos fermé !</string>
+    <string name="win_title_1">Troupeau à l’abri !</string>
+    <string name="win_title_2">Belle clôture !</string>
+    <string name="win_title_3">Wouri est fier !</string>
+    <string name="win_title_4">Loups bredouilles !</string>
+    <string name="win_title_5">Travail de berger !</string>
+    <string name="win_title_6">Pas un trou !</string>
+    <string name="win_title_7">Bêê-ravo !</string>
+    <plurals name="win_perfect">
+        <item quantity="one">%2$d bouts de clôture, %1$d mouton à l’abri, sans indice ni retour : du premier coup !</item>
+        <item quantity="other">%2$d bouts de clôture, %1$d moutons à l’abri, sans indice ni retour : du premier coup !</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">%2$d bouts de clôture, %1$d mouton à l’abri, sans un seul indice.</item>
+        <item quantity="other">%2$d bouts de clôture, %1$d moutons à l’abri, sans un seul indice.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d bouts de clôture posés, avec %1$d indice.</item>
+        <item quantity="other">%2$d bouts de clôture posés, avec %1$d indices.</item>
+    </plurals>
     <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
-
-    <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
-    <string name="lost_restart">Recommencer</string>
 
     <!-- Réglages -->
     <string name="settings_title">Réglages</string>
@@ -115,17 +123,17 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Plante une seule clôture, fermée, le long des côtés des cases : glisse le doigt de piquet en piquet, ou touche un côté.</string>
+    <string name="how_2">Tous les moutons dedans, tous les loups dehors. La clôture ne se croise pas et ne se ramifie pas.</string>
+    <string name="how_3">Un chiffre dit combien de ses quatre côtés portent la clôture. Touche deux fois un côté pour y poser une croix : la clôture ne passe pas là.</string>
+    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite. L’indice explique son raisonnement.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet du berger</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
     <string name="album_stamp_done">Tampon obtenu</string>
@@ -135,7 +143,7 @@
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d niveau gagné au-delà des pâturages.</item>
+        <item quantity="other">Et %1$d niveaux gagnés au-delà des pâturages.</item>
     </plurals>
 </resources>

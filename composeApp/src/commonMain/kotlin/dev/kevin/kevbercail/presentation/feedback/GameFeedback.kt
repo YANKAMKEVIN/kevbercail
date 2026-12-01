@@ -7,25 +7,30 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val HOP_STEPS = 6
+    /** Notes de la gamme jouées par les piquets d'un tracé, puis par les chiffres complétés. */
+    const val STEPS = 6
     const val MUSIC = "musique"
-    const val EXIT = "sortie"
-    const val DEPART = "depart"
-    const val BLOCKED = "bloque"
+    const val CROSS = "croix"
+    const val REMOVE = "retrait"
+    const val CLOSE = "ferme"
+    const val FAULT = "faute"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
     const val VICTORY = "victoire"
-    const val DEFEAT = "echec"
     const val CHEST = "coffre"
 
-    fun hop(step: Int) = "monte_$step"
+    /** Un piquet planté : la note monte le long du tracé. */
+    fun fence(step: Int) = "piquet_${step % STEPS}"
+
+    fun clue(step: Int) = "chiffre_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        (0 until HOP_STEPS).map(::hop) +
-            listOf(MUSIC, EXIT, DEPART, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        (0 until STEPS).map(::fence) +
+            (0 until STEPS).map(::clue) +
+            listOf(MUSIC, CROSS, REMOVE, CLOSE, FAULT, UNDO, HINT, UI, VICTORY, CHEST) +
             (0..2).map(::star)
 }
 
@@ -38,25 +43,36 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun exit() {
-        sounds.play(Sounds.EXIT, sfx)
+    override fun fence(step: Int) {
+        sounds.play(Sounds.fence(step), sfx)
         if (hapticsOn) haptics.click()
     }
 
-    /** Chaque voyageur qui s'assoit joue une note plus haute que le précédent. */
-    override fun hop(step: Int) {
-        sounds.play(Sounds.hop(step.coerceIn(0, Sounds.HOP_STEPS - 1)), sfx)
+    override fun cross() {
+        sounds.play(Sounds.CROSS, sfx)
         if (hapticsOn) haptics.tick()
     }
 
-    override fun depart() {
-        sounds.play(Sounds.DEPART, sfx)
-        if (hapticsOn) haptics.thud(DEPART_THUD)
+    override fun remove() {
+        sounds.play(Sounds.REMOVE, sfx)
+        if (hapticsOn) haptics.tick()
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    /** Chaque chiffre complété joue une note plus haute que le précédent. */
+    override fun complete(step: Int) {
+        sounds.play(Sounds.clue((step - 1).coerceIn(0, Sounds.STEPS - 1)), sfx)
+        if (hapticsOn) haptics.thud(COMPLETE_THUD)
+    }
+
+    /** La boucle se ferme : le loquet de la barrière claque. */
+    override fun close() {
+        sounds.play(Sounds.CLOSE, sfx)
+        if (hapticsOn) haptics.thud(CLOSE_THUD)
+    }
+
+    override fun fault() {
+        sounds.play(Sounds.FAULT, sfx)
+        if (hapticsOn) haptics.thud(FAULT_THUD)
     }
 
     override fun undo() {
@@ -72,11 +88,6 @@ class GameFeedback(
     override fun win() {
         sounds.play(Sounds.VICTORY, sfx)
         if (hapticsOn) haptics.success()
-    }
-
-    override fun lose() {
-        sounds.play(Sounds.DEFEAT, sfx)
-        if (hapticsOn) haptics.failure()
     }
 
     fun ui() {
@@ -103,7 +114,8 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val DEPART_THUD = 0.5f
-        const val BLOCKED_THUD = 0.8f
+        const val COMPLETE_THUD = 0.4f
+        const val CLOSE_THUD = 0.6f
+        const val FAULT_THUD = 0.8f
     }
 }

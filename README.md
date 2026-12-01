@@ -1,10 +1,13 @@
 # Enclos du berger (kevbercail)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Casse-tête de clôture, façon « Slitherlink » avec des bêtes. On trace une seule clôture fermée le long
+des côtés de la grille, de piquet en piquet : tous les moutons dedans, tous les loups dehors. Certaines
+cases portent un chiffre : le nombre de leurs côtés que la clôture doit longer. On glisse le doigt le
+long des piquets pour clôturer tout un tracé d'un coup (repasser sur une clôture la gomme), ou on touche
+un côté pour faire tourner son marquage : clôture, croix (« pas de clôture ici »), libre. Wouri, le
+chien de berger, garde le troupeau et commente.
 
-« Enclos du berger » est un nom de travail : le nom public et l'icône restent à choisir.
+« Enclos du berger » est un nom de travail : le nom public reste à choisir.
 
 **Android** : [télécharger la dernière version](https://github.com/YANKAMKEVIN/kevbercail/releases/latest/download/kevbercail.apk)
 
@@ -13,16 +16,21 @@ l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute
 Le genre est dominé par des jeux bien faits mais plombés par la publicité. Celui-ci est aussi soigné
 et plus juste :
 
-- aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
+- aucune publicité, pas de vies, pas d'attente, pas de compte, pas de connexion ;
 - annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- une règle enfreinte est montrée sur le plateau avec sa raison (chiffre dépassé, clôture qui se
+  ramifie, mouton dehors, loup dedans, morceau de clôture à part), et l'indice explique sa déduction
+  (« ce 3 n'a qu'un côté libre », « ce mouton et ce loup sont voisins : la clôture passe entre eux ») ;
+- chaque grille a une solution unique, trouvable par déduction sans deviner (le solveur le prouve pour
+  les 60 niveaux et le pré du jour, dans les tests) ;
+- le premier niveau se gagne en un seul geste : un tour de doigt autour du troupeau ;
+- la couleur n'est jamais seule : un chiffre servi reçoit une coche, un chiffre dépassé un point
+  d'exclamation, une faute un anneau pointillé, et la palette est vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 60 niveaux en 6 prés (les 4 premiers apprennent les règles par l'action, une à la fois :
+le tracé, le loup, le compte, la croix), des niveaux sans fin ensuite, un coffre toutes les 10
+victoires, des nouveautés annoncées à l'avance (des prés plus grands, le mouton seul où les chiffres
+disent tout, les grands parcours à déduire en chaîne), et un pré du jour qui fait grandir une série.
 
 ## Architecture
 
@@ -32,14 +40,18 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : règles de la clôture, solveur (preuve d'unicité), générateur, indices expliqués, campagne, sauvegarde, scène animée, déroulé d'une partie |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Le solveur raisonne case par case (dedans ou dehors de l'enclos) : relations « même côté / côté opposé »
+entre cases voisines, motifs locaux autour des chiffres et des piquets, connexité de l'enclos et du
+dehors ; il ne devine qu'en dernier recours et sait compter les solutions. Le générateur fait pousser un
+enclos d'un seul tenant, y place moutons et loups, puis retire des chiffres tant que la grille reste
+unique et se résout sans deviner, jusqu'à la difficulté visée.
 
 ## Commandes
 

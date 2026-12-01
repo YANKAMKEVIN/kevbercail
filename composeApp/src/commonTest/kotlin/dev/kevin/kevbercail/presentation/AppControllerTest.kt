@@ -28,7 +28,7 @@ class AppControllerTest {
             }
             assertTrue(controller.isLoaded)
             assertEquals(Sounds.ALL.size - 1, sounds.loaded.size)
-            assertEquals("files/sons/sortie.wav", sounds.loaded[Sounds.EXIT]?.decodeToString())
+            assertEquals("files/sons/retrait.wav", sounds.loaded[Sounds.REMOVE]?.decodeToString())
         }
 
     @Test
@@ -55,28 +55,32 @@ class AppControllerTest {
 
     @Test
     fun `chaque evenement du plateau a son bruit et sa vibration`() {
-        feedback.exit()
-        feedback.hop(2)
-        feedback.hop(99)
-        feedback.depart()
-        feedback.blocked()
+        feedback.fence(1)
+        feedback.fence(7)
+        feedback.cross()
+        feedback.remove()
+        feedback.complete(3)
+        feedback.complete(99)
+        feedback.close()
+        feedback.fault()
         feedback.undo()
         feedback.hint()
         feedback.win()
-        feedback.lose()
         feedback.star(1)
         feedback.chest()
         assertEquals(
             listOf(
-                Sounds.EXIT,
-                Sounds.hop(2),
-                Sounds.hop(Sounds.HOP_STEPS - 1),
-                Sounds.DEPART,
-                Sounds.BLOCKED,
+                Sounds.fence(1),
+                Sounds.fence(1),
+                Sounds.CROSS,
+                Sounds.REMOVE,
+                Sounds.clue(2),
+                Sounds.clue(Sounds.STEPS - 1),
+                Sounds.CLOSE,
+                Sounds.FAULT,
                 Sounds.UNDO,
                 Sounds.HINT,
                 Sounds.VICTORY,
-                Sounds.DEFEAT,
                 Sounds.star(1),
                 Sounds.CHEST,
             ),
@@ -88,7 +92,7 @@ class AppControllerTest {
     @Test
     fun `sans vibrations seuls les sons restent`() {
         repo.update { it.copy(settings = it.settings.copy(haptics = false)) }
-        feedback.exit()
+        feedback.fence(1)
         feedback.win()
         feedback.ui()
         assertEquals(3, sounds.played.size)

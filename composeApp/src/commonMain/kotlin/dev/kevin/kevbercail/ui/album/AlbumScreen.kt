@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -29,7 +30,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevbercail.domain.campaign.Campaign
-import dev.kevin.kevbercail.domain.model.Dest
 import dev.kevin.kevbercail.presentation.album.AlbumUiState
 import dev.kevin.kevbercail.presentation.album.AlbumViewModel
 import dev.kevin.kevbercail.presentation.album.StageCard
@@ -43,19 +43,20 @@ import dev.kevin.kevbercail.resources.album_stamp_todo
 import dev.kevin.kevbercail.resources.album_title
 import dev.kevin.kevbercail.resources.back
 import dev.kevin.kevbercail.resources.stars
-import dev.kevin.kevbercail.ui.components.GareIcons
+import dev.kevin.kevbercail.ui.components.BercailIcons
 import dev.kevin.kevbercail.ui.components.MenuScaffold
 import dev.kevin.kevbercail.ui.components.ProgressPill
-import dev.kevin.kevbercail.ui.game.drawPictogram
 import dev.kevin.kevbercail.ui.text.stageName
+import dev.kevin.kevbercail.ui.theme.BercailColors
+import dev.kevin.kevbercail.ui.theme.BercailTheme
 import dev.kevin.kevbercail.ui.theme.Dimens
-import dev.kevin.kevbercail.ui.theme.GareColors
-import dev.kevin.kevbercail.ui.theme.GareTheme
 import dev.kevin.kevbercail.ui.theme.Spacing
-import dev.kevin.kevbercail.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 @Composable
 fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
@@ -63,7 +64,7 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/** Le carnet du berger : une page par pâturage, tamponnée quand ses dix niveaux sont gagnés. */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -77,11 +78,11 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = BercailTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = BercailTheme.type.body)
             }
         }
     }
@@ -95,46 +96,55 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) BercailColors.Paper else BercailColors.CreamDeep)
+            .border(Dimens.border, if (card.current) BercailColors.Action else BercailColors.CreamLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("pre-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = BercailTheme.type.heading)
             if (reached) {
                 ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = BercailTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = BercailTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Le tampon du pâturage : une tête de mouton derrière sa clôture, à l'encre de sa couleur une fois gagné, un cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
+    val ink = BercailColors.Stages[card.index % BercailColors.Stages.size]
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(ink, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(ink, r * INNER, c, style = Stroke(r * THIN))
+                // Une tête de mouton (toison en bouclettes) derrière deux perches de clôture.
+                for (i in 0 until CURLS) {
+                    val angle = i * 2 * PI / CURLS
+                    val p = Offset(c.x + (r * 0.26f * cos(angle)).toFloat(), c.y - r * 0.08f + (r * 0.22f * sin(angle)).toFloat())
+                    drawCircle(ink, r * 0.12f, p, style = Stroke(r * THIN * 1.5f))
+                }
+                drawOval(ink, Offset(c.x - r * 0.12f, c.y - r * 0.16f), Size(r * 0.24f, r * 0.3f))
+                for (dy in listOf(0.22f, 0.38f)) {
+                    drawLine(ink, Offset(c.x - r * 0.55f, c.y + r * dy), Offset(c.x + r * 0.55f, c.y + r * dy), r * THIN * 2)
+                }
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(BercailIcons.Lock, contentDescription = null, tint = BercailColors.InkFaint, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
@@ -144,3 +154,4 @@ private const val OUTER = 0.9f
 private const val INNER = 0.72f
 private const val RING = 0.1f
 private const val THIN = 0.04f
+private const val CURLS = 7
