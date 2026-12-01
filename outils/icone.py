@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage de Kossi, le castor bâtisseur (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt), en très gros plan sur l'eau : pas de texte, lisible à 48 px. La variante de
+saison (fin d'année) lui tresse un casque aux bandes vertes, or et rouges, avec une étoile.
 """
 import json
 import pathlib
@@ -20,65 +21,82 @@ IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
 INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+FUR = "#8A5A36"
+FUR_LIGHT = "#D9AE80"
+WOOD_DARK = "#63361A"
+WOOD_LIGHT = "#CB8D55"
+SUN = "#FFC53D"
+SUN_DEEP = "#D98A0B"
+WATER = "#9ED6DC"
+WATER_DEEP = "#3E95A6"
+CREAM = "#F6ECD6"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
+def casque(saison: bool) -> str:
+    """Le casque de chantier jaune ; en saison, tressé de bandes vertes, or et rouges avec une étoile."""
+    base = (
+        f'<path d="M25 27C26 6 74 6 75 27Z" fill="{SUN}"/>'
+        f'<rect x="20" y="25" width="60" height="5.5" rx="2.75" fill="{SUN_DEEP}"/>'
+        f'<rect x="46" y="9" width="8" height="17" rx="3" fill="{SUN_DEEP}"/>'
     )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
-    )
-    garland = ""
-    if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
-        )
+    if not saison:
+        return base
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        '<defs><clipPath id="c"><path d="M25 27C26 6 74 6 75 27Z"/></clipPath></defs>'
+        f'<path d="M25 27C26 6 74 6 75 27Z" fill="{SUN}"/>'
+        '<g clip-path="url(#c)">'
+        '<rect x="20" y="12" width="60" height="4" fill="#2E7A50"/><rect x="20" y="19" width="60" height="4" fill="#B93228"/>'
+        '</g>'
+        f'<rect x="20" y="25" width="60" height="5.5" rx="2.75" fill="#2E7A50"/>'
+        '<path d="M50 3l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#FFF3C4"/>'
+    )
+
+
+def tete(saison: bool = False) -> str:
+    """La tête de Kossi, repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
+    eyes = "".join(
+        f'<circle cx="{x}" cy="34" r="6" fill="#fff"/><circle cx="{x}" cy="34.5" r="3.4" fill="{INK}"/>'
+        f'<circle cx="{x - 1.2}" cy="33.2" r="1.2" fill="#fff"/>'
+        for x in (39, 61)
+    )
+    return (
+        f'<circle cx="29" cy="20" r="7" fill="{WOOD_DARK}"/><circle cx="71" cy="20" r="7" fill="{WOOD_DARK}"/>'
+        f'<circle cx="50" cy="38" r="27" fill="{WOOD_DARK}"/><circle cx="50" cy="38" r="25.5" fill="{FUR}"/>'
+        + casque(saison)
+        + f'<ellipse cx="50" cy="50.5" rx="14" ry="9.5" fill="{FUR_LIGHT}"/>'
+        '<rect x="44.6" y="52" width="5" height="8" rx="1.2" fill="#fff"/><rect x="50.4" y="52" width="5" height="8" rx="1.2" fill="#fff"/>'
+        f'<ellipse cx="50" cy="45.75" rx="6" ry="3.75" fill="{INK}"/><circle cx="47.5" cy="43.8" r="1.4" fill="#fff" opacity=".6"/>'
+        f'<path d="M40 49Q50 55 60 49" stroke="{INK}" stroke-width="2" fill="none" stroke-linecap="round"/>'
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + '<circle cx="32" cy="46" r="4" fill="#F08A4B" opacity=".35"/><circle cx="68" cy="46" r="4" fill="#F08A4B" opacity=".35"/>'
+    )
+
+
+def kossi(saison: bool = False) -> str:
+    """Kossi en entier : queue en pagaie, corps, ventre, pieds, puis la tête."""
+    return (
+        '<ellipse cx="50" cy="94" rx="32" ry="4" fill="#301808" opacity=".2"/>'
+        f'<g transform="rotate(-18 70 80)"><rect x="64" y="70" width="30" height="18" rx="9" fill="{WOOD_DARK}"/></g>'
+        f'<ellipse cx="50" cy="70" rx="28" ry="24" fill="{WOOD_DARK}"/><ellipse cx="50" cy="69.5" rx="26" ry="22" fill="{FUR}"/>'
+        f'<circle cx="50" cy="74" r="16" fill="{FUR_LIGHT}"/>'
+        f'<ellipse cx="36" cy="90" rx="8" ry="4" fill="{WOOD_DARK}"/><ellipse cx="64" cy="90" rx="8" ry="4" fill="{WOOD_DARK}"/>'
+        f'<circle cx="42" cy="66" r="5.5" fill="{WOOD_DARK}"/><circle cx="58" cy="66" r="5.5" fill="{WOOD_DARK}"/>'
+        + tete(saison)
     )
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond d'eau en dégradé, plus clair derrière Kossi, avec deux rides."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
-        f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
+        f'<stop offset="0" stop-color="{WATER}"/><stop offset="1" stop-color="{WATER_DEEP}"/></radialGradient></defs>'
         + shape
+    )
+
+
+def rides() -> str:
+    return (
+        '<path d="M8 84q6-4 12 0M78 16q6-4 12 0M80 88q5-3 10 0" stroke="#CDEDEF" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
     )
 
 
@@ -87,18 +105,23 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Kossi en entier, centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{kossi(saison)}</g>'
+
+
+def visage(scale: float, saison: bool = False) -> str:
+    """Gros plan sur la tête de Kossi (centre de la tête au centre du canevas)."""
+    return f'<g transform="translate({50 - 50 * scale} {50 - 36 * scale}) scale({scale})">{tete(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
-    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(0.86, saison, 1.5))
+    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + rides() + visage(1.42, saison))
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
-    return svg(pose(0.56, dy=0.8))
+    """Icône adaptative : la tête de Kossi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    return svg(visage(0.95))
 
 
 def arriere_plan() -> str:
@@ -106,13 +129,13 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Kossi seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
-def plein(inner_scale: float = 0.78) -> str:
+def plein() -> str:
     """Icône iOS : carré plein (le système arrondit les coins)."""
-    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + pose(inner_scale, dy=1.5))
+    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + rides() + visage(1.3))
 
 
 def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
@@ -129,7 +152,7 @@ def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
             if out.suffix == ".webp":
                 image.save(out, "WEBP", quality=92, method=6)
             elif out.name.startswith("AppIcon"):
-                flat = Image.new("RGB", image.size, ACTION)
+                flat = Image.new("RGB", image.size, WATER_DEEP)
                 flat.paste(image, mask=image.split()[3])
                 flat.save(out, "PNG", optimize=True)
             else:

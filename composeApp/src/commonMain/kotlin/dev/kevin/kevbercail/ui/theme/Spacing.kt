@@ -38,7 +38,7 @@ object Dimens {
     val stamp = 64.dp
     val progressBar = 14.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
+    val messageStrip = 76.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val titleOutline = 6.dp

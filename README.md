@@ -1,8 +1,9 @@
 # Enclos du berger (kevbercail)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Casse-tête de ponts entre des îles, façon « Hashi ». Chaque île porte un chiffre : le nombre de ponts
+qu'elle attend. On glisse le doigt d'une île à une autre pour poser un pont, une seconde fois pour le
+doubler, une troisième pour le retirer. Deux ponts au plus entre deux îles, jamais de croisement, et
+toutes les îles doivent finir reliées en un seul réseau. Kossi le castor construit et commente.
 
 « Enclos du berger » est un nom de travail : le nom public et l'icône restent à choisir.
 
@@ -15,14 +16,15 @@ et plus juste :
 
 - aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
 - annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- un pont impossible (croisement, île déjà pleine) est refusé avec la raison, et l'indice explique
+  pourquoi il conseille ce pont ;
+- chaque grille a une solution unique, trouvable par déduction (vérifié par le solveur dans les tests) ;
+- la couleur n'est jamais seule : une île pleine reçoit une coche, une île en trop un repère, et la palette est
+  vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 60 niveaux en 6 étangs (les 4 premiers apprennent les règles par l'action, une à la fois),
+des niveaux sans fin ensuite, un coffre toutes les 10 victoires, des nouveautés annoncées à l'avance
+(étangs plus grands, îles gourmandes, eaux profondes), et un étang du jour qui fait grandir une série.
 
 ## Architecture
 

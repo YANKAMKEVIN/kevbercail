@@ -17,7 +17,7 @@ object Region {
     ): BooleanArray {
         val inside = BooleanArray(grid.cells)
         inside[rng.nextInt(grid.cells)] = true
-        val goal = (fill * grid.cells).toInt().coerceIn(2, grid.cells - 1)
+        val goal = (fill * grid.cells).toInt().coerceAtLeast(2).coerceAtMost(grid.cells - 1)
         var count = 1
         var tries = 0
         while (count < goal && tries++ < grid.cells * TRIES_PER_CELL) {

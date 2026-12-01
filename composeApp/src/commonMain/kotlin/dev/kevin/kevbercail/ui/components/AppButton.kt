@@ -25,9 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import dev.kevin.kevbercail.ui.theme.BercailColors
+import dev.kevin.kevbercail.ui.theme.BercailTheme
 import dev.kevin.kevbercail.ui.theme.Dimens
-import dev.kevin.kevbercail.ui.theme.GareColors
-import dev.kevin.kevbercail.ui.theme.GareTheme
 import dev.kevin.kevbercail.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> GareColors.ActionDeep
-            ButtonStyle.SECONDARY -> GareColors.SandLine
+            ButtonStyle.PRIMARY -> BercailColors.ActionDeep
+            ButtonStyle.SECONDARY -> BercailColors.SandLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(GareColors.ActionLight, GareColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(GareColors.Paper, GareColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(BercailColors.ActionLight, BercailColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(BercailColors.Paper, BercailColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,17 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, GareColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, BercailColors.SandLine, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, GareTheme.type.button, GareColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, BercailTheme.type.button, BercailColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = GareTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) GareColors.InkSoft else GareColors.Ink),
+                style = BercailTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) BercailColors.InkSoft else BercailColors.Ink),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )
