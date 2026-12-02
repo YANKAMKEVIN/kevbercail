@@ -34,8 +34,10 @@ import dev.kevin.kevbercail.resources.how_2
 import dev.kevin.kevbercail.resources.how_3
 import dev.kevin.kevbercail.resources.how_4
 import dev.kevin.kevbercail.resources.how_title
+import dev.kevin.kevbercail.resources.language_device
 import dev.kevin.kevbercail.resources.settings_fair
 import dev.kevin.kevbercail.resources.settings_haptics
+import dev.kevin.kevbercail.resources.settings_language
 import dev.kevin.kevbercail.resources.settings_music
 import dev.kevin.kevbercail.resources.settings_reset
 import dev.kevin.kevbercail.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevbercail.ui.components.Panel
 import dev.kevin.kevbercail.ui.theme.BercailColors
 import dev.kevin.kevbercail.ui.theme.BercailTheme
 import dev.kevin.kevbercail.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = BercailColors.Action, checkedThumbColor = BercailColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = BercailTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), BercailTheme.type.bodyStrong, BercailColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = BercailTheme.type.heading, modifier = Modifier.semantics { heading() })

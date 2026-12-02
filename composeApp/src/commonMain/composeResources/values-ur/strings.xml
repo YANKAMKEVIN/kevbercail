@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_daily_locked">آج کی چراگاہ لیول %1$d سے</string>
+    <string name="home_daily_done">آج کی چراگاہ مکمل</string>
+    <string name="home_daily_pitch">روز ایک چراگاہ، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">گاؤں کی چراگاہ</string>
+    <string name="stage_1">شیا کے درختوں کی پہاڑی</string>
+    <string name="stage_2">جھیل والی وادی</string>
+    <string name="stage_3">باؤباب کی سطح مرتفع</string>
+    <string name="stage_4">پہاڑیوں کا سبزہ زار</string>
+    <string name="stage_5">عظیم سوانا</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کی چراگاہ</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">چراگاہوں کے اُس پار</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_done_short">باڑ</string>
+    <string name="game_done">%2$d میں سے %1$d باڑ کے ٹکڑے لگے</string>
+    <string name="edge_label">کھونٹے %1$d-%2$d اور %3$d-%4$d کے درمیان کی طرف: %5$s</string>
+    <string name="mark_empty">خالی</string>
+    <string name="mark_fence">باڑ لگی</string>
+    <string name="mark_cross">کراس لگا</string>
+    <string name="edge_action">بدلیں: باڑ، کراس، خالی</string>
+    <string name="cell_sheep">بھیڑ، قطار %1$d، کالم %2$d</string>
+    <string name="cell_wolf">بھیڑیا، قطار %1$d، کالم %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">عدد %1$d، قطار %2$d، کالم %3$d: %4$d طرف پر باڑ</item>
+        <item quantity="other">عدد %1$d، قطار %2$d، کالم %3$d: %4$d اطراف پر باڑ</item>
+    </plurals>
+    <string name="clue_done">بالکل ٹھیک</string>
+    <string name="clue_over">باڑ زیادہ ہے</string>
+    <string name="clue_open">مکمل کرنا ہے</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">دوبارہ کھیلیں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">کھونٹوں کے ساتھ ساتھ انگلی کھینچیں، بھیڑوں کے چاروں طرف، یہاں تک کہ باڑا بند ہو جائے۔</string>
+    <string name="lesson_wolf">بھیڑیے باہر رہتے ہیں: باڑ ان کے اور بھیڑوں کے درمیان سے گزرتی ہے۔</string>
+    <string name="lesson_count">عدد بتاتا ہے کہ اس کے چار اطراف میں سے کتنوں پر باڑ ہے، نہ زیادہ نہ کم۔</string>
+    <string name="lesson_cross">کسی طرف کو چھوئیں: باڑ کا ایک ٹکڑا۔ پھر چھوئیں: ایک کراس، جہاں باڑ نہیں جاتی۔</string>
+    <string name="hint_sheep_wolf">ایک بھیڑ اور ایک بھیڑیا ساتھ ساتھ: باڑ لازماً ان کے درمیان سے گزرے گی۔</string>
+    <string name="hint_sheep_border">یہ بھیڑ چراگاہ کے کنارے کو چھو رہی ہے: باڑ اسے باہر سے الگ کرتی ہے۔</string>
+    <string name="hint_clue_all">اس %1$d کے پاس ٹھیک اتنے ہی خالی اطراف بچی ہیں: سب پر باڑ لگائیں۔</string>
+    <string name="hint_keep_going">باڑ اس کھونٹے تک آئی ہے اور یہاں رک نہیں سکتی: اس کے پاس نکلنے کا ایک ہی راستہ ہے۔</string>
+    <string name="hint_same_side">یہ دونوں پڑوسی باڑ کی ایک ہی طرف ہیں: ان کے درمیان کچھ نہیں جاتا۔</string>
+    <string name="hint_wolf_border">یہ بھیڑیا کنارے کو چھو رہا ہے: وہ پہلے ہی باہر ہے، یہاں باڑ نہیں۔</string>
+    <string name="hint_clue_full">اس %1$d کی گنتی پوری ہو چکی ہے: باقی اطراف خالی رہیں گی۔</string>
+    <string name="hint_corner_full">اس کھونٹے پر پہلے ہی دو ٹکڑے ملتے ہیں: باڑ میں شاخ نہیں بنتی۔</string>
+    <string name="hint_dead_end">اس کھونٹے کی صرف ایک طرف خالی ہے: یہاں آنے والی باڑ پھر باہر نہیں نکل پائے گی۔</string>
+    <string name="hint_chain">لمبی دلیل: یہ ٹکڑا واحد ممکن باڑ کا حصہ ہے۔ سوچیں کیوں!</string>
+    <string name="hint_remove_crowded">اس %1$d پر باڑ زیادہ ہے: یہ ٹکڑا فالتو ہے۔</string>
+    <string name="hint_remove_fence">باڑ کا یہ ٹکڑا واحد حل کا حصہ نہیں: اسے ہٹائیں۔</string>
+    <string name="hint_remove_cross">یہ کراس اس طرف کو روک رہا ہے جہاں سے باڑ کو گزرنا ہے: اسے ہٹائیں۔</string>
+    <string name="hint_none">کوئی پکا مشورہ نہیں: 0 اور 3 والے اعداد کو، اور بھیڑیوں کے پاس کی بھیڑوں کو دیکھیں۔</string>
+    <string name="fault_fork">ایک ہی کھونٹے پر تین ٹکڑے: باڑ میں کبھی شاخ نہیں بنتی۔</string>
+    <string name="fault_crowded">اس %1$d کے بہت زیادہ اطراف پر باڑ ہے۔</string>
+    <string name="fault_stray">باڑا بند ہے مگر دوسرے ٹکڑے اِدھر اُدھر پڑے ہیں: باڑ صرف ایک ہی ہے۔</string>
+    <string name="fault_sheep_out">باڑا بند ہے مگر ایک بھیڑ باہر رہ گئی!</string>
+    <string name="fault_wolf_in">باڑا بند ہے اور اندر ایک بھیڑیا ہے!</string>
+    <string name="fault_clue_short">باڑا بند ہے مگر اس %1$d کی گنتی پوری نہیں۔</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_big_field">بڑی چراگاہیں</string>
+    <string name="feature_lone_sheep">اکیلی بھیڑ، اعداد سب کچھ بتاتے ہیں</string>
+    <string name="feature_long_chain">لمبے راستے، کڑی در کڑی سوچ کر</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">آپ کی باڑ محفوظ ہے، کھونٹا بہ کھونٹا۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">نئے سرے سے شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">باڑا بند!</string>
+    <string name="win_title_1">ریوڑ محفوظ!</string>
+    <string name="win_title_2">کیا خوب باڑ!</string>
+    <string name="win_title_3">ووری کو فخر ہے!</string>
+    <string name="win_title_4">بھیڑیے خالی ہاتھ!</string>
+    <string name="win_title_5">سچے چرواہے کا کام!</string>
+    <string name="win_title_6">ایک بھی سوراخ نہیں!</string>
+    <string name="win_title_7">مَیں مَیں، شاباش!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">باڑ کے %2$d ٹکڑے، %1$d بھیڑ محفوظ، بغیر اشارے اور بغیر واپسی: پہلی ہی بار میں!</item>
+        <item quantity="other">باڑ کے %2$d ٹکڑے، %1$d بھیڑیں محفوظ، بغیر اشارے اور بغیر واپسی: پہلی ہی بار میں!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">باڑ کے %2$d ٹکڑے، %1$d بھیڑ محفوظ، ایک بھی اشارے کے بغیر۔</item>
+        <item quantity="other">باڑ کے %2$d ٹکڑے، %1$d بھیڑیں محفوظ، ایک بھی اشارے کے بغیر۔</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">باڑ کے %2$d ٹکڑے لگے، %1$d اشارے کے ساتھ۔</item>
+        <item quantity="other">باڑ کے %2$d ٹکڑے لگے، %1$d اشاروں کے ساتھ۔</item>
+    </plurals>
+    <string name="win_chest_open">صندوق کھل گیا! مہر “%1$s” آپ کی کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">خانوں کے اطراف کے ساتھ ساتھ ایک ہی بند باڑ بنائیں: کھونٹے سے کھونٹے تک انگلی کھینچیں، یا کسی طرف کو چھوئیں۔</string>
+    <string name="how_2">ساری بھیڑیں اندر، سارے بھیڑیے باہر۔ باڑ خود کو نہیں کاٹتی اور اس میں شاخ نہیں بنتی۔</string>
+    <string name="how_3">عدد بتاتا ہے کہ اس کے چار اطراف میں سے کتنوں پر باڑ ہے۔ کسی طرف کو دو بار چھو کر کراس لگائیں: وہاں سے باڑ نہیں جاتی۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور نئے سرے سے شروع کرنا مفت اور لامحدود ہیں۔ اشارہ اپنا استدلال سمجھاتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ زندگیاں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">چرواہے کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">بہترین سلسلہ: %1$d دن</item>
+        <item quantity="other">بہترین سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور چراگاہوں کے اُس پار %1$d لیول جیتا۔</item>
+        <item quantity="other">اور چراگاہوں کے اُس پار %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

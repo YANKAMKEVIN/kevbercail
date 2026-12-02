@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Луг дня — с уровня %1$d</string>
+    <string name="home_daily_done">Луг дня пройден</string>
+    <string name="home_daily_pitch">Один луг в день, общий для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Деревенский луг</string>
+    <string name="stage_1">Холм карите</string>
+    <string name="stage_2">Долина старицы</string>
+    <string name="stage_3">Плато баобабов</string>
+    <string name="stage_4">Холмистая прерия</string>
+    <string name="stage_5">Великая саванна</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Луг дня</string>
+    <string name="game_hard">Сложный уровень</string>
+    <string name="game_beyond">За пастбищами</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_done_short">изгородь</string>
+    <string name="game_done">Поставлено звеньев изгороди: %1$d из %2$d</string>
+    <string name="edge_label">Сторона между столбиками %1$d-%2$d и %3$d-%4$d: %5$s</string>
+    <string name="mark_empty">свободно</string>
+    <string name="mark_fence">огорожено</string>
+    <string name="mark_cross">зачёркнуто крестиком</string>
+    <string name="edge_action">Сменить: изгородь, крестик, свободно</string>
+    <string name="cell_sheep">Овца, строка %1$d, столбец %2$d</string>
+    <string name="cell_wolf">Волк, строка %1$d, столбец %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">Число %1$d, строка %2$d, столбец %3$d: огорожена %4$d сторона</item>
+        <item quantity="few">Число %1$d, строка %2$d, столбец %3$d: огорожены %4$d стороны</item>
+        <item quantity="many">Число %1$d, строка %2$d, столбец %3$d: огорожено %4$d сторон</item>
+        <item quantity="other">Число %1$d, строка %2$d, столбец %3$d: огорожено %4$d стороны</item>
+    </plurals>
+    <string name="clue_done">точно</string>
+    <string name="clue_over">слишком много изгороди</string>
+    <string name="clue_open">не завершено</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Веди пальцем вдоль столбиков вокруг овец, пока загон не замкнётся.</string>
+    <string name="lesson_wolf">Волки остаются снаружи: изгородь проходит между ними и овцами.</string>
+    <string name="lesson_count">Число говорит, сколько из четырёх его сторон огорожено, — ни больше ни меньше.</string>
+    <string name="lesson_cross">Коснись стороны — появится звено изгороди. Ещё раз — крестик там, где изгороди нет.</string>
+    <string name="hint_sheep_wolf">Овца и волк рядом: изгородь обязательно проходит между ними.</string>
+    <string name="hint_sheep_border">Эта овца касается края луга: изгородь отделяет её от внешнего мира.</string>
+    <string name="hint_clue_all">У числа %1$d осталось ровно столько свободных сторон, сколько нужно: огороди их все.</string>
+    <string name="hint_keep_going">Изгородь дошла до этого столбика и не может здесь оборваться: у неё только один выход.</string>
+    <string name="hint_same_side">Эти два соседа по одну сторону изгороди: между ними ничего нет.</string>
+    <string name="hint_wolf_border">Этот волк касается края: он уже снаружи, изгороди здесь нет.</string>
+    <string name="hint_clue_full">У числа %1$d уже всё на месте: остальные стороны свободны.</string>
+    <string name="hint_corner_full">У этого столбика уже сходятся два звена: изгородь не ветвится.</string>
+    <string name="hint_dead_end">У этого столбика только одна свободная сторона: войдя сюда, изгородь не смогла бы выйти.</string>
+    <string name="hint_chain">Дедукция подлиннее: это звено — часть единственно возможной изгороди. Догадайся почему!</string>
+    <string name="hint_remove_crowded">У числа %1$d слишком много изгороди: это звено лишнее.</string>
+    <string name="hint_remove_fence">Это звено не входит в единственное решение: убери его.</string>
+    <string name="hint_remove_cross">Этот крестик закрывает сторону, где изгородь должна пройти: убери его.</string>
+    <string name="hint_none">Ничего надёжного не подсказать: посмотри на нули и тройки и на овец рядом с волками.</string>
+    <string name="fault_fork">Три звена у одного столбика: изгородь никогда не ветвится.</string>
+    <string name="fault_crowded">У числа %1$d слишком много огороженных сторон.</string>
+    <string name="fault_stray">Загон замкнут, но вокруг валяются лишние звенья: изгородь только одна.</string>
+    <string name="fault_sheep_out">Загон замкнут, но овца осталась снаружи!</string>
+    <string name="fault_wolf_in">Загон замкнут, а внутри волк!</string>
+    <string name="fault_clue_short">Загон замкнут, но у числа %1$d не хватает сторон.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_big_field">луга побольше</string>
+    <string name="feature_lone_sheep">одна овца — числа скажут всё</string>
+    <string name="feature_long_chain">длинные маршруты, цепочка выводов</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя изгородь сохранена, столбик за столбиком.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Загон закрыт!</string>
+    <string name="win_title_1">Стадо в безопасности!</string>
+    <string name="win_title_2">Отличная изгородь!</string>
+    <string name="win_title_3">Вури гордится!</string>
+    <string name="win_title_4">Волки остались ни с чем!</string>
+    <string name="win_title_5">Работа настоящего пастуха!</string>
+    <string name="win_title_6">Ни одной щёлки!</string>
+    <string name="win_title_7">Бе-е-есподобно!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Без подсказок и отмен — с первой попытки!</item>
+        <item quantity="few">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Без подсказок и отмен — с первой попытки!</item>
+        <item quantity="many">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Без подсказок и отмен — с первой попытки!</item>
+        <item quantity="other">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Без подсказок и отмен — с первой попытки!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Ни одной подсказки.</item>
+        <item quantity="few">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Ни одной подсказки.</item>
+        <item quantity="many">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Ни одной подсказки.</item>
+        <item quantity="other">Звеньев изгороди: %2$d, овец в безопасности: %1$d. Ни одной подсказки.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">Звеньев изгороди: %2$d, с %1$d подсказкой.</item>
+        <item quantity="few">Звеньев изгороди: %2$d, с %1$d подсказками.</item>
+        <item quantity="many">Звеньев изгороди: %2$d, с %1$d подсказками.</item>
+        <item quantity="other">Звеньев изгороди: %2$d, с %1$d подсказки.</item>
+    </plurals>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Поставь одну замкнутую изгородь по сторонам клеток: веди пальцем от столбика к столбику или касайся стороны.</string>
+    <string name="how_2">Все овцы внутри, все волки снаружи. Изгородь не пересекает себя и не ветвится.</string>
+    <string name="how_3">Число говорит, сколько из четырёх его сторон огорожено. Коснись стороны дважды, чтобы поставить крестик: здесь изгороди нет.</string>
+    <string name="how_4">Отмена, подсказка и перезапуск бесплатны и без ограничений. Подсказка объясняет свои рассуждения.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот пастуха</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё не получен</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за пастбищами.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за пастбищами.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за пастбищами.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за пастбищами.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

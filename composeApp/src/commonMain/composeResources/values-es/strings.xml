@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar el nivel %1$d</string>
+    <string name="home_daily_locked">Prado del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Prado del día superado</string>
+    <string name="home_daily_pitch">Un prado al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Prado del Pueblo</string>
+    <string name="stage_1">Colina de los Karités</string>
+    <string name="stage_2">Valle del Remanso</string>
+    <string name="stage_3">Meseta de los Baobabs</string>
+    <string name="stage_4">Pradera de las Colinas</string>
+    <string name="stage_5">Gran Sabana</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Prado del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá de los pastos</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_done_short">valla</string>
+    <string name="game_done">%1$d de %2$d tramos de valla puestos</string>
+    <string name="edge_label">Lado entre las estacas %1$d-%2$d y %3$d-%4$d: %5$s</string>
+    <string name="mark_empty">libre</string>
+    <string name="mark_fence">vallado</string>
+    <string name="mark_cross">tachado con una cruz</string>
+    <string name="edge_action">Cambiar: valla, cruz, libre</string>
+    <string name="cell_sheep">Oveja, fila %1$d, columna %2$d</string>
+    <string name="cell_wolf">Lobo, fila %1$d, columna %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">Número %1$d, fila %2$d, columna %3$d: %4$d lado vallado</item>
+        <item quantity="other">Número %1$d, fila %2$d, columna %3$d: %4$d lados vallados</item>
+    </plurals>
+    <string name="clue_done">exacto</string>
+    <string name="clue_over">demasiada valla</string>
+    <string name="clue_open">por completar</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Desliza el dedo por las estacas, alrededor de las ovejas, hasta cerrar el redil.</string>
+    <string name="lesson_wolf">Los lobos se quedan fuera: la valla pasa entre ellos y las ovejas.</string>
+    <string name="lesson_count">Un número dice cuántos de sus cuatro lados llevan valla, ni más ni menos.</string>
+    <string name="lesson_cross">Toca un lado: un tramo de valla. Tócalo otra vez: una cruz, donde la valla no pasa.</string>
+    <string name="hint_sheep_wolf">Una oveja y un lobo juntos: la valla tiene que pasar entre ellos.</string>
+    <string name="hint_sheep_border">Esta oveja toca el borde del prado: la valla la separa del exterior.</string>
+    <string name="hint_clue_all">A este %1$d le quedan los lados libres justos: vállalos todos.</string>
+    <string name="hint_keep_going">La valla llega a esta estaca y no puede acabar aquí: solo tiene una salida.</string>
+    <string name="hint_same_side">Estos dos vecinos están del mismo lado de la valla: nada pasa entre ellos.</string>
+    <string name="hint_wolf_border">Este lobo toca el borde: ya está fuera, aquí no va valla.</string>
+    <string name="hint_clue_full">Este %1$d ya tiene su cuenta: sus otros lados quedan libres.</string>
+    <string name="hint_corner_full">Ya se juntan dos tramos en esta estaca: la valla no se ramifica.</string>
+    <string name="hint_dead_end">Esta estaca solo tiene un lado libre: una valla que entrara ya no podría salir.</string>
+    <string name="hint_chain">Deducción más larga: este tramo forma parte de la única valla posible. ¡Descubre por qué!</string>
+    <string name="hint_remove_crowded">Este %1$d tiene demasiada valla: este tramo sobra.</string>
+    <string name="hint_remove_fence">Este tramo de valla no forma parte de la única solución: quítalo.</string>
+    <string name="hint_remove_cross">Esta cruz bloquea un lado por donde la valla tiene que pasar: quítala.</string>
+    <string name="hint_none">Nada seguro que sugerir: mira los 0 y los 3, y las ovejas junto a los lobos.</string>
+    <string name="fault_fork">Tres tramos en la misma estaca: la valla nunca se ramifica.</string>
+    <string name="fault_crowded">Este %1$d tiene demasiados lados vallados.</string>
+    <string name="fault_stray">El redil está cerrado pero quedan tramos sueltos: solo hay una valla.</string>
+    <string name="fault_sheep_out">¡El redil está cerrado pero deja una oveja fuera!</string>
+    <string name="fault_wolf_in">¡El redil está cerrado con un lobo dentro!</string>
+    <string name="fault_clue_short">El redil está cerrado pero a este %1$d le falta su cuenta.</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_big_field">prados más grandes</string>
+    <string name="feature_lone_sheep">una sola oveja, los números lo dicen todo</string>
+    <string name="feature_long_chain">los grandes recorridos, deducidos en cadena</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu valla está a salvo, estaca a estaca.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Redil cerrado!</string>
+    <string name="win_title_1">¡Rebaño a salvo!</string>
+    <string name="win_title_2">¡Qué buena valla!</string>
+    <string name="win_title_3">¡Wouri está orgulloso!</string>
+    <string name="win_title_4">¡Lobos con las manos vacías!</string>
+    <string name="win_title_5">¡Trabajo de pastor!</string>
+    <string name="win_title_6">¡Ni un hueco!</string>
+    <string name="win_title_7">¡Beee-stial!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">%2$d tramos de valla, %1$d oveja a salvo, sin pistas ni deshacer: ¡a la primera!</item>
+        <item quantity="other">%2$d tramos de valla, %1$d ovejas a salvo, sin pistas ni deshacer: ¡a la primera!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">%2$d tramos de valla, %1$d oveja a salvo, sin una sola pista.</item>
+        <item quantity="other">%2$d tramos de valla, %1$d ovejas a salvo, sin una sola pista.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d tramos de valla puestos, con %1$d pista.</item>
+        <item quantity="other">%2$d tramos de valla puestos, con %1$d pistas.</item>
+    </plurals>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se une a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Levanta una sola valla cerrada por los lados de las casillas: desliza el dedo de estaca en estaca o toca un lado.</string>
+    <string name="how_2">Todas las ovejas dentro, todos los lobos fuera. La valla no se cruza ni se ramifica.</string>
+    <string name="how_3">Un número dice cuántos de sus cuatro lados llevan valla. Toca dos veces un lado para poner una cruz: la valla no pasa por ahí.</string>
+    <string name="how_4">Deshacer, la pista y empezar de nuevo son gratis e ilimitados. La pista explica su razonamiento.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Cuaderno del pastor</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá de los pastos.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá de los pastos.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

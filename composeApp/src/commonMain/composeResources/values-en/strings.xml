@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Meadow of the day from level %1$d</string>
+    <string name="home_daily_done">Meadow of the day complete</string>
+    <string name="home_daily_pitch">One meadow a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Village Meadow</string>
+    <string name="stage_1">Shea Tree Hill</string>
+    <string name="stage_2">Backwater Valley</string>
+    <string name="stage_3">Baobab Plateau</string>
+    <string name="stage_4">Hillside Prairie</string>
+    <string name="stage_5">Great Savanna</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Meadow of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the pastures</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_done_short">fence</string>
+    <string name="game_done">%1$d of %2$d fence pieces placed</string>
+    <string name="edge_label">Side between posts %1$d-%2$d and %3$d-%4$d: %5$s</string>
+    <string name="mark_empty">open</string>
+    <string name="mark_fence">fenced</string>
+    <string name="mark_cross">crossed out</string>
+    <string name="edge_action">Change: fence, cross, open</string>
+    <string name="cell_sheep">Sheep, row %1$d, column %2$d</string>
+    <string name="cell_wolf">Wolf, row %1$d, column %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">Number %1$d, row %2$d, column %3$d: %4$d side fenced</item>
+        <item quantity="other">Number %1$d, row %2$d, column %3$d: %4$d sides fenced</item>
+    </plurals>
+    <string name="clue_done">exact</string>
+    <string name="clue_over">too much fence</string>
+    <string name="clue_open">to complete</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Slide your finger along the posts, all the way around the sheep, until the pen is closed.</string>
+    <string name="lesson_wolf">Wolves stay outside: the fence runs between them and the sheep.</string>
+    <string name="lesson_count">A number tells how many of its four sides carry the fence, no more, no less.</string>
+    <string name="lesson_cross">Tap a side: a piece of fence. Tap again: a cross, where the fence doesn’t go.</string>
+    <string name="hint_sheep_wolf">A sheep and a wolf side by side: the fence must run between them.</string>
+    <string name="hint_sheep_border">This sheep touches the edge of the meadow: the fence separates it from the outside.</string>
+    <string name="hint_clue_all">This %1$d has just enough open sides left: fence them all.</string>
+    <string name="hint_keep_going">The fence reaches this post and can’t stop here: it has only one way out.</string>
+    <string name="hint_same_side">These two neighbours are on the same side of the fence: nothing runs between them.</string>
+    <string name="hint_wolf_border">This wolf touches the edge: it’s already outside, no fence here.</string>
+    <string name="hint_clue_full">This %1$d already has its count: its other sides stay open.</string>
+    <string name="hint_corner_full">Two pieces already meet at this post: the fence never branches.</string>
+    <string name="hint_dead_end">This post has only one open side: a fence that came in could never get back out.</string>
+    <string name="hint_chain">Longer deduction: this piece belongs to the only possible fence. Work out why!</string>
+    <string name="hint_remove_crowded">This %1$d has too much fence: this piece is one too many.</string>
+    <string name="hint_remove_fence">This piece of fence isn’t part of the only solution: remove it.</string>
+    <string name="hint_remove_cross">This cross blocks a side where the fence has to go: remove it.</string>
+    <string name="hint_none">Nothing certain to suggest: look at the 0s and 3s, and at sheep next to wolves.</string>
+    <string name="fault_fork">Three pieces at the same post: the fence never branches.</string>
+    <string name="fault_crowded">This %1$d has too many fenced sides.</string>
+    <string name="fault_stray">The pen is closed but other pieces are lying around: there is only one fence.</string>
+    <string name="fault_sheep_out">The pen is closed but a sheep is left outside!</string>
+    <string name="fault_wolf_in">The pen is closed with a wolf inside!</string>
+    <string name="fault_clue_short">The pen is closed but this %1$d doesn’t have its count.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_field">bigger meadows</string>
+    <string name="feature_lone_sheep">a single sheep, the numbers tell you everything</string>
+    <string name="feature_long_chain">long fence lines, deduced step by step</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your fence is safe, post by post.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Pen closed!</string>
+    <string name="win_title_1">Flock safe and sound!</string>
+    <string name="win_title_2">Fine fencing!</string>
+    <string name="win_title_3">Wouri is proud!</string>
+    <string name="win_title_4">Wolves go hungry!</string>
+    <string name="win_title_5">A true shepherd’s job!</string>
+    <string name="win_title_6">Not a single gap!</string>
+    <string name="win_title_7">Baa-rilliant!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">%2$d pieces of fence, %1$d sheep safe, no hints, no undo: first try!</item>
+        <item quantity="other">%2$d pieces of fence, %1$d sheep safe, no hints, no undo: first try!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">%2$d pieces of fence, %1$d sheep safe, without a single hint.</item>
+        <item quantity="other">%2$d pieces of fence, %1$d sheep safe, without a single hint.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d pieces of fence placed, with %1$d hint.</item>
+        <item quantity="other">%2$d pieces of fence placed, with %1$d hints.</item>
+    </plurals>
+    <string name="win_chest_open">Chest opened! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Build one single closed fence along the sides of the squares: slide your finger from post to post, or tap a side.</string>
+    <string name="how_2">All the sheep inside, all the wolves outside. The fence never crosses itself and never branches.</string>
+    <string name="how_3">A number tells how many of its four sides carry the fence. Tap a side twice to put a cross there: the fence doesn’t go that way.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited. The hint explains its reasoning.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Shepherd’s Notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the pastures.</item>
+        <item quantity="other">And %1$d levels won beyond the pastures.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

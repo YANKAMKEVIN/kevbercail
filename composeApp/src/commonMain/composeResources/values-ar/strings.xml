@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">مرعى اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">أُنجز مرعى اليوم</string>
+    <string name="home_daily_pitch">مرعى واحد كل يوم، نفسه للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">مرعى القرية</string>
+    <string name="stage_1">تلّة أشجار الشيا</string>
+    <string name="stage_2">وادي البِركة</string>
+    <string name="stage_3">هضبة الباوباب</string>
+    <string name="stage_4">مروج التلال</string>
+    <string name="stage_5">السافانا الكبرى</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">مرعى اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء المراعي</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_done_short">السياج</string>
+    <string name="game_done">%1$d من %2$d قطعة سياج موضوعة</string>
+    <string name="edge_label">الضلع بين الوتدين %1$d-%2$d و%3$d-%4$d: %5$s</string>
+    <string name="mark_empty">فارغ</string>
+    <string name="mark_fence">مُسيَّج</string>
+    <string name="mark_cross">مشطوب بعلامة ×</string>
+    <string name="edge_action">غيِّر: سياج، علامة ×، فارغ</string>
+    <string name="cell_sheep">خروف، الصف %1$d، العمود %2$d</string>
+    <string name="cell_wolf">ذئب، الصف %1$d، العمود %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="zero">الرقم %1$d، الصف %2$d، العمود %3$d: %4$d ضلع مُسيَّج</item>
+        <item quantity="one">الرقم %1$d، الصف %2$d، العمود %3$d: ضلع واحد مُسيَّج</item>
+        <item quantity="two">الرقم %1$d، الصف %2$d، العمود %3$d: ضلعان مُسيَّجان</item>
+        <item quantity="few">الرقم %1$d، الصف %2$d، العمود %3$d: %4$d أضلاع مُسيَّجة</item>
+        <item quantity="many">الرقم %1$d، الصف %2$d، العمود %3$d: %4$d ضلعًا مُسيَّجًا</item>
+        <item quantity="other">الرقم %1$d، الصف %2$d، العمود %3$d: %4$d ضلع مُسيَّج</item>
+    </plurals>
+    <string name="clue_done">مضبوط</string>
+    <string name="clue_over">سياج زائد</string>
+    <string name="clue_open">لم يكتمل</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إعادة اللعب</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">اسحب إصبعك على طول الأوتاد، حول الخراف كلها، حتى تُغلق الحظيرة.</string>
+    <string name="lesson_wolf">الذئاب تبقى في الخارج: يمرّ السياج بينها وبين الخراف.</string>
+    <string name="lesson_count">يقول الرقم كم ضلعًا من أضلاعه الأربعة يحمل السياج، لا أكثر ولا أقل.</string>
+    <string name="lesson_cross">المس ضلعًا: قطعة سياج. المسه مجددًا: علامة ×، حيث لا يمرّ السياج.</string>
+    <string name="hint_sheep_wolf">خروف وذئب متجاوران: لا بد أن يمرّ السياج بينهما.</string>
+    <string name="hint_sheep_border">هذا الخروف يلامس حافة المرعى: السياج يفصله عن الخارج.</string>
+    <string name="hint_clue_all">بقي لهذا الرقم %1$d من الأضلاع الفارغة ما يكفيه بالضبط: سيِّجها كلها.</string>
+    <string name="hint_keep_going">وصل السياج إلى هذا الوتد ولا يمكن أن يتوقف هنا: ليس له إلا مخرج واحد.</string>
+    <string name="hint_same_side">هذان الجاران في الجهة نفسها من السياج: لا شيء يمرّ بينهما.</string>
+    <string name="hint_wolf_border">هذا الذئب يلامس الحافة: إنه في الخارج أصلًا، لا سياج هنا.</string>
+    <string name="hint_clue_full">اكتمل عدد هذا الرقم %1$d: تبقى أضلاعه الأخرى فارغة.</string>
+    <string name="hint_corner_full">تلتقي قطعتان عند هذا الوتد بالفعل: السياج لا يتفرّع.</string>
+    <string name="hint_dead_end">لهذا الوتد ضلع فارغ واحد فقط: أي سياج يدخله لن يستطيع الخروج.</string>
+    <string name="hint_chain">استنتاج أطول: هذه القطعة جزء من السياج الوحيد الممكن. اكتشف السبب!</string>
+    <string name="hint_remove_crowded">على هذا الرقم %1$d سياج زائد: هذه القطعة زائدة.</string>
+    <string name="hint_remove_fence">قطعة السياج هذه ليست جزءًا من الحل الوحيد: أزِلها.</string>
+    <string name="hint_remove_cross">هذه العلامة تسدّ ضلعًا يجب أن يمرّ منه السياج: أزِلها.</string>
+    <string name="hint_none">لا نصيحة مؤكدة الآن: انظر إلى الأرقام 0 و3، وإلى الخراف قرب الذئاب.</string>
+    <string name="fault_fork">ثلاث قطع عند الوتد نفسه: السياج لا يتفرّع أبدًا.</string>
+    <string name="fault_crowded">لهذا الرقم %1$d أضلاع مُسيَّجة أكثر من اللازم.</string>
+    <string name="fault_stray">الحظيرة مغلقة لكن قطعًا أخرى متناثرة: هناك سياج واحد فقط.</string>
+    <string name="fault_sheep_out">الحظيرة مغلقة لكنها تركت خروفًا في الخارج!</string>
+    <string name="fault_wolf_in">الحظيرة مغلقة وفي داخلها ذئب!</string>
+    <string name="fault_clue_short">الحظيرة مغلقة لكن هذا الرقم %1$d لم يكتمل عدده.</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_big_field">مراعٍ أكبر</string>
+    <string name="feature_lone_sheep">خروف وحيد، والأرقام تقول كل شيء</string>
+    <string name="feature_long_chain">المسارات الطويلة، تُستنتج خطوة بخطوة</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">سياجك محفوظ، وتدًا وتدًا.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">أُغلقت الحظيرة!</string>
+    <string name="win_title_1">القطيع في أمان!</string>
+    <string name="win_title_2">سياج جميل!</string>
+    <string name="win_title_3">ووري فخور!</string>
+    <string name="win_title_4">عادت الذئاب خائبة!</string>
+    <string name="win_title_5">عمل راعٍ حقيقي!</string>
+    <string name="win_title_6">ولا ثغرة واحدة!</string>
+    <string name="win_title_7">ماااء-رائع!</string>
+    <plurals name="win_perfect">
+        <item quantity="zero">%2$d قطعة سياج، و%1$d خروف في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+        <item quantity="one">%2$d قطعة سياج، وخروف واحد في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+        <item quantity="two">%2$d قطعة سياج، وخروفان في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+        <item quantity="few">%2$d قطعة سياج، و%1$d خراف في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+        <item quantity="many">%2$d قطعة سياج، و%1$d خروفًا في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+        <item quantity="other">%2$d قطعة سياج، و%1$d خروف في أمان، بلا تلميح ولا تراجع: من المحاولة الأولى!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="zero">%2$d قطعة سياج، و%1$d خروف في أمان، دون أي تلميح.</item>
+        <item quantity="one">%2$d قطعة سياج، وخروف واحد في أمان، دون أي تلميح.</item>
+        <item quantity="two">%2$d قطعة سياج، وخروفان في أمان، دون أي تلميح.</item>
+        <item quantity="few">%2$d قطعة سياج، و%1$d خراف في أمان، دون أي تلميح.</item>
+        <item quantity="many">%2$d قطعة سياج، و%1$d خروفًا في أمان، دون أي تلميح.</item>
+        <item quantity="other">%2$d قطعة سياج، و%1$d خروف في أمان، دون أي تلميح.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="zero">%2$d قطعة سياج موضوعة، مع %1$d تلميح.</item>
+        <item quantity="one">%2$d قطعة سياج موضوعة، مع تلميح واحد.</item>
+        <item quantity="two">%2$d قطعة سياج موضوعة، مع تلميحين.</item>
+        <item quantity="few">%2$d قطعة سياج موضوعة، مع %1$d تلميحات.</item>
+        <item quantity="many">%2$d قطعة سياج موضوعة، مع %1$d تلميحًا.</item>
+        <item quantity="other">%2$d قطعة سياج موضوعة، مع %1$d تلميح.</item>
+    </plurals>
+    <string name="win_chest_open">فُتح الصندوق! ينضم الختم «%1$s» إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">ابنِ سياجًا واحدًا مغلقًا على طول أضلاع المربعات: اسحب إصبعك من وتد إلى وتد، أو المس ضلعًا.</string>
+    <string name="how_2">كل الخراف في الداخل، وكل الذئاب في الخارج. السياج لا يتقاطع مع نفسه ولا يتفرّع.</string>
+    <string name="how_3">يقول الرقم كم ضلعًا من أضلاعه الأربعة يحمل السياج. المس ضلعًا مرتين لتضع عليه علامة ×: لا يمرّ السياج من هناك.</string>
+    <string name="how_4">التراجع والتلميح والبدء من جديد مجانية وبلا حدود. يشرح التلميح طريقة تفكيره.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">دفتر الراعي</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">حصلت على الختم</string>
+    <string name="album_stamp_todo">ختم لم تحصل عليه بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى رابح ما وراء المراعي.</item>
+        <item quantity="one">ومستوى واحد رابح ما وراء المراعي.</item>
+        <item quantity="two">ومستويان رابحان ما وراء المراعي.</item>
+        <item quantity="few">و%1$d مستويات رابحة ما وراء المراعي.</item>
+        <item quantity="many">و%1$d مستوى رابحًا ما وراء المراعي.</item>
+        <item quantity="other">و%1$d مستوى رابح ما وراء المراعي.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

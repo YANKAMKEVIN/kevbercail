@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज का चरागाह स्तर %1$d से</string>
+    <string name="home_daily_done">आज का चरागाह पूरा</string>
+    <string name="home_daily_pitch">रोज़ एक चरागाह, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d स्तर बाद संदूक</item>
+        <item quantity="other">%1$d स्तर बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">गाँव का चरागाह</string>
+    <string name="stage_1">शिया पेड़ों की पहाड़ी</string>
+    <string name="stage_2">झील वाली घाटी</string>
+    <string name="stage_3">बाओबाब का पठार</string>
+    <string name="stage_4">पहाड़ियों का घास का मैदान</string>
+    <string name="stage_5">विशाल सवाना</string>
+
+    <!-- Partie -->
+    <string name="game_level">स्तर %1$d</string>
+    <string name="game_daily">आज का चरागाह</string>
+    <string name="game_hard">कठिन स्तर</string>
+    <string name="game_beyond">चरागाहों के उस पार</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_done_short">बाड़</string>
+    <string name="game_done">%2$d में से %1$d बाड़ के टुकड़े लगे</string>
+    <string name="edge_label">खूँटे %1$d-%2$d और %3$d-%4$d के बीच की भुजा: %5$s</string>
+    <string name="mark_empty">खाली</string>
+    <string name="mark_fence">बाड़ लगी</string>
+    <string name="mark_cross">क्रॉस लगा</string>
+    <string name="edge_action">बदलें: बाड़, क्रॉस, खाली</string>
+    <string name="cell_sheep">भेड़, पंक्ति %1$d, स्तंभ %2$d</string>
+    <string name="cell_wolf">भेड़िया, पंक्ति %1$d, स्तंभ %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">अंक %1$d, पंक्ति %2$d, स्तंभ %3$d: %4$d भुजा पर बाड़</item>
+        <item quantity="other">अंक %1$d, पंक्ति %2$d, स्तंभ %3$d: %4$d भुजाओं पर बाड़</item>
+    </plurals>
+    <string name="clue_done">एकदम सही</string>
+    <string name="clue_over">बाड़ ज़्यादा है</string>
+    <string name="clue_open">पूरा करना है</string>
+    <string name="tool_undo">पूर्ववत</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलें</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">खूँटों के साथ-साथ उँगली खिसकाएँ, भेड़ों के चारों ओर, जब तक बाड़ा बंद न हो जाए।</string>
+    <string name="lesson_wolf">भेड़िये बाहर रहते हैं: बाड़ उनके और भेड़ों के बीच से जाती है।</string>
+    <string name="lesson_count">अंक बताता है कि उसकी चार भुजाओं में से कितनों पर बाड़ है, न ज़्यादा न कम।</string>
+    <string name="lesson_cross">किसी भुजा को छुएँ: बाड़ का एक टुकड़ा। फिर छुएँ: एक क्रॉस, जहाँ बाड़ नहीं जाती।</string>
+    <string name="hint_sheep_wolf">एक भेड़ और एक भेड़िया अगल-बगल: बाड़ ज़रूर उनके बीच से जाएगी।</string>
+    <string name="hint_sheep_border">यह भेड़ चरागाह के किनारे को छू रही है: बाड़ इसे बाहर से अलग करती है।</string>
+    <string name="hint_clue_all">इस %1$d के पास ठीक उतनी ही खाली भुजाएँ बची हैं: सब पर बाड़ लगाएँ।</string>
+    <string name="hint_keep_going">बाड़ इस खूँटे तक आई है और यहाँ रुक नहीं सकती: उसके पास निकलने का एक ही रास्ता है।</string>
+    <string name="hint_same_side">ये दोनों पड़ोसी बाड़ की एक ही तरफ़ हैं: इनके बीच कुछ नहीं जाता।</string>
+    <string name="hint_wolf_border">यह भेड़िया किनारे को छू रहा है: वह पहले से बाहर है, यहाँ बाड़ नहीं।</string>
+    <string name="hint_clue_full">इस %1$d की गिनती पूरी हो चुकी है: बाकी भुजाएँ खाली रहेंगी।</string>
+    <string name="hint_corner_full">इस खूँटे पर पहले से दो टुकड़े मिलते हैं: बाड़ में शाखा नहीं बनती।</string>
+    <string name="hint_dead_end">इस खूँटे की सिर्फ़ एक भुजा खाली है: यहाँ आई बाड़ फिर बाहर नहीं निकल पाएगी।</string>
+    <string name="hint_chain">लंबा तर्क: यह टुकड़ा इकलौती संभव बाड़ का हिस्सा है। सोचिए क्यों!</string>
+    <string name="hint_remove_crowded">इस %1$d पर बाड़ ज़्यादा है: यह टुकड़ा फ़ालतू है।</string>
+    <string name="hint_remove_fence">बाड़ का यह टुकड़ा इकलौते हल का हिस्सा नहीं है: इसे हटाएँ।</string>
+    <string name="hint_remove_cross">यह क्रॉस उस भुजा को रोक रहा है जहाँ से बाड़ को जाना है: इसे हटाएँ।</string>
+    <string name="hint_none">पक्का कोई सुझाव नहीं: 0 और 3 वाले अंकों को, और भेड़ियों के पास की भेड़ों को देखें।</string>
+    <string name="fault_fork">एक ही खूँटे पर तीन टुकड़े: बाड़ में कभी शाखा नहीं बनती।</string>
+    <string name="fault_crowded">इस %1$d की बहुत ज़्यादा भुजाओं पर बाड़ है।</string>
+    <string name="fault_stray">बाड़ा बंद है पर दूसरे टुकड़े इधर-उधर पड़े हैं: बाड़ सिर्फ़ एक ही है।</string>
+    <string name="fault_sheep_out">बाड़ा बंद है पर एक भेड़ बाहर रह गई!</string>
+    <string name="fault_wolf_in">बाड़ा बंद है और भीतर एक भेड़िया है!</string>
+    <string name="fault_clue_short">बाड़ा बंद है पर इस %1$d की गिनती पूरी नहीं।</string>
+    <string name="upcoming">स्तर %1$d: %2$s</string>
+    <string name="feature_big_field">बड़े चरागाह</string>
+    <string name="feature_lone_sheep">अकेली भेड़, अंक सब कुछ बताते हैं</string>
+    <string name="feature_long_chain">लंबे रास्ते, कड़ी-दर-कड़ी सोचकर</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">आपकी बाड़ सहेजी गई है, खूँटा-दर-खूँटा।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">मुख्य पृष्ठ</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">बाड़ा बंद!</string>
+    <string name="win_title_1">झुंड सुरक्षित!</string>
+    <string name="win_title_2">क्या बढ़िया बाड़!</string>
+    <string name="win_title_3">वूरी को गर्व है!</string>
+    <string name="win_title_4">भेड़िये ख़ाली हाथ!</string>
+    <string name="win_title_5">असली चरवाहे का काम!</string>
+    <string name="win_title_6">एक भी छेद नहीं!</string>
+    <string name="win_title_7">मैं-मैं-मस्त!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">बाड़ के %2$d टुकड़े, %1$d भेड़ सुरक्षित, बिना संकेत, बिना पूर्ववत: पहली ही बार में!</item>
+        <item quantity="other">बाड़ के %2$d टुकड़े, %1$d भेड़ें सुरक्षित, बिना संकेत, बिना पूर्ववत: पहली ही बार में!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">बाड़ के %2$d टुकड़े, %1$d भेड़ सुरक्षित, एक भी संकेत के बिना।</item>
+        <item quantity="other">बाड़ के %2$d टुकड़े, %1$d भेड़ें सुरक्षित, एक भी संकेत के बिना।</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">बाड़ के %2$d टुकड़े लगे, %1$d संकेत के साथ।</item>
+        <item quantity="other">बाड़ के %2$d टुकड़े लगे, %1$d संकेतों के साथ।</item>
+    </plurals>
+    <string name="win_chest_open">संदूक खुल गया! मुहर “%1$s” आपकी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले स्तर में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">खानों की भुजाओं के साथ-साथ एक ही बंद बाड़ बनाएँ: खूँटे से खूँटे तक उँगली खिसकाएँ, या किसी भुजा को छुएँ।</string>
+    <string name="how_2">सारी भेड़ें अंदर, सारे भेड़िये बाहर। बाड़ खुद को नहीं काटती और उसमें शाखा नहीं बनती।</string>
+    <string name="how_3">अंक बताता है कि उसकी चार भुजाओं में से कितनों पर बाड़ है। किसी भुजा को दो बार छूकर क्रॉस लगाएँ: वहाँ से बाड़ नहीं जाती।</string>
+    <string name="how_4">पूर्ववत, संकेत और फिर से शुरू करना मुफ़्त और असीमित हैं। संकेत अपना तर्क समझाता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जीवन, न इंतज़ार, न खाता। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">चरवाहे की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d स्तर</string>
+    <string name="album_locked">स्तर %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिली</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और चरागाहों के उस पार %1$d स्तर जीता।</item>
+        <item quantity="other">और चरागाहों के उस पार %1$d स्तर जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

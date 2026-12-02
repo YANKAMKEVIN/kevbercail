@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Prado do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Prado do dia concluído</string>
+    <string name="home_daily_pitch">Um prado por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d nível</item>
+        <item quantity="other">Baú em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Prado da Aldeia</string>
+    <string name="stage_1">Colina dos Carités</string>
+    <string name="stage_2">Vale do Remanso</string>
+    <string name="stage_3">Planalto dos Embondeiros</string>
+    <string name="stage_4">Pradaria das Colinas</string>
+    <string name="stage_5">Grande Savana</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Prado do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Para lá das pastagens</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_done_short">cerca</string>
+    <string name="game_done">%1$d de %2$d troços de cerca colocados</string>
+    <string name="edge_label">Lado entre as estacas %1$d-%2$d e %3$d-%4$d: %5$s</string>
+    <string name="mark_empty">livre</string>
+    <string name="mark_fence">cercado</string>
+    <string name="mark_cross">marcado com uma cruz</string>
+    <string name="edge_action">Mudar: cerca, cruz, livre</string>
+    <string name="cell_sheep">Ovelha, linha %1$d, coluna %2$d</string>
+    <string name="cell_wolf">Lobo, linha %1$d, coluna %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">Número %1$d, linha %2$d, coluna %3$d: %4$d lado cercado</item>
+        <item quantity="other">Número %1$d, linha %2$d, coluna %3$d: %4$d lados cercados</item>
+    </plurals>
+    <string name="clue_done">certo</string>
+    <string name="clue_over">cerca a mais</string>
+    <string name="clue_open">por completar</string>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Desliza o dedo ao longo das estacas, à volta das ovelhas, até fechares o curral.</string>
+    <string name="lesson_wolf">Os lobos ficam lá fora: a cerca passa entre eles e as ovelhas.</string>
+    <string name="lesson_count">Um número diz quantos dos seus quatro lados levam cerca, nem mais nem menos.</string>
+    <string name="lesson_cross">Toca num lado: um troço de cerca. Toca outra vez: uma cruz, onde a cerca não passa.</string>
+    <string name="hint_sheep_wolf">Uma ovelha e um lobo lado a lado: a cerca tem de passar entre eles.</string>
+    <string name="hint_sheep_border">Esta ovelha toca na borda do prado: a cerca separa-a do exterior.</string>
+    <string name="hint_clue_all">Este %1$d tem os lados livres à justa: cerca-os todos.</string>
+    <string name="hint_keep_going">A cerca chega a esta estaca e não pode parar aqui: só tem uma saída.</string>
+    <string name="hint_same_side">Estes dois vizinhos estão do mesmo lado da cerca: nada passa entre eles.</string>
+    <string name="hint_wolf_border">Este lobo toca na borda: já está lá fora, aqui não há cerca.</string>
+    <string name="hint_clue_full">Este %1$d já tem a sua conta: os outros lados ficam livres.</string>
+    <string name="hint_corner_full">Já se juntam dois troços nesta estaca: a cerca não se ramifica.</string>
+    <string name="hint_dead_end">Esta estaca só tem um lado livre: uma cerca que entrasse já não conseguiria sair.</string>
+    <string name="hint_chain">Dedução mais longa: este troço faz parte da única cerca possível. Descobre porquê!</string>
+    <string name="hint_remove_crowded">Este %1$d tem cerca a mais: este troço está a mais.</string>
+    <string name="hint_remove_fence">Este troço de cerca não faz parte da única solução: tira-o.</string>
+    <string name="hint_remove_cross">Esta cruz bloqueia um lado por onde a cerca tem de passar: tira-a.</string>
+    <string name="hint_none">Nada de certo a sugerir: olha para os 0 e os 3, e para as ovelhas ao pé dos lobos.</string>
+    <string name="fault_fork">Três troços na mesma estaca: a cerca nunca se ramifica.</string>
+    <string name="fault_crowded">Este %1$d tem lados cercados a mais.</string>
+    <string name="fault_stray">O curral está fechado mas há troços soltos: só existe uma cerca.</string>
+    <string name="fault_sheep_out">O curral está fechado mas deixa uma ovelha de fora!</string>
+    <string name="fault_wolf_in">O curral está fechado com um lobo lá dentro!</string>
+    <string name="fault_clue_short">O curral está fechado mas este %1$d não tem a sua conta.</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_big_field">prados maiores</string>
+    <string name="feature_lone_sheep">uma ovelha sozinha, os números dizem tudo</string>
+    <string name="feature_long_chain">os grandes percursos, deduzidos em cadeia</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A tua cerca está guardada, estaca a estaca.</string>
+    <string name="pause_resume">Retomar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Curral fechado!</string>
+    <string name="win_title_1">Rebanho a salvo!</string>
+    <string name="win_title_2">Bela cerca!</string>
+    <string name="win_title_3">O Wouri está orgulhoso!</string>
+    <string name="win_title_4">Lobos de mãos a abanar!</string>
+    <string name="win_title_5">Trabalho de pastor!</string>
+    <string name="win_title_6">Nem um buraco!</string>
+    <string name="win_title_7">Mééé-gnífico!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">%2$d troços de cerca, %1$d ovelha a salvo, sem dicas nem desfazer: à primeira!</item>
+        <item quantity="other">%2$d troços de cerca, %1$d ovelhas a salvo, sem dicas nem desfazer: à primeira!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">%2$d troços de cerca, %1$d ovelha a salvo, sem uma única dica.</item>
+        <item quantity="other">%2$d troços de cerca, %1$d ovelhas a salvo, sem uma única dica.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d troços de cerca colocados, com %1$d dica.</item>
+        <item quantity="other">%2$d troços de cerca colocados, com %1$d dicas.</item>
+    </plurals>
+    <string name="win_chest_open">Baú aberto! O carimbo «%1$s» junta-se ao teu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Definições</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Ergue uma única cerca fechada ao longo dos lados das casas: desliza o dedo de estaca em estaca, ou toca num lado.</string>
+    <string name="how_2">Todas as ovelhas dentro, todos os lobos fora. A cerca não se cruza nem se ramifica.</string>
+    <string name="how_3">Um número diz quantos dos seus quatro lados levam cerca. Toca duas vezes num lado para pôr lá uma cruz: a cerca não passa ali.</string>
+    <string name="how_4">Desfazer, a dica e recomeçar são gratuitos e ilimitados. A dica explica o seu raciocínio.</string>
+    <string name="settings_fair">Aqui não há anúncios, compras, vidas, esperas nem conta. Tudo funciona sem ligação.</string>
+    <string name="settings_reset">Apagar o meu progresso</string>
+    <string name="settings_reset_confirm">Toca outra vez para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Caderno do pastor</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Carimbo obtido</string>
+    <string name="album_stamp_todo">Carimbo por ganhar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor série: %1$d dia</item>
+        <item quantity="other">melhor série: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível ganho para lá das pastagens.</item>
+        <item quantity="other">E %1$d níveis ganhos para lá das pastagens.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

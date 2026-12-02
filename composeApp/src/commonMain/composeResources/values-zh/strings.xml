@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关解锁每日牧场</string>
+    <string name="home_daily_done">今日牧场已完成</string>
+    <string name="home_daily_pitch">每天一片牧场，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">村口草场</string>
+    <string name="stage_1">乳木果山丘</string>
+    <string name="stage_2">河湾谷地</string>
+    <string name="stage_3">猴面包树高原</string>
+    <string name="stage_4">丘陵草原</string>
+    <string name="stage_5">大草原</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日牧场</string>
+    <string name="game_hard">困难关卡</string>
+    <string name="game_beyond">牧场之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_done_short">围栏</string>
+    <string name="game_done">已放 %1$d / %2$d 段围栏</string>
+    <string name="edge_label">桩 %1$d-%2$d 与桩 %3$d-%4$d 之间的边：%5$s</string>
+    <string name="mark_empty">空着</string>
+    <string name="mark_fence">已围上</string>
+    <string name="mark_cross">打了叉</string>
+    <string name="edge_action">切换：围栏、叉、空着</string>
+    <string name="cell_sheep">绵羊，第 %1$d 行，第 %2$d 列</string>
+    <string name="cell_wolf">狼，第 %1$d 行，第 %2$d 列</string>
+    <plurals name="cell_clue">
+        <item quantity="other">数字 %1$d，第 %2$d 行，第 %3$d 列：已围 %4$d 条边</item>
+    </plurals>
+    <string name="clue_done">正好</string>
+    <string name="clue_over">围栏太多</string>
+    <string name="clue_open">待完成</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">手指沿着木桩滑动，绕羊群一圈，直到把羊圈合上。</string>
+    <string name="lesson_wolf">狼要留在外面：围栏从狼和羊之间穿过。</string>
+    <string name="lesson_count">数字表示它的四条边中有几条围上了围栏，不多也不少。</string>
+    <string name="lesson_cross">点一下边：放一段围栏。再点一下：打个叉，表示围栏不经过这里。</string>
+    <string name="hint_sheep_wolf">一只羊和一只狼紧挨着：围栏一定从它们中间穿过。</string>
+    <string name="hint_sheep_border">这只羊挨着牧场边缘：围栏把它和外面隔开。</string>
+    <string name="hint_clue_all">这个 %1$d 剩下的空边刚好够用：全部围上。</string>
+    <string name="hint_keep_going">围栏到了这根桩，不能在这里断开：它只有一条出路。</string>
+    <string name="hint_same_side">这两个邻居在围栏的同一侧：它们之间什么也不放。</string>
+    <string name="hint_wolf_border">这只狼挨着边缘：它已经在外面了，这里不放围栏。</string>
+    <string name="hint_clue_full">这个 %1$d 已经够数了：其余的边都空着。</string>
+    <string name="hint_corner_full">这根桩上已经接了两段：围栏不会分岔。</string>
+    <string name="hint_dead_end">这根桩只有一条空边：围栏进来就再也出不去。</string>
+    <string name="hint_chain">需要更长的推理：这一段属于唯一可能的围栏。想想为什么！</string>
+    <string name="hint_remove_crowded">这个 %1$d 的围栏太多了：这一段是多余的。</string>
+    <string name="hint_remove_fence">这段围栏不属于唯一解：把它拆掉。</string>
+    <string name="hint_remove_cross">这个叉挡住了围栏必经的一条边：把它去掉。</string>
+    <string name="hint_none">暂时没有确定的建议：看看 0 和 3，还有挨着狼的羊。</string>
+    <string name="fault_fork">同一根桩上有三段：围栏从不分岔。</string>
+    <string name="fault_crowded">这个 %1$d 围上的边太多了。</string>
+    <string name="fault_stray">羊圈合上了，但还有别的围栏散落在外：围栏只能有一圈。</string>
+    <string name="fault_sheep_out">羊圈合上了，却把一只羊落在了外面！</string>
+    <string name="fault_wolf_in">羊圈合上了，里面却关着一只狼！</string>
+    <string name="fault_clue_short">羊圈合上了，但这个 %1$d 还不够数。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_big_field">更大的牧场</string>
+    <string name="feature_lone_sheep">只有一只羊，全靠数字说话</string>
+    <string name="feature_long_chain">长长的围栏，环环相扣地推理</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的围栏已保存，一桩不落。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">羊圈合上了！</string>
+    <string name="win_title_1">羊群安全了！</string>
+    <string name="win_title_2">围得漂亮！</string>
+    <string name="win_title_3">乌里为你骄傲！</string>
+    <string name="win_title_4">狼扑了个空！</string>
+    <string name="win_title_5">地道的牧羊人！</string>
+    <string name="win_title_6">滴水不漏！</string>
+    <string name="win_title_7">咩——太棒了！</string>
+    <plurals name="win_perfect">
+        <item quantity="other">%2$d 段围栏，%1$d 只羊安全入圈，没用提示也没撤销：一次成功！</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="other">%2$d 段围栏，%1$d 只羊安全入圈，一个提示都没用。</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="other">放了 %2$d 段围栏，用了 %1$d 个提示。</item>
+    </plurals>
+    <string name="win_chest_open">宝箱打开了！印章“%1$s”收入你的手册。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">沿着格子的边围出一圈封闭的围栏：手指从一根桩滑到另一根桩，或点一下某条边。</string>
+    <string name="how_2">羊全在里面，狼全在外面。围栏不交叉，也不分岔。</string>
+    <string name="how_3">数字表示它的四条边中有几条围上了围栏。连点两下某条边可以打叉：表示围栏不经过这里。</string>
+    <string name="how_4">撤销、提示和重新开始都免费且不限次数。提示会解释它的推理。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、无需等待、无需账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即清除全部</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">牧羊人手册</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最佳连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外还在牧场之外赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>
