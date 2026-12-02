@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Padang hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Padang hari ini selesai</string>
+    <string name="home_daily_pitch">Satu padang sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">Padang Desa</string>
+    <string name="stage_1">Bukit Shea</string>
+    <string name="stage_2">Lembah Rawa</string>
+    <string name="stage_3">Dataran Tinggi Baobab</string>
+    <string name="stage_4">Padang Rumput Perbukitan</string>
+    <string name="stage_5">Sabana Raya</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Padang hari ini</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di balik padang gembala</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_done_short">pagar</string>
+    <string name="game_done">%1$d dari %2$d potong pagar terpasang</string>
+    <string name="edge_label">Sisi antara tiang %1$d-%2$d dan %3$d-%4$d: %5$s</string>
+    <string name="mark_empty">kosong</string>
+    <string name="mark_fence">berpagar</string>
+    <string name="mark_cross">diberi tanda silang</string>
+    <string name="edge_action">Ganti: pagar, silang, kosong</string>
+    <string name="cell_sheep">Domba, baris %1$d, kolom %2$d</string>
+    <string name="cell_wolf">Serigala, baris %1$d, kolom %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="other">Angka %1$d, baris %2$d, kolom %3$d: %4$d sisi berpagar</item>
+    </plurals>
+    <string name="clue_done">pas</string>
+    <string name="clue_over">pagar kebanyakan</string>
+    <string name="clue_open">belum lengkap</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Geser jarimu menyusuri tiang-tiang, mengelilingi domba, sampai kandangnya tertutup.</string>
+    <string name="lesson_wolf">Serigala tetap di luar: pagar lewat di antara mereka dan domba.</string>
+    <string name="lesson_count">Angka menunjukkan berapa dari empat sisinya yang berpagar, tidak lebih, tidak kurang.</string>
+    <string name="lesson_cross">Sentuh satu sisi: sepotong pagar. Sentuh lagi: tanda silang, tempat pagar tidak lewat.</string>
+    <string name="hint_sheep_wolf">Domba dan serigala bersebelahan: pagar pasti lewat di antara mereka.</string>
+    <string name="hint_sheep_border">Domba ini menyentuh tepi padang: pagar memisahkannya dari luar.</string>
+    <string name="hint_clue_all">Angka %1$d ini sisa sisi kosongnya pas: pagari semuanya.</string>
+    <string name="hint_keep_going">Pagar sampai di tiang ini dan tidak bisa berhenti di sini: hanya ada satu jalan keluar.</string>
+    <string name="hint_same_side">Dua tetangga ini ada di sisi pagar yang sama: tak ada pagar di antara mereka.</string>
+    <string name="hint_wolf_border">Serigala ini menyentuh tepi: dia sudah di luar, tak perlu pagar di sini.</string>
+    <string name="hint_clue_full">Angka %1$d ini sudah cukup: sisi lainnya tetap kosong.</string>
+    <string name="hint_corner_full">Dua potong pagar sudah bertemu di tiang ini: pagar tidak bercabang.</string>
+    <string name="hint_dead_end">Tiang ini hanya punya satu sisi kosong: pagar yang masuk ke sini tak akan bisa keluar lagi.</string>
+    <string name="hint_chain">Deduksi lebih panjang: potongan ini bagian dari satu-satunya pagar yang mungkin. Cari tahu kenapa!</string>
+    <string name="hint_remove_crowded">Angka %1$d ini kebanyakan pagar: potongan ini berlebih.</string>
+    <string name="hint_remove_fence">Potongan pagar ini bukan bagian dari satu-satunya solusi: lepaskan.</string>
+    <string name="hint_remove_cross">Tanda silang ini menghalangi sisi yang harus dilewati pagar: hapus.</string>
+    <string name="hint_none">Tidak ada saran yang pasti: lihat angka 0 dan 3, dan domba di dekat serigala.</string>
+    <string name="fault_fork">Tiga potong pagar di satu tiang: pagar tidak pernah bercabang.</string>
+    <string name="fault_crowded">Angka %1$d ini punya terlalu banyak sisi berpagar.</string>
+    <string name="fault_stray">Kandang sudah tertutup tapi masih ada potongan lain yang berserakan: pagarnya hanya satu.</string>
+    <string name="fault_sheep_out">Kandang sudah tertutup tapi ada domba yang tertinggal di luar!</string>
+    <string name="fault_wolf_in">Kandang tertutup dengan serigala di dalamnya!</string>
+    <string name="fault_clue_short">Kandang sudah tertutup tapi angka %1$d ini belum cukup.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_field">padang yang lebih luas</string>
+    <string name="feature_lone_sheep">satu domba saja, angkanya memberi tahu segalanya</string>
+    <string name="feature_long_chain">jalur panjang, dideduksi berantai</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Pagarmu tersimpan, tiang demi tiang.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Kandang tertutup!</string>
+    <string name="win_title_1">Kawanan aman!</string>
+    <string name="win_title_2">Pagar yang rapi!</string>
+    <string name="win_title_3">Wouri bangga!</string>
+    <string name="win_title_4">Serigala gigit jari!</string>
+    <string name="win_title_5">Kerja gembala sejati!</string>
+    <string name="win_title_6">Tak ada celah!</string>
+    <string name="win_title_7">Mbeee-mantap!</string>
+    <plurals name="win_perfect">
+        <item quantity="other">%2$d potong pagar, %1$d domba aman, tanpa petunjuk atau urung: sekali jadi!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="other">%2$d potong pagar, %1$d domba aman, tanpa satu petunjuk pun.</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="other">%2$d potong pagar terpasang, dengan %1$d petunjuk.</item>
+    </plurals>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Pasang satu pagar tertutup di sepanjang sisi kotak: geser jarimu dari tiang ke tiang, atau sentuh satu sisi.</string>
+    <string name="how_2">Semua domba di dalam, semua serigala di luar. Pagar tidak bersilangan dan tidak bercabang.</string>
+    <string name="how_3">Angka menunjukkan berapa dari empat sisinya yang berpagar. Sentuh satu sisi dua kali untuk memberi tanda silang: pagar tidak lewat situ.</string>
+    <string name="how_4">Urungkan, petunjuk, dan mulai ulang gratis tanpa batas. Petunjuk menjelaskan alasannya.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, pembelian, nyawa, menunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk sekali lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku catatan gembala</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di balik padang gembala.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

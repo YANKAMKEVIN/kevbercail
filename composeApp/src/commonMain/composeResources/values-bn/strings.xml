@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">আজকের চারণভূমি লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের চারণভূমি সম্পূর্ণ</string>
+    <string name="home_daily_pitch">দিনে একটি চারণভূমি, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$dটি লেভেল পরে সিন্দুক</item>
+        <item quantity="other">%1$dটি লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Pâturages de la transhumance -->
+    <string name="stage_0">গ্রামের মাঠ</string>
+    <string name="stage_1">শিয়া গাছের টিলা</string>
+    <string name="stage_2">বিলের উপত্যকা</string>
+    <string name="stage_3">বাওবাবের মালভূমি</string>
+    <string name="stage_4">টিলার তৃণভূমি</string>
+    <string name="stage_5">বিশাল সাভানা</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের চারণভূমি</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">চারণভূমির ওপারে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_done_short">বেড়া</string>
+    <string name="game_done">%2$dটির মধ্যে %1$dটি বেড়ার টুকরো বসানো</string>
+    <string name="edge_label">খুঁটি %1$d-%2$d আর %3$d-%4$d-এর মাঝের বাহু: %5$s</string>
+    <string name="mark_empty">খালি</string>
+    <string name="mark_fence">বেড়া দেওয়া</string>
+    <string name="mark_cross">ক্রস দেওয়া</string>
+    <string name="edge_action">বদলান: বেড়া, ক্রস, খালি</string>
+    <string name="cell_sheep">ভেড়া, সারি %1$d, কলাম %2$d</string>
+    <string name="cell_wolf">নেকড়ে, সারি %1$d, কলাম %2$d</string>
+    <plurals name="cell_clue">
+        <item quantity="one">সংখ্যা %1$d, সারি %2$d, কলাম %3$d: %4$dটি বাহুতে বেড়া</item>
+        <item quantity="other">সংখ্যা %1$d, সারি %2$d, কলাম %3$d: %4$dটি বাহুতে বেড়া</item>
+    </plurals>
+    <string name="clue_done">ঠিক ঠিক</string>
+    <string name="clue_over">বেড়া বেশি</string>
+    <string name="clue_open">পূরণ বাকি</string>
+    <string name="tool_undo">পূর্বাবস্থা</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">আবার খেলুন</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">খুঁটি বরাবর আঙুল টানুন, ভেড়াদের চারপাশ ঘুরে, যতক্ষণ না খোঁয়াড় বন্ধ হয়।</string>
+    <string name="lesson_wolf">নেকড়েরা বাইরে থাকে: বেড়া যায় ওদের আর ভেড়াদের মাঝখান দিয়ে।</string>
+    <string name="lesson_count">সংখ্যাটি বলে তার চারটি বাহুর কয়টিতে বেড়া আছে, বেশিও না, কমও না।</string>
+    <string name="lesson_cross">একটি বাহু ছুঁয়ে দিন: এক টুকরো বেড়া। আবার ছুঁয়ে দিন: একটি ক্রস, যেখানে বেড়া যায় না।</string>
+    <string name="hint_sheep_wolf">একটি ভেড়া আর একটি নেকড়ে পাশাপাশি: বেড়া অবশ্যই ওদের মাঝ দিয়ে যাবে।</string>
+    <string name="hint_sheep_border">এই ভেড়াটি মাঠের কিনারা ছুঁয়েছে: বেড়া একে বাইরে থেকে আলাদা করে।</string>
+    <string name="hint_clue_all">এই %1$d-এর ঠিক যতটা দরকার ততটাই খালি বাহু বাকি: সবগুলোতে বেড়া দিন।</string>
+    <string name="hint_keep_going">বেড়া এই খুঁটিতে এসেছে, এখানে থামতে পারে না: বেরোনোর পথ একটাই।</string>
+    <string name="hint_same_side">এই দুই প্রতিবেশী বেড়ার একই পাশে: ওদের মাঝে কিছু যায় না।</string>
+    <string name="hint_wolf_border">এই নেকড়েটি কিনারা ছুঁয়েছে: সে আগেই বাইরে, এখানে বেড়া নেই।</string>
+    <string name="hint_clue_full">এই %1$d-এর হিসাব মিলে গেছে: বাকি বাহুগুলো খালি থাকবে।</string>
+    <string name="hint_corner_full">এই খুঁটিতে আগেই দুটি টুকরো মিলেছে: বেড়ার শাখা হয় না।</string>
+    <string name="hint_dead_end">এই খুঁটির মাত্র একটি বাহু খালি: এখানে ঢোকা বেড়া আর বেরোতে পারবে না।</string>
+    <string name="hint_chain">লম্বা যুক্তি: এই টুকরোটি একমাত্র সম্ভাব্য বেড়ার অংশ। কেন, খুঁজে দেখুন!</string>
+    <string name="hint_remove_crowded">এই %1$d-এ বেড়া বেশি: এই টুকরোটি বাড়তি।</string>
+    <string name="hint_remove_fence">বেড়ার এই টুকরোটি একমাত্র সমাধানের অংশ নয়: এটি সরান।</string>
+    <string name="hint_remove_cross">এই ক্রস এমন একটি বাহু আটকে রেখেছে যেখান দিয়ে বেড়া যেতেই হবে: এটি সরান।</string>
+    <string name="hint_none">নিশ্চিত কোনো পরামর্শ নেই: 0 আর 3 সংখ্যাগুলো, আর নেকড়ের পাশের ভেড়াগুলো দেখুন।</string>
+    <string name="fault_fork">একই খুঁটিতে তিনটি টুকরো: বেড়ার কখনো শাখা হয় না।</string>
+    <string name="fault_crowded">এই %1$d-এর অনেক বেশি বাহুতে বেড়া।</string>
+    <string name="fault_stray">খোঁয়াড় বন্ধ, কিন্তু আরও টুকরো এদিক-ওদিক পড়ে আছে: বেড়া একটাই।</string>
+    <string name="fault_sheep_out">খোঁয়াড় বন্ধ, কিন্তু একটি ভেড়া বাইরে রয়ে গেছে!</string>
+    <string name="fault_wolf_in">খোঁয়াড় বন্ধ, আর ভেতরে একটি নেকড়ে!</string>
+    <string name="fault_clue_short">খোঁয়াড় বন্ধ, কিন্তু এই %1$d-এর হিসাব মেলেনি।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_big_field">আরও বড় মাঠ</string>
+    <string name="feature_lone_sheep">একটিমাত্র ভেড়া, সংখ্যাই সব বলে দেয়</string>
+    <string name="feature_long_chain">লম্বা পথ, ধাপে ধাপে যুক্তি</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার বেড়া সংরক্ষিত, খুঁটি ধরে ধরে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">প্রধান পাতা</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">খোঁয়াড় বন্ধ!</string>
+    <string name="win_title_1">পাল নিরাপদ!</string>
+    <string name="win_title_2">চমৎকার বেড়া!</string>
+    <string name="win_title_3">উরি গর্বিত!</string>
+    <string name="win_title_4">নেকড়েরা খালি হাতে!</string>
+    <string name="win_title_5">খাঁটি রাখালের কাজ!</string>
+    <string name="win_title_6">একটুও ফাঁক নেই!</string>
+    <string name="win_title_7">ভ্যা-দারুণ!</string>
+    <plurals name="win_perfect">
+        <item quantity="one">বেড়ার %2$dটি টুকরো, %1$dটি ভেড়া নিরাপদ, কোনো সংকেত বা পূর্বাবস্থা ছাড়াই: প্রথম চেষ্টাতেই!</item>
+        <item quantity="other">বেড়ার %2$dটি টুকরো, %1$dটি ভেড়া নিরাপদ, কোনো সংকেত বা পূর্বাবস্থা ছাড়াই: প্রথম চেষ্টাতেই!</item>
+    </plurals>
+    <plurals name="win_no_hint">
+        <item quantity="one">বেড়ার %2$dটি টুকরো, %1$dটি ভেড়া নিরাপদ, একটিও সংকেত ছাড়া।</item>
+        <item quantity="other">বেড়ার %2$dটি টুকরো, %1$dটি ভেড়া নিরাপদ, একটিও সংকেত ছাড়া।</item>
+    </plurals>
+    <plurals name="win_with_hints">
+        <item quantity="one">বেড়ার %2$dটি টুকরো বসানো, %1$dটি সংকেত নিয়ে।</item>
+        <item quantity="other">বেড়ার %2$dটি টুকরো বসানো, %1$dটি সংকেত নিয়ে।</item>
+    </plurals>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিল আপনার খাতায় যুক্ত হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">ঘরগুলোর বাহু বরাবর একটিমাত্র বন্ধ বেড়া দিন: খুঁটি থেকে খুঁটিতে আঙুল টানুন, অথবা একটি বাহু ছুঁয়ে দিন।</string>
+    <string name="how_2">সব ভেড়া ভেতরে, সব নেকড়ে বাইরে। বেড়া নিজেকে কাটে না, শাখাও হয় না।</string>
+    <string name="how_3">সংখ্যাটি বলে তার চারটি বাহুর কয়টিতে বেড়া আছে। একটি বাহু দুবার ছুঁয়ে ক্রস দিন: সেখান দিয়ে বেড়া যায় না।</string>
+    <string name="how_4">পূর্বাবস্থা, সংকেত আর নতুন করে শুরু বিনামূল্যে ও সীমাহীন। সংকেত তার যুক্তি ব্যাখ্যা করে।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন, কেনাকাটা, লাইফ, অপেক্ষা বা অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">রাখালের খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারাবাহিকতা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারাবাহিকতা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর চারণভূমির ওপারে %1$dটি লেভেল জেতা হয়েছে।</item>
+        <item quantity="other">আর চারণভূমির ওপারে %1$dটি লেভেল জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>
