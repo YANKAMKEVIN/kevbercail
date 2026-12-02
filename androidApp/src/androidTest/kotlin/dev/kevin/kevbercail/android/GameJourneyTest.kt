@@ -21,6 +21,8 @@ import dev.kevin.kevbercail.domain.campaign.Campaign
 import dev.kevin.kevbercail.domain.rules.Loops
 import dev.kevin.kevbercail.domain.solver.Solver
 import dev.kevin.kevbercail.scene.BoardGeometry
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,6 +52,8 @@ class GameJourneyTest {
             .getSharedPreferences("kevbercail", 0)
             .edit()
             .clear()
+            // La CI tourne en anglais : le parcours se joue en français, la langue d'origine du jeu.
+            .putString(LanguagePreference.KEY, AppLanguage.FRENCH.code)
             .commit()
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
