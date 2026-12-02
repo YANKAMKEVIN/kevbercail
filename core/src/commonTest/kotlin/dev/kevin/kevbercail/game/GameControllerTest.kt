@@ -308,7 +308,9 @@ class GameControllerTest {
             assertEquals(Status.WON, c.state.value.game.status)
             assertEquals(Overlay.None, c.state.value.overlay)
             assertTrue(c.scene.isAnimating(currentTime))
-            advanceTimeBy(c.scene.settleAt - currentTime - 1)
+            advanceTimeBy(c.scene.settleAt - currentTime)
+            // Animations finies : la grille résolue reste seule à l'écran un moment.
+            advanceTimeBy(Timing().solvedHoldMs - 1)
             assertEquals(Overlay.None, c.state.value.overlay)
             advanceTimeBy(2)
             runCurrent()
